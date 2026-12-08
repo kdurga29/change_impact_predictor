@@ -1,0 +1,85 @@
+{
+  "started_at": "2026-12-02T17:08:43.106Z",
+  "scope": "Actual imported Requests source and existing public tqdm archives; real Ollama and semantic retrieval, no mocked AI responses.",
+  "checks": [
+    {
+      "name": "Sign in and create a separate validation project",
+      "passed": true,
+      "elapsed_seconds": 3.299,
+      "result": {
+        "projectId": "workspace"
+      }
+    },
+    {
+      "name": "Import the actual Requests snapshot through ZIP upload",
+      "passed": true,
+      "elapsed_seconds": 3.087,
+      "result": {
+        "snapshot": "968d25b218e14438b309d8e989a1c45a"
+      }
+    },
+    {
+      "name": "Repository-wide actual AI answer, semantic retrieval, progress and checkbox alignment",
+      "passed": false,
+      "elapsed_seconds": 97.041,
+      "error": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"completed\"\nReceived: undefined\n    at captureRawStack (C:\\Users\\dmbbs\\Downloads\\CodePulse\\node_modules\\playwright-core\\lib\\coreBundle.js:9551:17)\n    at callMatcherAsStep (C:\\Users\\dmbbs\\Downloads\\CodePulse\\node_modules\\playwright\\lib\\matchers\\expect.js:13342:57)\n    at Object.toBe (C:\\Users\\dmbbs\\Downloads\\CodePulse\\node_modules\\playwright\\lib\\matchers\\expect.js:13334:23)\n    at C:\\Users\\dmbbs\\Downloads\\CodePulse\\scripts\\validate_workspace_browser.mjs:31:31\n    at async check (C:\\Users\\dmbbs\\Downloads\\CodePulse\\scripts\\validate_workspace_browser.mjs:11:73)\n    at async file:///C:/Users/dmbbs/Downloads/CodePulse/scripts/validate_workspace_browser.mjs:23:2"
+    },
+    {
+      "name": "Cancellation during real model generation reaches the backend",
+      "passed": false,
+      "elapsed_seconds": 11.026,
+      "error": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"cancelled\"\nReceived: undefined\n    at captureRawStack (C:\\Users\\dmbbs\\Downloads\\CodePulse\\node_modules\\playwright-core\\lib\\coreBundle.js:9551:17)\n    at callMatcherAsStep (C:\\Users\\dmbbs\\Downloads\\CodePulse\\node_modules\\playwright\\lib\\matchers\\expect.js:13342:57)\n    at Object.toBe (C:\\Users\\dmbbs\\Downloads\\CodePulse\\node_modules\\playwright\\lib\\matchers\\expect.js:13334:23)\n    at C:\\Users\\dmbbs\\Downloads\\CodePulse\\scripts\\validate_workspace_browser.mjs:36:490\n    at async check (C:\\Users\\dmbbs\\Downloads\\CodePulse\\scripts\\validate_workspace_browser.mjs:11:73)\n    at async file:///C:/Users/dmbbs/Downloads/CodePulse/scripts/validate_workspace_browser.mjs:34:2"
+    },
+    {
+      "name": "Real inference deadline produces a visible timeout error",
+      "passed": true,
+      "elapsed_seconds": 6.916,
+      "result": {
+        "detail": "Project not found."
+      }
+    },
+    {
+      "name": "Requests impact analysis explains sparse links, static ranking and call categories",
+      "passed": true,
+      "elapsed_seconds": 7.629,
+      "result": {
+        "summary": {
+          "changed": 1,
+          "affected": 1,
+          "tests": 347,
+          "recommended": 0
+        },
+        "coverage": {
+          "resolved_internal": 915,
+          "external": 341,
+          "builtins": 420,
+          "unresolved_internal": 100,
+          "unknown": 730
+        },
+        "dependency_context": {
+          "callers": 0,
+          "direct_callees": 0,
+          "message": "No connected callers were resolved for this selection. This is not proof of independence: dynamic dispatch, fixtures and external entry points can be missed. Impact follows callers; outgoing calls are not automatically affected callers."
+        }
+      }
+    },
+    {
+      "name": "Dependency list, source viewing, saved history and regression lab",
+      "passed": true,
+      "elapsed_seconds": 2.011
+    },
+    {
+      "name": "Actual GitHub branch/commit lookup and second-revision comparison",
+      "passed": true,
+      "elapsed_seconds": 8.093
+    },
+    {
+      "name": "Preferences, responsive workspace, persistence and sign-out",
+      "passed": true,
+      "elapsed_seconds": 4.138
+    }
+  ],
+  "page_errors": [],
+  "http_errors": [],
+  "finished_at": "2026-12-02T17:11:07.145Z"
+}

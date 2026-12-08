@@ -1,0 +1,41 @@
+{
+  "scope": "Actual imported Requests on restricted-role PostgreSQL. AI/Redis/Docker checks are separately reported, not mocked.",
+  "checks": [
+    {
+      "name": "Strict script CSP, fresh nonces, hydrated frontend and blocked injected inline script",
+      "passed": false,
+      "error": "Error: expect(received).toBeUndefined()\n\nReceived: true\n    at captureRawStack (C:\\Users\\dmbbs\\Downloads\\CodePulse\\node_modules\\playwright-core\\lib\\coreBundle.js:9551:17)\n    at callMatcherAsStep (C:\\Users\\dmbbs\\Downloads\\CodePulse\\node_modules\\playwright\\lib\\matchers\\expect.js:13342:57)\n    at Object.toBeUndefined (C:\\Users\\dmbbs\\Downloads\\CodePulse\\node_modules\\playwright\\lib\\matchers\\expect.js:13334:23)\n    at C:\\Users\\dmbbs\\Downloads\\CodePulse\\scripts\\validate_release_browser.mjs:18:65\n    at async check (C:\\Users\\dmbbs\\Downloads\\CodePulse\\scripts\\validate_release_browser.mjs:8:73)\n    at async file:///C:/Users/dmbbs/Downloads/CodePulse/scripts/validate_release_browser.mjs:12:2"
+    },
+    {
+      "name": "Create isolated account/project and import actual Requests archive",
+      "passed": true,
+      "result": {
+        "projectId": "cf1d1c86bb644d5895606c0bd29dbdf8"
+      },
+      "elapsed_seconds": 11.92
+    },
+    {
+      "name": "Actual repository-wide source retrieval arrives over event stream; no fake AI answer",
+      "passed": true,
+      "result": {
+        "actual_source_retrieval": true,
+        "real_ai_verified": false,
+        "reason": "Ubuntu/Ollama unavailable; explicit retrieval-only state"
+      },
+      "elapsed_seconds": 8.889
+    },
+    {
+      "name": "Actual Requests analysis, sparse explanations, grouped test pagination and export",
+      "passed": false,
+      "error": "locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Changed function', { exact: true })\u001b[22m\n\n    at C:\\Users\\dmbbs\\Downloads\\CodePulse\\scripts\\validate_release_browser.mjs:42:101\n    at async check (C:\\Users\\dmbbs\\Downloads\\CodePulse\\scripts\\validate_release_browser.mjs:8:73)\n    at async file:///C:/Users/dmbbs/Downloads/CodePulse/scripts/validate_release_browser.mjs:41:2"
+    },
+    {
+      "name": "Preferences persist and mobile layout remains usable",
+      "passed": true,
+      "elapsed_seconds": 3.594
+    }
+  ],
+  "page_errors": [],
+  "deleted_own_validation_project": true,
+  "finished_at": "2026-12-03T03:20:01.994Z"
+}

@@ -1,0 +1,17 @@
+{
+  "status": "not_passed",
+  "attempts": [
+    {
+      "scope": "Actual local model generation, approval, Docker verification and agent investigation",
+      "elapsed_seconds": 57.8,
+      "failure": "Candidate request returned HTTP 503; backend traceback reports sqlite3.OperationalError: disk I/O error during commit.",
+      "verified": false
+    },
+    {
+      "change": "Use a unique browser-test database for each run",
+      "failure": "API readiness timed out after 60 seconds while local WSL services were unavailable. The preceding WSL image-inspection command also failed.",
+      "verified": false
+    }
+  ],
+  "remaining": "Recover locked WSL VM after Windows restart, check services, then rerun the runtime browser scenario. No passing runtime browser evidence is claimed."
+}

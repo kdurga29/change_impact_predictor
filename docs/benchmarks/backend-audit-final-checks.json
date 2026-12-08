@@ -1,0 +1,61 @@
+{
+  "checked_at": 1796536324.4791753,
+  "guest_ready": {
+    "exit_code": 0,
+    "output": "",
+    "stderr": "",
+    "seconds": 18.083
+  },
+  "wsl_memory": {
+    "exit_code": 0,
+    "output": "               total        used        free      shared  buff/cache   available\nMem:            2830         589         462           4        1855        2241\nSwap:           1024           0        1024\n",
+    "stderr": "",
+    "seconds": 1.448
+  },
+  "wsl_services": {
+    "exit_code": 0,
+    "output": "active\nactive\nactive\n",
+    "stderr": "",
+    "seconds": 1.689
+  },
+  "wsl_service_bindings": {
+    "exit_code": 0,
+    "output": "State  Recv-Q Send-Q  Local Address:Port  Peer Address:PortProcess\nLISTEN 0      511         127.0.0.1:6379       0.0.0.0:*          \nLISTEN 0      4096        127.0.0.1:37665      0.0.0.0:*          \nLISTEN 0      1000   10.255.255.254:53         0.0.0.0:*          \nLISTEN 0      4096       127.0.0.54:53         0.0.0.0:*          \nLISTEN 0      4096        127.0.0.1:11434      0.0.0.0:*          \nLISTEN 0      4096    127.0.0.53%lo:53         0.0.0.0:*          \nLISTEN 0      511             [::1]:6379          [::]:*          \n",
+    "stderr": "",
+    "seconds": 0.448
+  },
+  "docker_security": {
+    "exit_code": 0,
+    "output": "[\"name=seccomp,profile=builtin\",\"name=userns\",\"name=cgroupns\"]\n",
+    "stderr": "",
+    "seconds": 1.268
+  },
+  "repository_probe": {
+    "passed": true,
+    "files": 37,
+    "functions": 691,
+    "edges": 808,
+    "unresolved_calls": 1591,
+    "seconds": 8.247324800002389
+  },
+  "source_integrity": {
+    "fingerprinted_files": 163,
+    "changed_or_missing": [],
+    "backend_modules": 55
+  },
+  "suite_memory": {
+    "samples": 666,
+    "minimum_free_physical_mib": 2,
+    "minimum_free_commit_mib": 276,
+    "started_at": 1796535278.9042778,
+    "finished_at": 1796535969.8546588,
+    "duration_seconds": 690.95,
+    "test_file_count": 23,
+    "test_totals": {
+      "tests": 117,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  }
+}

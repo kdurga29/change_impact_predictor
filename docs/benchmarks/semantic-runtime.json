@@ -1,0 +1,237 @@
+{
+  "model": "microsoft/codebert-base",
+  "revision": "3b0952feddeffad0063f274080e3c23d75e7eb39",
+  "artifact_fingerprint": "87ee6f8aa41fe5b02f3b2f897cc790d59fe4af576acb70a2bf67d661a61e26f7",
+  "source_archive_sha256": "ce709c9c71109afc6d0308b3975dab231c03fb414ac572bcbd55e40909f0a2b3",
+  "source_files": [
+    "src/requests/api.py",
+    "src/requests/auth.py",
+    "src/requests/cookies.py",
+    "src/requests/utils.py"
+  ],
+  "vector_index": "FAISS IndexFlatIP, normalized mean-pooled embeddings; SQLite persistence",
+  "measurements": {
+    "keyword": {
+      "recall_at_5": 0.625,
+      "mrr_at_5": 0.5416666666666666,
+      "queries": [
+        {
+          "question": "send an HTTP GET request",
+          "relevant_symbol": "requests.api.get",
+          "rank_at_5": 1,
+          "returned_symbols": [
+            "requests.api.get",
+            "requests.api.request",
+            "requests.api.put",
+            "requests.api.patch",
+            "requests.api.post"
+          ],
+          "seconds": 0.23335350002162158
+        },
+        {
+          "question": "send an HTTP POST request",
+          "relevant_symbol": "requests.api.post",
+          "rank_at_5": 1,
+          "returned_symbols": [
+            "requests.api.post",
+            null,
+            "requests.api.request",
+            null,
+            null
+          ],
+          "seconds": 0.1729656999814324
+        },
+        {
+          "question": "HTTP basic authentication header",
+          "relevant_symbol": "requests.auth._basic_auth_str",
+          "rank_at_5": null,
+          "returned_symbols": [
+            "requests.utils.check_header_validity",
+            "requests.utils._validate_header_part",
+            null,
+            null,
+            null
+          ],
+          "seconds": 0.16941150001366623
+        },
+        {
+          "question": "extract cookies from an HTTP response",
+          "relevant_symbol": "requests.cookies.extract_cookies_to_jar",
+          "rank_at_5": 1,
+          "returned_symbols": [
+            "requests.cookies.extract_cookies_to_jar",
+            null,
+            "requests.utils.dict_from_cookiejar",
+            "requests.api.options",
+            null
+          ],
+          "seconds": 0.16849829998682253
+        },
+        {
+          "question": "convert cookie jar into a dictionary",
+          "relevant_symbol": "requests.utils.dict_from_cookiejar",
+          "rank_at_5": null,
+          "returned_symbols": [
+            null,
+            "requests.cookies.RequestsCookieJar.get_dict",
+            null,
+            "requests.cookies._copy_cookie_jar",
+            "requests.cookies.RequestsCookieJar.set_cookie"
+          ],
+          "seconds": 0.18004089998430572
+        },
+        {
+          "question": "guess JSON encoding from byte content",
+          "relevant_symbol": "requests.utils.guess_json_utf",
+          "rank_at_5": null,
+          "returned_symbols": [
+            "requests.utils.get_unicode_from_response",
+            null,
+            null,
+            "requests.utils.get_encodings_from_content",
+            "requests.utils.get_encoding_from_headers"
+          ],
+          "seconds": 0.3024907999788411
+        },
+        {
+          "question": "remove authentication credentials from URL",
+          "relevant_symbol": "requests.utils.urldefragauth",
+          "rank_at_5": 1,
+          "returned_symbols": [
+            "requests.utils.urldefragauth",
+            "requests.utils.get_auth_from_url",
+            "requests.api.options",
+            "requests.api.delete",
+            null
+          ],
+          "seconds": 0.19145969999954104
+        },
+        {
+          "question": "check whether URI has an allowed scheme",
+          "relevant_symbol": "requests.utils.prepend_scheme_if_needed",
+          "rank_at_5": 3,
+          "returned_symbols": [
+            "requests.utils.requote_uri",
+            null,
+            "requests.utils.prepend_scheme_if_needed",
+            "requests.utils.unquote_unreserved",
+            null
+          ],
+          "seconds": 0.18791759997839108
+        }
+      ]
+    },
+    "hybrid": {
+      "recall_at_5": 0.625,
+      "mrr_at_5": 0.5416666666666666,
+      "queries": [
+        {
+          "question": "send an HTTP GET request",
+          "relevant_symbol": "requests.api.get",
+          "rank_at_5": 1,
+          "returned_symbols": [
+            "requests.api.get",
+            "requests.api.request",
+            "requests.cookies.get_cookie_header",
+            "requests.api.put",
+            "requests.api.patch"
+          ],
+          "seconds": 230.52382580001722
+        },
+        {
+          "question": "send an HTTP POST request",
+          "relevant_symbol": "requests.api.post",
+          "rank_at_5": 1,
+          "returned_symbols": [
+            "requests.api.post",
+            "requests.api.request",
+            null,
+            null,
+            "requests.api.put"
+          ],
+          "seconds": 0.5497646000003442
+        },
+        {
+          "question": "HTTP basic authentication header",
+          "relevant_symbol": "requests.auth._basic_auth_str",
+          "rank_at_5": null,
+          "returned_symbols": [
+            "requests.utils.check_header_validity",
+            "requests.utils._validate_header_part",
+            null,
+            null,
+            null
+          ],
+          "seconds": 0.393232700007502
+        },
+        {
+          "question": "extract cookies from an HTTP response",
+          "relevant_symbol": "requests.cookies.extract_cookies_to_jar",
+          "rank_at_5": 1,
+          "returned_symbols": [
+            "requests.cookies.extract_cookies_to_jar",
+            null,
+            "requests.api.options",
+            "requests.cookies.RequestsCookieJar.itervalues",
+            "requests.cookies.RequestsCookieJar.iterkeys"
+          ],
+          "seconds": 0.3841462999989744
+        },
+        {
+          "question": "convert cookie jar into a dictionary",
+          "relevant_symbol": "requests.utils.dict_from_cookiejar",
+          "rank_at_5": null,
+          "returned_symbols": [
+            "requests.cookies.RequestsCookieJar.items",
+            "requests.cookies.get_cookie_header",
+            "requests.cookies._copy_cookie_jar",
+            "requests.cookies.RequestsCookieJar.iteritems",
+            null
+          ],
+          "seconds": 0.4803175999841187
+        },
+        {
+          "question": "guess JSON encoding from byte content",
+          "relevant_symbol": "requests.utils.guess_json_utf",
+          "rank_at_5": null,
+          "returned_symbols": [
+            "requests.utils.get_unicode_from_response",
+            null,
+            null,
+            "requests.utils.get_encoding_from_headers",
+            "requests.utils.get_encodings_from_content"
+          ],
+          "seconds": 0.42807039999752305
+        },
+        {
+          "question": "remove authentication credentials from URL",
+          "relevant_symbol": "requests.utils.urldefragauth",
+          "rank_at_5": 1,
+          "returned_symbols": [
+            "requests.utils.urldefragauth",
+            "requests.utils.get_auth_from_url",
+            "requests.api.request",
+            "requests.api.get",
+            "requests.api.options"
+          ],
+          "seconds": 0.3567826999933459
+        },
+        {
+          "question": "check whether URI has an allowed scheme",
+          "relevant_symbol": "requests.utils.prepend_scheme_if_needed",
+          "rank_at_5": 3,
+          "returned_symbols": [
+            "requests.utils.requote_uri",
+            "requests.cookies.MockRequest.add_header",
+            "requests.utils.prepend_scheme_if_needed",
+            "requests.utils.unquote_unreserved",
+            null
+          ],
+          "seconds": 0.37497330000041984
+        }
+      ]
+    }
+  },
+  "elapsed_seconds": 246.15097940000123,
+  "limitation": "Eight manually authored source-navigation probes; not held out, not a code-search generalization estimate. No parameters tuned on these probes."
+}

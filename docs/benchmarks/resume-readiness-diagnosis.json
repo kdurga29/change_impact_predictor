@@ -1,0 +1,9 @@
+{
+  "scope": "Actual API request with real unavailable loopback Redis; no Redis/model mocks.",
+  "http_status": 503,
+  "response": {
+    "detail": "Rate limiting service unavailable."
+  },
+  "elapsed_seconds": 2.401698200003011,
+  "root_cause": "The global request rate limiter fails closed before /api/health executes when configured Redis is unavailable."
+}

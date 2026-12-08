@@ -1,0 +1,43 @@
+{
+  "backend": "PostgreSQL",
+  "temporary_cluster": true,
+  "test_exit_code": 0,
+  "output": "{\"status\": \"passed\", \"server\": \"PostgreSQL 18.6 on x86_64-windows, compiled by msvc-19.44.35228, 64-bit\", \"table_counts_before\": {\"users\": 1, \"sessions\": 1, \"projects\": 1, \"snapshots\": 1, \"jobs\": 1, \"patches\": 1, \"schema_version\": 1}, \"table_counts_after\": {\"users\": 1, \"sessions\": 1, \"projects\": 1, \"snapshots\": 1, \"jobs\": 1, \"patches\": 1, \"schema_version\": 1}, \"dump_sha256\": \"75a647632ea695314dc421bee5030d46330393c04ec45faa20ebe6458b6f0996\", \"dump_bytes\": 14931, \"dump_seconds\": 1.5473816999874543, \"restore_seconds\": 0.8904577000066638, \"elapsed_seconds\": 17.615787799993996, \"validated\": [\"Actual custom-format pg_dump/pg_restore to a distinct database\", \"Accounts and persisted login authorization\", \"Project ownership, immutable snapshot source, completed analysis results, manual candidate data and schema version\"], \"scope\": \"Trusted controlled app fixture in a temporary PostgreSQL cluster. No imported code executed. No existing service or database modified.\", \"limitations\": [\"Local restore check only; not deployment-host recovery, external backup retention or disaster-recovery certification.\"]}\n",
+  "stderr": "",
+  "backup_restore": {
+    "status": "passed",
+    "server": "PostgreSQL 18.6 on x86_64-windows, compiled by msvc-19.44.35228, 64-bit",
+    "table_counts_before": {
+      "users": 1,
+      "sessions": 1,
+      "projects": 1,
+      "snapshots": 1,
+      "jobs": 1,
+      "patches": 1,
+      "schema_version": 1
+    },
+    "table_counts_after": {
+      "users": 1,
+      "sessions": 1,
+      "projects": 1,
+      "snapshots": 1,
+      "jobs": 1,
+      "patches": 1,
+      "schema_version": 1
+    },
+    "dump_sha256": "75a647632ea695314dc421bee5030d46330393c04ec45faa20ebe6458b6f0996",
+    "dump_bytes": 14931,
+    "dump_seconds": 1.5473816999874543,
+    "restore_seconds": 0.8904577000066638,
+    "elapsed_seconds": 17.615787799993996,
+    "validated": [
+      "Actual custom-format pg_dump/pg_restore to a distinct database",
+      "Accounts and persisted login authorization",
+      "Project ownership, immutable snapshot source, completed analysis results, manual candidate data and schema version"
+    ],
+    "scope": "Trusted controlled app fixture in a temporary PostgreSQL cluster. No imported code executed. No existing service or database modified.",
+    "limitations": [
+      "Local restore check only; not deployment-host recovery, external backup retention or disaster-recovery certification."
+    ]
+  }
+}

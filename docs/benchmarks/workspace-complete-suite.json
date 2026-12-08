@@ -1,0 +1,60 @@
+{
+  "backend": "PostgreSQL",
+  "temporary_cluster": true,
+  "test_exit_code": 0,
+  "output": "........................................................................ [ 77%]\n.....................                                                    [100%]\n93 passed in 87.34s (0:01:27)\n\n.....                                                                    [100%]\n============================== warnings summary ===============================\ntests/test_gnn.py: 175 warnings\n  C:\\Users\\dmbbs\\Downloads\\CodePulse\\.venv\\Lib\\site-packages\\torch_geometric\\inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.\n    return typing._eval_type(value, _globals, None)  # type: ignore\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n5 passed, 175 warnings in 31.85s\n\n.                                                                        [100%]\n1 passed in 23.62s\n\n.                                                                        [100%]\n1 passed in 33.48s\n\n...                                                                      [100%]\n3 passed in 214.87s (0:03:34)\n\n103 passed, 0 failed, 0 errors, 0 skipped (actual JUnit aggregate)",
+  "batches": [
+    {
+      "selection": [
+        "--ignore=tests/test_gnn.py",
+        "--ignore=tests/test_semantic_runtime.py",
+        "--ignore=tests/test_mcp.py",
+        "--ignore=tests/test_runtime_integrations.py"
+      ],
+      "exit_code": 0,
+      "output": "........................................................................ [ 77%]\n.....................                                                    [100%]\n93 passed in 87.34s (0:01:27)\n",
+      "stderr": ""
+    },
+    {
+      "selection": [
+        "tests/test_gnn.py"
+      ],
+      "exit_code": 0,
+      "output": ".....                                                                    [100%]\n============================== warnings summary ===============================\ntests/test_gnn.py: 175 warnings\n  C:\\Users\\dmbbs\\Downloads\\CodePulse\\.venv\\Lib\\site-packages\\torch_geometric\\inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.\n    return typing._eval_type(value, _globals, None)  # type: ignore\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n5 passed, 175 warnings in 31.85s\n",
+      "stderr": ""
+    },
+    {
+      "selection": [
+        "tests/test_semantic_runtime.py"
+      ],
+      "exit_code": 0,
+      "output": ".                                                                        [100%]\n1 passed in 23.62s\n",
+      "stderr": ""
+    },
+    {
+      "selection": [
+        "tests/test_mcp.py"
+      ],
+      "exit_code": 0,
+      "output": ".                                                                        [100%]\n1 passed in 33.48s\n",
+      "stderr": ""
+    },
+    {
+      "selection": [
+        "tests/test_runtime_integrations.py"
+      ],
+      "exit_code": 0,
+      "output": "...                                                                      [100%]\n3 passed in 214.87s (0:03:34)\n",
+      "stderr": ""
+    }
+  ],
+  "junit_counts": {
+    "tests": 103,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "installed_software": false,
+  "test_scope": "all",
+  "isolated_ml_processes": true
+}

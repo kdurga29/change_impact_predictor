@@ -1,0 +1,14 @@
+{
+    "checked_at":  "2026-12-02T21:23:28.8704651+05:30",
+    "command":  ".venv/Scripts/python.exe run.py --local-integrations --port 8020",
+    "health":  {
+                   "status":  "ok",
+                   "execution":  "configured; attestation and candidate approval required",
+                   "ranker":  "static distance baseline",
+                   "semantic_model":  "configured",
+                   "local_model":  "configured"
+               },
+    "ready":  {
+                  "status":  "ready"
+              }
+}

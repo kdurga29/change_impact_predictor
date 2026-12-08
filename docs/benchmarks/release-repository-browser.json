@@ -1,0 +1,46 @@
+{
+  "scope": "Actual imported Requests on restricted-role PostgreSQL. AI/Redis/Docker checks are separately reported, not mocked.",
+  "checks": [
+    {
+      "name": "Strict script CSP, fresh nonces, hydrated frontend and blocked injected inline script",
+      "passed": true,
+      "result": {
+        "csp": "default-src 'self'; script-src 'self' 'nonce-YmQxZmI1ZDYtYjI1Ni00ZGIxLThhYWQtMGYzZmQ3MWUzMTEx' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "nonce_changes": true,
+        "inline_injection_blocked": true
+      },
+      "elapsed_seconds": 2.469
+    },
+    {
+      "name": "Create isolated account/project and import actual Requests archive",
+      "passed": true,
+      "result": {
+        "projectId": "5b702beb3f9d4d1d9d4c4eb28cb5df02"
+      },
+      "elapsed_seconds": 4.149
+    },
+    {
+      "name": "Actual repository-wide source retrieval arrives over event stream; no fake AI answer",
+      "passed": true,
+      "result": {
+        "actual_source_retrieval": true,
+        "real_ai_verified": false,
+        "reason": "Ubuntu/Ollama unavailable; explicit retrieval-only state"
+      },
+      "elapsed_seconds": 2.55
+    },
+    {
+      "name": "Actual Requests analysis, sparse explanations, grouped test pagination and export",
+      "passed": true,
+      "elapsed_seconds": 4.547
+    },
+    {
+      "name": "Preferences persist and mobile layout remains usable",
+      "passed": true,
+      "elapsed_seconds": 1.934
+    }
+  ],
+  "page_errors": [],
+  "deleted_own_validation_project": true,
+  "finished_at": "2026-12-03T03:39:59.757Z"
+}

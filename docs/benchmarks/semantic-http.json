@@ -1,0 +1,18 @@
+{
+  "transport": "actual loopback HTTP /api/explain",
+  "status": "passed",
+  "startup_seconds": 24.7409556999919,
+  "request_seconds": 0.8990957000060007,
+  "retrieval": {
+    "mode": "semantic + keyword + dependencies",
+    "semantic_available": true,
+    "embedding_model": "C:\\Users\\dmbbs\\Downloads\\CodePulse\\models\\codebert-base"
+  },
+  "returned_symbols": [
+    "billing.invoice_total",
+    "image.image_dimensions"
+  ],
+  "model_inference": "Embedding inference only; no coding model configured.",
+  "temporary_database": true,
+  "imported_source_execution": false
+}

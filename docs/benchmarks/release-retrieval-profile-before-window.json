@@ -1,0 +1,77 @@
+{
+  "scope": "Actual imported Requests source; retrieval only, no Ollama/agent or end-to-end latency claim.",
+  "new_vector_store_existed": false,
+  "runs": [
+    {
+      "cache": "cold",
+      "elapsed_seconds": 87.418,
+      "metadata": {
+        "mode": "semantic + keyword + dependencies",
+        "semantic_available": true,
+        "total_chunks": 994,
+        "embedding_model": "C:\\Users\\dmbbs\\Downloads\\CodePulse\\models\\codebert-base",
+        "semantic_candidates": 12,
+        "semantic_scope": "Lexical shortlist of at most 12 chunks; not full-repository semantic recall.",
+        "elapsed_seconds": 87.379
+      },
+      "sources": [
+        {
+          "file": "tests/test_requests.py",
+          "line": 624
+        },
+        {
+          "file": "src/requests/_types.py",
+          "line": 47
+        },
+        {
+          "file": "src/requests/adapters.py",
+          "line": 565
+        },
+        {
+          "file": "src/requests/_types.py",
+          "line": 41
+        },
+        {
+          "file": "src/requests/cookies.py",
+          "line": 153
+        }
+      ]
+    },
+    {
+      "cache": "warm",
+      "elapsed_seconds": 4.246,
+      "metadata": {
+        "mode": "semantic + keyword + dependencies",
+        "semantic_available": true,
+        "total_chunks": 994,
+        "embedding_model": "C:\\Users\\dmbbs\\Downloads\\CodePulse\\models\\codebert-base",
+        "semantic_candidates": 12,
+        "semantic_scope": "Lexical shortlist of at most 12 chunks; not full-repository semantic recall.",
+        "elapsed_seconds": 4.243
+      },
+      "sources": [
+        {
+          "file": "tests/test_requests.py",
+          "line": 624
+        },
+        {
+          "file": "src/requests/_types.py",
+          "line": 47
+        },
+        {
+          "file": "src/requests/adapters.py",
+          "line": 565
+        },
+        {
+          "file": "src/requests/_types.py",
+          "line": 41
+        },
+        {
+          "file": "src/requests/cookies.py",
+          "line": 153
+        }
+      ]
+    }
+  ],
+  "profile": "         13635919 function calls (12518918 primitive calls) in 91.535 seconds\n\n   Ordered by: cumulative time\n   List reduced from 12673 to 25 due to restriction <25>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n    860/4    0.078    0.000   53.819   13.455 C:\\Users\\dmbbs\\Downloads\\CodePulse\\.venv\\Lib\\site-packages\\torch\\nn\\modules\\module.py:1783(_wrapped_call_impl)\n    860/4    0.075    0.000   53.818   13.454 C:\\Users\\dmbbs\\Downloads\\CodePulse\\.venv\\Lib\\site-packages\\torch\\nn\\modules\\module.py:1791(_call_impl)\n        4    0.004    0.001   53.815   13.454 C:\\Users\\dmbbs\\Downloads\\CodePulse\\.venv\\Lib\\site-packages\\transformers\\utils\\generic.py:1157(wrapper)\n        4    0.003    0.001   53.809   13.452 C:\\Users\\dmbbs\\Downloads\\CodePulse\\.venv\\Lib\\site-packages\\transformers\\utils\\output_capturing.py:326(wrapper)\n    156/4    0.075    0.000   53.802   13.451 C:\\Users\\dmbbs\\Downloads\\CodePulse\\.venv\\Lib\\site-packages\\transformers\\utils\\deprecation.py:126(wrapped_func)\n        4    0.003    0.001   53.798   13.450 C:\\Users\\dmbbs\\Downloads\\CodePulse\\.venv\\Lib\\site-packages\\transformers\\models\\roberta\\modeling_roberta.py:578(forward)\n        4    0.031    0.008   52.933   13.233 C:\\Users\\dmbbs\\Downloads\\CodePulse\\.venv\\Lib\\site-packages\\transformers\\models\\roberta\\modeling_roberta.py:498(forward)\n       48    0.002    0.000   52.882    1.102 C:\\Users\\dmbbs\\Downloads\\CodePulse\\.venv\\Lib\\site-packages\\transformers\\modeling_layers.py:89(forward_with_checkpointing)\n       48    0.003    0.000   52.837    1.101 C:\\Users\\dmbbs\\Downloads\\CodePulse\\.venv\\Lib\\site-packages\\transformers\\models\\roberta\\modeling_roberta.py:421(forward)\n        2    0.037    0.018   46.534   23.267 C:\\Users\\dmbbs\\Downloads\\CodePulse\\.venv\\Lib\\site-packages\\torch\\autograd\\grad_mode.py:294(__exit__)\n      292    0.006    0.000   41.517    0.142 C:\\Users\\dmbbs\\Downloads\\CodePulse\\.venv\\Lib\\site-packages\\torch\\nn\\modules\\linear.py:130(forward)\n      292   41.480    0.142   41.480    0.142 {built-in method torch._C._nn.linear}\n       48    0.325    0.007   33.614    0.700 C:\\Users\\dmbbs\\Downloads\\CodePulse\\.venv\\Lib\\site-packages\\transformers\\pytorch_utils.py:124(apply_chunking_to_forward)\n       48    0.003    0.000   33.270    0.693 C:\\Users\\dmbbs\\Downloads\\CodePulse\\.venv\\Lib\\site-packages\\transformers\\models\\roberta\\modeling_roberta.py:461(feed_forward_chunk)\n       48    0.029    0.001   19.212    0.400 C:\\Users\\dmbbs\\Downloads\\CodePulse\\.venv\\Lib\\site-packages\\transformers\\models\\roberta\\modeling_roberta.py:350(forward)\n       48    0.020    0.000   17.796    0.371 C:\\Users\\dmbbs\\Downloads\\CodePulse\\.venv\\Lib\\site-packages\\transformers\\models\\roberta\\modeling_roberta.py:381(forward)\n       48    0.553    0.012   15.459    0.322 C:\\Users\\dmbbs\\Downloads\\CodePulse\\.venv\\Lib\\site-packages\\transformers\\models\\roberta\\modeling_roberta.py:394(forward)\n       48    0.090    0.002   15.396    0.321 C:\\Users\\dmbbs\\Downloads\\CodePulse\\.venv\\Lib\\site-packages\\transformers\\models\\roberta\\modeling_roberta.py:210(forward)\n      3/2    0.014    0.005   12.724    6.362 C:\\Users\\dmbbs\\Downloads\\CodePulse\\.venv\\Lib\\site-packages\\torch\\autograd\\grad_mode.py:290(__enter__)\n       56    0.002    0.000   11.166    0.199 C:\\Users\\dmbbs\\Downloads\\CodePulse\\.venv\\Lib\\site-packages\\torch\\library.py:882(wrap)\n      183    0.028    0.000    8.511    0.047 C:\\Users\\dmbbs\\Downloads\\CodePulse\\.venv\\Lib\\site-packages\\torch\\library.py:272(define)\n        5    0.000    0.000    8.418    1.684 C:\\Users\\dmbbs\\Downloads\\CodePulse\\.venv\\Lib\\site-packages\\torch\\library.py:1268(register)\n     2082    0.094    0.000    7.973    0.004 <frozen importlib._bootstrap_external>:1093(get_code)\n        4    0.007    0.002    7.693    1.923 C:\\Users\\dmbbs\\Downloads\\CodePulse\\codepulse_core\\engine.py:112(index)\n        4    0.005    0.001    7.686    1.921 C:\\Users\\dmbbs\\Downloads\\CodePulse\\codepulse_core\\engine.py:90(index_report)\n\n\n"
+}

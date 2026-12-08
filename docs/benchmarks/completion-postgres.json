@@ -1,0 +1,25 @@
+{
+  "backend": "PostgreSQL",
+  "temporary_cluster": true,
+  "test_exit_code": 0,
+  "output": "..                                                                       [100%]\n2 passed in 17.04s\n\n2 passed, 0 failed, 0 errors, 0 skipped (actual JUnit aggregate)",
+  "batches": [
+    {
+      "selection": [
+        "tests/test_postgres.py"
+      ],
+      "exit_code": 0,
+      "output": "..                                                                       [100%]\n2 passed in 17.04s\n",
+      "stderr": ""
+    }
+  ],
+  "junit_counts": {
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "installed_software": false,
+  "test_scope": "postgres",
+  "isolated_ml_processes": false
+}

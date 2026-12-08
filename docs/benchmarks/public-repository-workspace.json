@@ -1,0 +1,3646 @@
+{
+  "started_at": "2026-12-02T17:52:58.599Z",
+  "checks": [
+    {
+      "name": "Import genuine public tqdm fixed and buggy archives",
+      "passed": true,
+      "result": {
+        "projectId": "af92682deb39496bbdd6531c584155f2",
+        "baseline": "f2490f7b2d1e49d48cd36f93cc69c16e",
+        "changed": "1f34fc891b204c77bab394d823e81f9f"
+      },
+      "elapsed_seconds": 7.239
+    },
+    {
+      "name": "Compare actual public revisions and inspect graph controls",
+      "passed": true,
+      "elapsed_seconds": 2.127
+    },
+    {
+      "name": "Actual AI answer for a focused public-repository function",
+      "passed": true,
+      "result": {
+        "id": "019188495a6a44a28433b3f9ce08af01",
+        "state": "completed",
+        "progress": 100,
+        "message": "Answer ready",
+        "elapsed_seconds": 64.2,
+        "result": {
+          "trace": [
+            {
+              "action": "analyze",
+              "kind": "observed fact",
+              "detail": {
+                "symbol": "tqdm.contrib.tenumerate",
+                "resolved_edges": 281,
+                "unresolved_calls": 1589
+              }
+            },
+            {
+              "action": "retrieve",
+              "kind": "observed fact",
+              "detail": {
+                "sources": [
+                  {
+                    "file": "tqdm/contrib/__init__.py",
+                    "line": 24
+                  },
+                  {
+                    "file": "tqdm/tests/tests_contrib.py",
+                    "line": 24
+                  },
+                  {
+                    "file": "tqdm/tests/tests_contrib.py",
+                    "line": 16
+                  },
+                  {
+                    "file": "examples/include_no_requirements.py",
+                    "line": 1
+                  },
+                  {
+                    "file": "tqdm/tests/tests_tqdm.py",
+                    "line": 846
+                  }
+                ],
+                "retrieval": {
+                  "mode": "semantic + keyword + dependencies",
+                  "semantic_available": true,
+                  "total_chunks": 470,
+                  "embedding_model": "C:\\Users\\dmbbs\\Downloads\\CodePulse\\models\\codebert-base",
+                  "semantic_candidates": 12,
+                  "semantic_scope": "Lexical shortlist of at most 12 chunks; not full-repository semantic recall.",
+                  "elapsed_seconds": 2.049
+                }
+              }
+            },
+            {
+              "action": "recommend_tests",
+              "kind": "static prediction",
+              "detail": {
+                "tests": [
+                  "tqdm.tests.tests_contrib.test_enumerate",
+                  "tqdm.tests.tests_contrib.test_enumerate_numpy"
+                ],
+                "limitation": "Reachability does not establish a regression."
+              }
+            },
+            {
+              "action": "explain",
+              "kind": "unverified hypothesis",
+              "status": "completed",
+              "detail": {
+                "answer": "The `tqdm.contrib.tenumerate` function in the `tqdm` library is designed to enumerate over numpy arrays in a way that is compatible with the tqdm progress bar. It uses `numpy.ndenumerate` to generate the indices and values of the array, which are then passed to the tqdm progress bar. The function handles numpy arrays by converting them to a list of tuples, which is then passed to the tqdm progress bar. The function is useful for iterating over large numpy arrays in a way that provides feedback to the user about the progress of the iteration.\nSources: tqdm/contrib/__init__.py:24, tqdm/tests/tests_contrib.py:24",
+                "mode": "local model, unverified explanation",
+                "citations_in_answer": [
+                  "tqdm/contrib/__init__.py:24",
+                  "tqdm/tests/tests_contrib.py:24"
+                ]
+              }
+            }
+          ],
+          "evidence": [
+            {
+              "file": "tqdm/contrib/__init__.py",
+              "line": 24,
+              "end": 41,
+              "symbol": "tqdm.contrib.tenumerate",
+              "text": "def tenumerate(iterable, start=0, total=None, tqdm_class=tqdm_auto,\n               **tqdm_kwargs):\n    \"\"\"\n    Equivalent of `numpy.ndenumerate` or builtin `enumerate`.\n\n    Parameters\n    ----------\n    tqdm_class  : [default: tqdm.auto.tqdm].\n    \"\"\"\n    try:\n        import numpy as np\n    except ImportError:\n        pass\n    else:\n        if isinstance(iterable, np.ndarray):\n            return tqdm_class(np.ndenumerate(iterable),\n                              total=total or len(iterable), **tqdm_kwargs)\n    return enumerate(tqdm_class(iterable, start, **tqdm_kwargs))",
+              "score": 0.58657
+            },
+            {
+              "file": "tqdm/tests/tests_contrib.py",
+              "line": 24,
+              "end": 32,
+              "symbol": "tqdm.tests.tests_contrib.test_enumerate_numpy",
+              "text": "def test_enumerate_numpy():\n    \"\"\"Test contrib.tenumerate(numpy.ndarray)\"\"\"\n    try:\n        import numpy as np\n    except ImportError:\n        raise SkipTest\n    with closing(StringIO()) as our_file:\n        a = np.arange(9)\n        assert list(tenumerate(a, file=our_file)) == list(np.ndenumerate(a))",
+              "score": 0.57752
+            },
+            {
+              "file": "tqdm/tests/tests_contrib.py",
+              "line": 16,
+              "end": 20,
+              "symbol": "tqdm.tests.tests_contrib.test_enumerate",
+              "text": "def test_enumerate():\n    \"\"\"Test contrib.tenumerate\"\"\"\n    with closing(StringIO()) as our_file:\n        a = range(9)\n        assert list(tenumerate(a, file=our_file)) == list(enumerate(a))",
+              "score": 0.56884
+            },
+            {
+              "file": "examples/include_no_requirements.py",
+              "line": 1,
+              "end": 9,
+              "symbol": null,
+              "text": "# How to import tqdm without enforcing it as a dependency\ntry:\n    from tqdm import tqdm\nexcept ImportError:\n\n    def tqdm(*args, **kwargs):\n        if args:\n            return args[0]\n        return kwargs.get('iterable', None)",
+              "score": 0.56824
+            },
+            {
+              "file": "tqdm/tests/tests_tqdm.py",
+              "line": 846,
+              "end": 858,
+              "symbol": "tqdm.tests.tests_tqdm.test_rlock_creation",
+              "text": "def test_rlock_creation():\n    \"\"\"Test that importing tqdm does not create multiprocessing objects.\"\"\"\n    import multiprocessing as mp\n    if sys.version_info < (3, 3):\n        # unittest.mock is a 3.3+ feature\n        raise SkipTest\n\n    # Use 'spawn' instead of 'fork' so that the process does not inherit any\n    # globals that have been constructed by running other tests\n    ctx = mp.get_context('spawn')\n    with ctx.Pool(1) as pool:\n        # The pool will propagate the error if the target method fails\n        pool.apply(_rlock_creation_target)",
+              "score": 0.55143
+            }
+          ],
+          "tests": [
+            {
+              "id": "tqdm.tests.tests_contrib.test_enumerate",
+              "file": "tqdm/tests/tests_contrib.py",
+              "line": 16,
+              "test": true,
+              "distance": 1,
+              "path": [
+                "tqdm.contrib.tenumerate",
+                "tqdm.tests.tests_contrib.test_enumerate"
+              ],
+              "features": [
+                1,
+                0,
+                1,
+                1,
+                0
+              ],
+              "baseline": 0.5,
+              "score": 0.5
+            },
+            {
+              "id": "tqdm.tests.tests_contrib.test_enumerate_numpy",
+              "file": "tqdm/tests/tests_contrib.py",
+              "line": 24,
+              "test": true,
+              "distance": 1,
+              "path": [
+                "tqdm.contrib.tenumerate",
+                "tqdm.tests.tests_contrib.test_enumerate_numpy"
+              ],
+              "features": [
+                1,
+                0,
+                2,
+                1,
+                0
+              ],
+              "baseline": 0.5,
+              "score": 0.5
+            }
+          ],
+          "analysis": {
+            "call_coverage": {
+              "resolved_internal": 557,
+              "external": 323,
+              "builtins": 380,
+              "unresolved_internal": 63,
+              "unknown": 823
+            },
+            "dependency_context": {
+              "callers": 2,
+              "direct_callees": 0,
+              "message": "Impact follows resolved callers of the changed functions. Unlinked tests are grouped separately and may still fail."
+            },
+            "ranking_explanation": "Imported repositories use static call distance. Trained ML/GNN checkpoints are evaluation artifacts from a small three-project benchmark; none has been validated and promoted for this repository. Scores order tests and are not failure probabilities.",
+            "resolution_summary": {
+              "total_calls": 2146,
+              "resolved_calls": 557,
+              "unresolved_calls": 1589,
+              "categories": {
+                "ambiguous_import": 103,
+                "builtin": 380,
+                "constructed_receiver": 27,
+                "constructor": 25,
+                "dynamic_binding": 67,
+                "dynamic_callable": 120,
+                "expression_binding": 7,
+                "external_dependency": 323,
+                "import": 1,
+                "parameter_callable": 20,
+                "parameter_receiver": 115,
+                "unknown_receiver": 390,
+                "unresolved_local_import": 11
+              },
+              "source_roots": [],
+              "limitation": "Static call edges; unknown receiver types and ambiguous bindings stay unresolved."
+            },
+            "unresolved_details": [
+              {
+                "caller": ".meta.mkdocs.doc2rst",
+                "file": ".meta/mkdocs.py",
+                "line": 32,
+                "column": 11,
+                "call": "doc.replace",
+                "category": "parameter_receiver"
+              },
+              {
+                "caller": ".meta.mkdocs.doc2rst",
+                "file": ".meta/mkdocs.py",
+                "line": 34,
+                "column": 15,
+                "call": "doc.replace",
+                "category": "parameter_receiver"
+              },
+              {
+                "caller": ".meta.mkdocs.doc2rst",
+                "file": ".meta/mkdocs.py",
+                "line": 36,
+                "column": 15,
+                "call": "dedent",
+                "category": "external_dependency"
+              },
+              {
+                "caller": ".meta.mkdocs.doc2rst",
+                "file": ".meta/mkdocs.py",
+                "line": 38,
+                "column": 19,
+                "call": "'\\n'.join",
+                "category": "dynamic_callable"
+              },
+              {
+                "caller": ".meta.mkdocs.doc2rst",
+                "file": ".meta/mkdocs.py",
+                "line": 39,
+                "column": 39,
+                "call": "doc.split",
+                "category": "parameter_receiver"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 39,
+                "column": 12,
+                "call": "argopt(__doc__, version=__version__).parse_args",
+                "category": "dynamic_callable"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 39,
+                "column": 12,
+                "call": "argopt",
+                "category": "external_dependency"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 42,
+                "column": 5,
+                "call": "logging.basicConfig",
+                "category": "external_dependency"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 42,
+                "column": 31,
+                "call": "getattr",
+                "category": "builtin"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 44,
+                "column": 11,
+                "call": "logging.getLogger",
+                "category": "external_dependency"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 45,
+                "column": 5,
+                "call": "log.debug",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 50,
+                "column": 16,
+                "call": "subprocess.check_output(['7z', 'l', fn]).strip",
+                "category": "dynamic_callable"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 50,
+                "column": 16,
+                "call": "subprocess.check_output",
+                "category": "external_dependency"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 51,
+                "column": 17,
+                "call": "RE_SCN.findall",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 54,
+                "column": 9,
+                "call": "log.debug",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 55,
+                "column": 18,
+                "call": "map",
+                "category": "builtin"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 57,
+                "column": 18,
+                "call": "range",
+                "category": "builtin"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 58,
+                "column": 24,
+                "call": "sum",
+                "category": "builtin"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 58,
+                "column": 28,
+                "call": "map",
+                "category": "builtin"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 60,
+                "column": 17,
+                "call": "log.warn",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 62,
+                "column": 17,
+                "call": "dict",
+                "category": "builtin"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 62,
+                "column": 26,
+                "call": "int",
+                "category": "builtin"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 72,
+                "column": 5,
+                "call": "log.info",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 72,
+                "column": 14,
+                "call": "'Extracting from {:d} file(s)'.format",
+                "category": "dynamic_callable"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 72,
+                "column": 52,
+                "call": "len",
+                "category": "builtin"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 73,
+                "column": 21,
+                "call": "sum",
+                "category": "builtin"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 73,
+                "column": 58,
+                "call": "zips.values",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 73,
+                "column": 25,
+                "call": "sum",
+                "category": "builtin"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 73,
+                "column": 29,
+                "call": "fcomp.values",
+                "category": "expression_binding"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 75,
+                "column": 26,
+                "call": "zips.items",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 76,
+                "column": 22,
+                "call": "pty.openpty",
+                "category": "external_dependency"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 77,
+                "column": 18,
+                "call": "subprocess.Popen",
+                "category": "external_dependency"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 82,
+                "column": 13,
+                "call": "os.close",
+                "category": "external_dependency"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 83,
+                "column": 18,
+                "call": "io.open",
+                "category": "external_dependency"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 84,
+                "column": 33,
+                "call": "sum",
+                "category": "builtin"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 84,
+                "column": 37,
+                "call": "fcomp.values",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 84,
+                "column": 62,
+                "call": "len",
+                "category": "builtin"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 86,
+                "column": 28,
+                "call": "hasattr",
+                "category": "builtin"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 87,
+                "column": 37,
+                "call": "tall._time",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 90,
+                "column": 37,
+                "call": "m.readline",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 93,
+                "column": 30,
+                "call": "l_raw.strip",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 94,
+                "column": 28,
+                "call": "ln.startswith",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 95,
+                "column": 38,
+                "call": "ln.lstrip('Extracting').lstrip",
+                "category": "dynamic_callable"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 95,
+                "column": 38,
+                "call": "ln.lstrip",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 96,
+                "column": 33,
+                "call": "fcomp.get",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 97,
+                "column": 29,
+                "call": "t.update",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 98,
+                "column": 29,
+                "call": "tall.update",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 100,
+                "column": 36,
+                "call": "any",
+                "category": "builtin"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 101,
+                "column": 37,
+                "call": "ln.startswith",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 106,
+                "column": 36,
+                "call": "ln.startswith",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 108,
+                "column": 41,
+                "call": "t.write",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 108,
+                "column": 49,
+                "call": "t.format_interval",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 110,
+                "column": 45,
+                "call": "ln.lstrip",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 112,
+                "column": 37,
+                "call": "t.write",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "examples.7zx.main",
+                "file": "examples/7zx.py",
+                "line": 113,
+                "column": 13,
+                "call": "ex.wait",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "examples.include_no_requirements.tqdm",
+                "file": "examples/include_no_requirements.py",
+                "line": 9,
+                "column": 16,
+                "call": "kwargs.get",
+                "category": "parameter_receiver"
+              },
+              {
+                "caller": "examples.parallel_bars.progresser",
+                "file": "examples/parallel_bars.py",
+                "line": 16,
+                "column": 16,
+                "call": "random",
+                "category": "external_dependency"
+              },
+              {
+                "caller": "examples.parallel_bars.progresser",
+                "file": "examples/parallel_bars.py",
+                "line": 18,
+                "column": 12,
+                "call": "'#{}, est. {:<04.2}s'.format",
+                "category": "dynamic_callable"
+              },
+              {
+                "caller": "examples.parallel_bars.progresser",
+                "file": "examples/parallel_bars.py",
+                "line": 22,
+                "column": 9,
+                "call": "sleep",
+                "category": "external_dependency"
+              },
+              {
+                "caller": "examples.redirect_print.std_out_err_redirect_tqdm",
+                "file": "examples/redirect_print.py",
+                "line": 26,
+                "column": 34,
+                "call": "map",
+                "category": "builtin"
+              },
+              {
+                "caller": "examples.redirect_print.some_fun",
+                "file": "examples/redirect_print.py",
+                "line": 37,
+                "column": 5,
+                "call": "print",
+                "category": "builtin"
+              },
+              {
+                "caller": "examples.redirect_print.some_fun",
+                "file": "examples/redirect_print.py",
+                "line": 37,
+                "column": 11,
+                "call": "'Fee, fi, fo,'.split",
+                "category": "dynamic_callable"
+              },
+              {
+                "caller": "examples.tqdm_wget.my_hook.update_to",
+                "file": "examples/tqdm_wget.py",
+                "line": 56,
+                "column": 9,
+                "call": "t.update",
+                "category": "parameter_receiver"
+              },
+              {
+                "caller": "setup.find_packages",
+                "file": "setup.py",
+                "line": 12,
+                "column": 42,
+                "call": "os.walk",
+                "category": "external_dependency"
+              },
+              {
+                "caller": "setup.find_packages",
+                "file": "setup.py",
+                "line": 11,
+                "column": 17,
+                "call": "folder.replace('/', '.').lstrip",
+                "category": "dynamic_callable"
+              },
+              {
+                "caller": "setup.find_packages",
+                "file": "setup.py",
+                "line": 11,
+                "column": 17,
+                "call": "folder.replace",
+                "category": "expression_binding"
+              },
+              {
+                "caller": "tqdm.tqdm_notebook",
+                "file": "tqdm/__init__.py",
+                "line": 25,
+                "column": 5,
+                "call": "warn",
+                "category": "external_dependency"
+              },
+              {
+                "caller": "tqdm.tnrange",
+                "file": "tqdm/__init__.py",
+                "line": 38,
+                "column": 5,
+                "call": "warn",
+                "category": "external_dependency"
+              },
+              {
+                "caller": "tqdm._monitor.TMonitor.__init__",
+                "file": "tqdm/_monitor.py",
+                "line": 33,
+                "column": 9,
+                "call": "Thread.__init__",
+                "category": "external_dependency"
+              },
+              {
+                "caller": "tqdm._monitor.TMonitor.__init__",
+                "file": "tqdm/_monitor.py",
+                "line": 35,
+                "column": 27,
+                "call": "Event",
+                "category": "external_dependency"
+              },
+              {
+                "caller": "tqdm._monitor.TMonitor.__init__",
+                "file": "tqdm/_monitor.py",
+                "line": 47,
+                "column": 9,
+                "call": "atexit.register",
+                "category": "external_dependency"
+              },
+              {
+                "caller": "tqdm._monitor.TMonitor.__init__",
+                "file": "tqdm/_monitor.py",
+                "line": 48,
+                "column": 9,
+                "call": "self.start",
+                "category": "constructed_receiver"
+              },
+              {
+                "caller": "tqdm._monitor.TMonitor.exit",
+                "file": "tqdm/_monitor.py",
+                "line": 51,
+                "column": 9,
+                "call": "self.was_killed.set",
+                "category": "parameter_receiver"
+              },
+              {
+                "caller": "tqdm._monitor.TMonitor.exit",
+                "file": "tqdm/_monitor.py",
+                "line": 52,
+                "column": 24,
+                "call": "current_thread",
+                "category": "external_dependency"
+              },
+              {
+                "caller": "tqdm._monitor.TMonitor.exit",
+                "file": "tqdm/_monitor.py",
+                "line": 53,
+                "column": 13,
+                "call": "self.join",
+                "category": "constructed_receiver"
+              },
+              {
+                "caller": "tqdm._monitor.TMonitor.get_instances",
+                "file": "tqdm/_monitor.py",
+                "line": 58,
+                "column": 28,
+                "call": "self.tqdm_cls._instances.copy",
+                "category": "parameter_receiver"
+              },
+              {
+                "caller": "tqdm._monitor.TMonitor.get_instances",
+                "file": "tqdm/_monitor.py",
+                "line": 60,
+                "column": 20,
+                "call": "hasattr",
+                "category": "builtin"
+              },
+              {
+                "caller": "tqdm._monitor.TMonitor.run",
+                "file": "tqdm/_monitor.py",
+                "line": 63,
+                "column": 17,
+                "call": "self._time",
+                "category": "constructed_receiver"
+              },
+              {
+                "caller": "tqdm._monitor.TMonitor.run",
+                "file": "tqdm/_monitor.py",
+                "line": 69,
+                "column": 13,
+                "call": "self.was_killed.wait",
+                "category": "parameter_receiver"
+              },
+              {
+                "caller": "tqdm._monitor.TMonitor.run",
+                "file": "tqdm/_monitor.py",
+                "line": 71,
+                "column": 16,
+                "call": "self.was_killed.is_set",
+                "category": "parameter_receiver"
+              },
+              {
+                "caller": "tqdm._monitor.TMonitor.run",
+                "file": "tqdm/_monitor.py",
+                "line": 75,
+                "column": 18,
+                "call": "self.tqdm_cls.get_lock",
+                "category": "parameter_receiver"
+              },
+              {
+                "caller": "tqdm._monitor.TMonitor.run",
+                "file": "tqdm/_monitor.py",
+                "line": 76,
+                "column": 25,
+                "call": "self._time",
+                "category": "constructed_receiver"
+              },
+              {
+                "caller": "tqdm._monitor.TMonitor.run",
+                "file": "tqdm/_monitor.py",
+                "line": 81,
+                "column": 24,
+                "call": "self.was_killed.is_set",
+                "category": "parameter_receiver"
+              },
+              {
+                "caller": "tqdm._monitor.TMonitor.run",
+                "file": "tqdm/_monitor.py",
+                "line": 92,
+                "column": 25,
+                "call": "instance.refresh",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "tqdm._monitor.TMonitor.run",
+                "file": "tqdm/_monitor.py",
+                "line": 94,
+                "column": 21,
+                "call": "warn",
+                "category": "external_dependency"
+              },
+              {
+                "caller": "tqdm._monitor.TMonitor.report",
+                "file": "tqdm/_monitor.py",
+                "line": 99,
+                "column": 20,
+                "call": "self.was_killed.is_set",
+                "category": "parameter_receiver"
+              },
+              {
+                "caller": "tqdm._tqdm_pandas.tqdm_pandas",
+                "file": "tqdm/_tqdm_pandas.py",
+                "line": 36,
+                "column": 8,
+                "call": "isinstance",
+                "category": "builtin"
+              },
+              {
+                "caller": "tqdm._tqdm_pandas.tqdm_pandas",
+                "file": "tqdm/_tqdm_pandas.py",
+                "line": 36,
+                "column": 37,
+                "call": "getattr(tclass, '__name__', '').startswith",
+                "category": "dynamic_callable"
+              },
+              {
+                "caller": "tqdm._tqdm_pandas.tqdm_pandas",
+                "file": "tqdm/_tqdm_pandas.py",
+                "line": 36,
+                "column": 37,
+                "call": "getattr",
+                "category": "builtin"
+              },
+              {
+                "caller": "tqdm._tqdm_pandas.tqdm_pandas",
+                "file": "tqdm/_tqdm_pandas.py",
+                "line": 38,
+                "column": 9,
+                "call": "TqdmDeprecationWarning",
+                "category": "constructor"
+              },
+              {
+                "caller": "tqdm._tqdm_pandas.tqdm_pandas",
+                "file": "tqdm/_tqdm_pandas.py",
+                "line": 40,
+                "column": 15,
+                "call": "getattr",
+                "category": "builtin"
+              },
+              {
+                "caller": "tqdm._tqdm_pandas.tqdm_pandas",
+                "file": "tqdm/_tqdm_pandas.py",
+                "line": 40,
+                "column": 23,
+                "call": "tkwargs.get",
+                "category": "parameter_receiver"
+              },
+              {
+                "caller": "tqdm._tqdm_pandas.tqdm_pandas",
+                "file": "tqdm/_tqdm_pandas.py",
+                "line": 41,
+                "column": 9,
+                "call": "tclass.pandas",
+                "category": "parameter_receiver"
+              },
+              {
+                "caller": "tqdm._tqdm_pandas.tqdm_pandas",
+                "file": "tqdm/_tqdm_pandas.py",
+                "line": 43,
+                "column": 9,
+                "call": "TqdmDeprecationWarning",
+                "category": "constructor"
+              },
+              {
+                "caller": "tqdm._tqdm_pandas.tqdm_pandas",
+                "file": "tqdm/_tqdm_pandas.py",
+                "line": 45,
+                "column": 15,
+                "call": "getattr",
+                "category": "builtin"
+              },
+              {
+                "caller": "tqdm._tqdm_pandas.tqdm_pandas",
+                "file": "tqdm/_tqdm_pandas.py",
+                "line": 46,
+                "column": 9,
+                "call": "type(tclass).pandas",
+                "category": "dynamic_callable"
+              },
+              {
+                "caller": "tqdm._tqdm_pandas.tqdm_pandas",
+                "file": "tqdm/_tqdm_pandas.py",
+                "line": 46,
+                "column": 9,
+                "call": "type",
+                "category": "builtin"
+              },
+              {
+                "caller": "tqdm.cli.cast",
+                "file": "tqdm/cli.py",
+                "line": 10,
+                "column": 11,
+                "call": "logging.getLogger",
+                "category": "external_dependency"
+              },
+              {
+                "caller": "tqdm.cli.cast",
+                "file": "tqdm/cli.py",
+                "line": 11,
+                "column": 5,
+                "call": "log.debug",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "tqdm.cli.cast",
+                "file": "tqdm/cli.py",
+                "line": 13,
+                "column": 18,
+                "call": "typ.split",
+                "category": "parameter_receiver"
+              },
+              {
+                "caller": "tqdm.cli.cast",
+                "file": "tqdm/cli.py",
+                "line": 18,
+                "column": 15,
+                "call": "TqdmTypeError",
+                "category": "constructor"
+              },
+              {
+                "caller": "tqdm.cli.cast",
+                "file": "tqdm/cli.py",
+                "line": 27,
+                "column": 19,
+                "call": "TqdmTypeError",
+                "category": "constructor"
+              },
+              {
+                "caller": "tqdm.cli.cast",
+                "file": "tqdm/cli.py",
+                "line": 29,
+                "column": 16,
+                "call": "eval",
+                "category": "builtin"
+              },
+              {
+                "caller": "tqdm.cli.cast",
+                "file": "tqdm/cli.py",
+                "line": 32,
+                "column": 20,
+                "call": "chr",
+                "category": "builtin"
+              },
+              {
+                "caller": "tqdm.cli.cast",
+                "file": "tqdm/cli.py",
+                "line": 32,
+                "column": 24,
+                "call": "ord",
+                "category": "builtin"
+              },
+              {
+                "caller": "tqdm.cli.cast",
+                "file": "tqdm/cli.py",
+                "line": 32,
+                "column": 28,
+                "call": "eval",
+                "category": "builtin"
+              },
+              {
+                "caller": "tqdm.cli.cast",
+                "file": "tqdm/cli.py",
+                "line": 34,
+                "column": 19,
+                "call": "TqdmTypeError",
+                "category": "constructor"
+              },
+              {
+                "caller": "tqdm.cli.posix_pipe",
+                "file": "tqdm/cli.py",
+                "line": 52,
+                "column": 19,
+                "call": "fin.read",
+                "category": "parameter_receiver"
+              },
+              {
+                "caller": "tqdm.cli.posix_pipe",
+                "file": "tqdm/cli.py",
+                "line": 56,
+                "column": 17,
+                "call": "getattr(fout, 'flush', lambda: None)",
+                "category": "dynamic_callable"
+              },
+              {
+                "caller": "tqdm.cli.posix_pipe",
+                "file": "tqdm/cli.py",
+                "line": 56,
+                "column": 17,
+                "call": "getattr",
+                "category": "builtin"
+              },
+              {
+                "caller": "tqdm.cli.posix_pipe",
+                "file": "tqdm/cli.py",
+                "line": 59,
+                "column": 13,
+                "call": "fp_write",
+                "category": "parameter_receiver"
+              },
+              {
+                "caller": "tqdm.cli.posix_pipe",
+                "file": "tqdm/cli.py",
+                "line": 60,
+                "column": 13,
+                "call": "callback",
+                "category": "parameter_callable"
+              },
+              {
+                "caller": "tqdm.cli.posix_pipe",
+                "file": "tqdm/cli.py",
+                "line": 60,
+                "column": 22,
+                "call": "len",
+                "category": "builtin"
+              },
+              {
+                "caller": "tqdm.cli.posix_pipe",
+                "file": "tqdm/cli.py",
+                "line": 66,
+                "column": 15,
+                "call": "fin.read",
+                "category": "parameter_receiver"
+              },
+              {
+                "caller": "tqdm.cli.posix_pipe",
+                "file": "tqdm/cli.py",
+                "line": 71,
+                "column": 17,
+                "call": "fp_write",
+                "category": "parameter_receiver"
+              },
+              {
+                "caller": "tqdm.cli.posix_pipe",
+                "file": "tqdm/cli.py",
+                "line": 72,
+                "column": 17,
+                "call": "callback",
+                "category": "parameter_callable"
+              },
+              {
+                "caller": "tqdm.cli.posix_pipe",
+                "file": "tqdm/cli.py",
+                "line": 72,
+                "column": 30,
+                "call": "buf.count",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "tqdm.cli.posix_pipe",
+                "file": "tqdm/cli.py",
+                "line": 73,
+                "column": 13,
+                "call": "getattr(fout, 'flush', lambda: None)",
+                "category": "dynamic_callable"
+              },
+              {
+                "caller": "tqdm.cli.posix_pipe",
+                "file": "tqdm/cli.py",
+                "line": 73,
+                "column": 13,
+                "call": "getattr",
+                "category": "builtin"
+              },
+              {
+                "caller": "tqdm.cli.posix_pipe",
+                "file": "tqdm/cli.py",
+                "line": 78,
+                "column": 21,
+                "call": "tmp.index",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "tqdm.cli.posix_pipe",
+                "file": "tqdm/cli.py",
+                "line": 83,
+                "column": 17,
+                "call": "fp_write",
+                "category": "parameter_receiver"
+              },
+              {
+                "caller": "tqdm.cli.posix_pipe",
+                "file": "tqdm/cli.py",
+                "line": 83,
+                "column": 41,
+                "call": "len",
+                "category": "builtin"
+              },
+              {
+                "caller": "tqdm.cli.posix_pipe",
+                "file": "tqdm/cli.py",
+                "line": 84,
+                "column": 17,
+                "call": "callback",
+                "category": "parameter_callable"
+              },
+              {
+                "caller": "tqdm.cli.posix_pipe",
+                "file": "tqdm/cli.py",
+                "line": 86,
+                "column": 31,
+                "call": "len",
+                "category": "builtin"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 129,
+                "column": 15,
+                "call": "argv.index",
+                "category": "parameter_receiver"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 132,
+                "column": 16,
+                "call": "i.startswith",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 133,
+                "column": 30,
+                "call": "len",
+                "category": "builtin"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 141,
+                "column": 5,
+                "call": "logging.basicConfig",
+                "category": "external_dependency"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 142,
+                "column": 15,
+                "call": "getattr",
+                "category": "builtin"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 144,
+                "column": 11,
+                "call": "logging.getLogger",
+                "category": "external_dependency"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 148,
+                "column": 17,
+                "call": "dict",
+                "category": "builtin"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 148,
+                "column": 22,
+                "call": "RE_OPTS.findall",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 152,
+                "column": 9,
+                "call": "opt_types.pop",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 154,
+                "column": 5,
+                "call": "log.debug",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 154,
+                "column": 15,
+                "call": "sorted",
+                "category": "builtin"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 154,
+                "column": 22,
+                "call": "opt_types.items",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 157,
+                "column": 13,
+                "call": "RE_OPTS.split",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 158,
+                "column": 22,
+                "call": "zip",
+                "category": "builtin"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 159,
+                "column": 9,
+                "call": "''.join",
+                "category": "dynamic_callable"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 159,
+                "column": 17,
+                "call": "'\\n  --{0}=<{0}>  : {1}{2}'.format",
+                "category": "dynamic_callable"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 169,
+                "column": 7,
+                "call": "d.strip",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 172,
+                "column": 8,
+                "call": "any",
+                "category": "builtin"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 173,
+                "column": 9,
+                "call": "sys.stdout.write",
+                "category": "external_dependency"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 174,
+                "column": 9,
+                "call": "sys.exit",
+                "category": "external_dependency"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 175,
+                "column": 10,
+                "call": "any",
+                "category": "builtin"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 176,
+                "column": 9,
+                "call": "sys.stdout.write",
+                "category": "external_dependency"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 177,
+                "column": 9,
+                "call": "sys.exit",
+                "category": "external_dependency"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 179,
+                "column": 12,
+                "call": "RE_SHLEX.split",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 179,
+                "column": 27,
+                "call": "' '.join",
+                "category": "dynamic_callable"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 180,
+                "column": 12,
+                "call": "dict",
+                "category": "builtin"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 180,
+                "column": 17,
+                "call": "zip",
+                "category": "builtin"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 182,
+                "column": 5,
+                "call": "log.debug",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 183,
+                "column": 5,
+                "call": "opts.pop",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 187,
+                "column": 23,
+                "call": "opts.items",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 191,
+                "column": 23,
+                "call": "TqdmKeyError",
+                "category": "constructor"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 191,
+                "column": 36,
+                "call": "str",
+                "category": "builtin"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 192,
+                "column": 9,
+                "call": "log.debug",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 192,
+                "column": 29,
+                "call": "str",
+                "category": "builtin"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 194,
+                "column": 9,
+                "call": "fp.write",
+                "category": "parameter_receiver"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 196,
+                "column": 13,
+                "call": "sys.stdout.write",
+                "category": "external_dependency"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 199,
+                "column": 20,
+                "call": "tqdm_args.pop",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 200,
+                "column": 17,
+                "call": "tqdm_args.pop",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 201,
+                "column": 26,
+                "call": "tqdm_args.pop",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 202,
+                "column": 19,
+                "call": "tqdm_args.pop",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 203,
+                "column": 17,
+                "call": "getattr",
+                "category": "builtin"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 204,
+                "column": 18,
+                "call": "getattr",
+                "category": "builtin"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 209,
+                "column": 18,
+                "call": "resource_filename",
+                "category": "external_dependency"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 209,
+                "column": 36,
+                "call": "Requirement.parse",
+                "category": "external_dependency"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 210,
+                "column": 18,
+                "call": "path.join",
+                "category": "external_dependency"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 211,
+                "column": 13,
+                "call": "copyfile",
+                "category": "external_dependency"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 212,
+                "column": 13,
+                "call": "log.info",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 213,
+                "column": 13,
+                "call": "sys.exit",
+                "category": "external_dependency"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 215,
+                "column": 13,
+                "call": "tqdm_args.setdefault",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 216,
+                "column": 13,
+                "call": "tqdm_args.setdefault",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 217,
+                "column": 13,
+                "call": "tqdm_args.setdefault",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 218,
+                "column": 13,
+                "call": "log.debug",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 222,
+                "column": 13,
+                "call": "log.debug",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 224,
+                "column": 17,
+                "call": "stdout.write",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "tqdm.cli.main",
+                "file": "tqdm/cli.py",
+                "line": 226,
+                "column": 13,
+                "call": "log.debug",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "tqdm.contrib.DummyTqdmFile.write",
+                "file": "tqdm/contrib/__init__.py",
+                "line": 20,
+                "column": 12,
+                "call": "len",
+                "category": "builtin"
+              },
+              {
+                "caller": "tqdm.contrib.DummyTqdmFile.write",
+                "file": "tqdm/contrib/__init__.py",
+                "line": 20,
+                "column": 16,
+                "call": "x.rstrip",
+                "category": "parameter_receiver"
+              },
+              {
+                "caller": "tqdm.contrib.tenumerate",
+                "file": "tqdm/contrib/__init__.py",
+                "line": 38,
+                "column": 12,
+                "call": "isinstance",
+                "category": "builtin"
+              },
+              {
+                "caller": "tqdm.contrib.tenumerate",
+                "file": "tqdm/contrib/__init__.py",
+                "line": 39,
+                "column": 20,
+                "call": "tqdm_class",
+                "category": "parameter_callable"
+              },
+              {
+                "caller": "tqdm.contrib.tenumerate",
+                "file": "tqdm/contrib/__init__.py",
+                "line": 39,
+                "column": 31,
+                "call": "np.ndenumerate",
+                "category": "external_dependency"
+              },
+              {
+                "caller": "tqdm.contrib.tenumerate",
+                "file": "tqdm/contrib/__init__.py",
+                "line": 40,
+                "column": 46,
+                "call": "len",
+                "category": "builtin"
+              },
+              {
+                "caller": "tqdm.contrib.tenumerate",
+                "file": "tqdm/contrib/__init__.py",
+                "line": 41,
+                "column": 12,
+                "call": "enumerate",
+                "category": "builtin"
+              },
+              {
+                "caller": "tqdm.contrib.tenumerate",
+                "file": "tqdm/contrib/__init__.py",
+                "line": 41,
+                "column": 22,
+                "call": "tqdm_class",
+                "category": "parameter_callable"
+              },
+              {
+                "caller": "tqdm.contrib._tzip",
+                "file": "tqdm/contrib/__init__.py",
+                "line": 52,
+                "column": 14,
+                "call": "deepcopy",
+                "category": "external_dependency"
+              },
+              {
+                "caller": "tqdm.contrib._tzip",
+                "file": "tqdm/contrib/__init__.py",
+                "line": 53,
+                "column": 18,
+                "call": "kwargs.pop",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "tqdm.contrib._tzip",
+                "file": "tqdm/contrib/__init__.py",
+                "line": 54,
+                "column": 14,
+                "call": "zip",
+                "category": "builtin"
+              },
+              {
+                "caller": "tqdm.contrib._tzip",
+                "file": "tqdm/contrib/__init__.py",
+                "line": 54,
+                "column": 18,
+                "call": "tqdm_class",
+                "category": "dynamic_binding"
+              },
+              {
+                "caller": "tqdm.contrib._tmap",
+                "file": "tqdm/contrib/__init__.py",
+                "line": 67,
+                "column": 15,
+                "call": "function",
+                "category": "parameter_callable"
+              },
+              {
+                "caller": "tqdm.contrib.tzip",
+                "file": "tqdm/contrib/__init__.py",
+                "line": 73,
+                "column": 16,
+                "call": "list",
+                "category": "builtin"
+              },
+              {
+                "caller": "tqdm.contrib.tmap",
+                "file": "tqdm/contrib/__init__.py",
+                "line": 77,
+                "column": 16,
+                "call": "list",
+                "category": "builtin"
+              },
+              {
+                "caller": "tqdm.contrib.concurrent._executor_map",
+                "file": "tqdm/contrib/concurrent.py",
+                "line": 27,
+                "column": 14,
+                "call": "deepcopy",
+                "category": "external_dependency"
+              },
+              {
+                "caller": "tqdm.contrib.concurrent._executor_map",
+                "file": "tqdm/contrib/concurrent.py",
+                "line": 28,
+                "column": 5,
+                "call": "kwargs.setdefault",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "tqdm.contrib.concurrent._executor_map",
+                "file": "tqdm/contrib/concurrent.py",
+                "line": 28,
+                "column": 32,
+                "call": "len",
+                "category": "builtin"
+              },
+              {
+                "caller": "tqdm.contrib.concurrent._executor_map",
+                "file": "tqdm/contrib/concurrent.py",
+                "line": 29,
+                "column": 18,
+                "call": "kwargs.pop",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "tqdm.contrib.concurrent._executor_map",
+                "file": "tqdm/contrib/concurrent.py",
+                "line": 30,
+                "column": 19,
+                "call": "kwargs.pop",
+                "category": "unknown_receiver"
+              },
+              {
+                "caller": "tqdm.contrib.concurrent._executor_map",
+                "file": "tqdm/contrib/concurrent.py",
+                "line": 30,
+                "column": 45,
+                "call": "min",
+                "category": "builtin"
+              }
+            ],
+            "unresolved_details_truncated": true,
+            "changes": {
+              "tqdm.contrib.tenumerate": {
+                "kind": "manual",
+                "churn": 1
+              }
+            },
+            "file_changes": [],
+            "cycles": [
+              [
+                "tqdm.cli.cast"
+              ]
+            ],
+            "affected": [
+              {
+                "id": "tqdm.contrib.tenumerate",
+                "file": "tqdm/contrib/__init__.py",
+                "line": 24,
+                "test": false,
+                "distance": 0,
+                "path": [
+                  "tqdm.contrib.tenumerate"
+                ],
+                "features": [
+                  0,
+                  2,
+                  4,
+                  1,
+                  0
+                ],
+                "baseline": 1,
+                "score": 1
+              },
+              {
+                "id": "tqdm.tests.tests_contrib.test_enumerate",
+                "file": "tqdm/tests/tests_contrib.py",
+                "line": 16,
+                "test": true,
+                "distance": 1,
+                "path": [
+                  "tqdm.contrib.tenumerate",
+                  "tqdm.tests.tests_contrib.test_enumerate"
+                ],
+                "features": [
+                  1,
+                  0,
+                  1,
+                  1,
+                  0
+                ],
+                "baseline": 0.5,
+                "score": 0.5
+              },
+              {
+                "id": "tqdm.tests.tests_contrib.test_enumerate_numpy",
+                "file": "tqdm/tests/tests_contrib.py",
+                "line": 24,
+                "test": true,
+                "distance": 1,
+                "path": [
+                  "tqdm.contrib.tenumerate",
+                  "tqdm.tests.tests_contrib.test_enumerate_numpy"
+                ],
+                "features": [
+                  1,
+                  0,
+                  2,
+                  1,
+                  0
+                ],
+                "baseline": 0.5,
+                "score": 0.5
+              }
+            ],
+            "tests": [
+              {
+                "id": "tqdm.tests.tests_contrib.test_enumerate",
+                "file": "tqdm/tests/tests_contrib.py",
+                "line": 16,
+                "test": true,
+                "distance": 1,
+                "path": [
+                  "tqdm.contrib.tenumerate",
+                  "tqdm.tests.tests_contrib.test_enumerate"
+                ],
+                "features": [
+                  1,
+                  0,
+                  1,
+                  1,
+                  0
+                ],
+                "baseline": 0.5,
+                "score": 0.5
+              },
+              {
+                "id": "tqdm.tests.tests_contrib.test_enumerate_numpy",
+                "file": "tqdm/tests/tests_contrib.py",
+                "line": 24,
+                "test": true,
+                "distance": 1,
+                "path": [
+                  "tqdm.contrib.tenumerate",
+                  "tqdm.tests.tests_contrib.test_enumerate_numpy"
+                ],
+                "features": [
+                  1,
+                  0,
+                  2,
+                  1,
+                  0
+                ],
+                "baseline": 0.5,
+                "score": 0.5
+              },
+              {
+                "id": "tqdm.tests.tests_concurrent.test_process_map",
+                "file": "tqdm/tests/tests_concurrent.py",
+                "line": 28,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  2,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_concurrent.test_thread_map",
+                "file": "tqdm/tests/tests_concurrent.py",
+                "line": 15,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  2,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_contrib.test_map",
+                "file": "tqdm/tests/tests_contrib.py",
+                "line": 50,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  2,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_contrib.test_zip",
+                "file": "tqdm/tests/tests_contrib.py",
+                "line": 36,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  2,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_itertools.test_product",
+                "file": "tqdm/tests/tests_itertools.py",
+                "line": 19,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_keras.test_keras",
+                "file": "tqdm/tests/tests_keras.py",
+                "line": 8,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  3,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_main.test_exceptions",
+                "file": "tqdm/tests/tests_main.py",
+                "line": 101,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  9,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_main.test_main",
+                "file": "tqdm/tests/tests_main.py",
+                "line": 32,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_main.test_manpath",
+                "file": "tqdm/tests/tests_main.py",
+                "line": 84,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  3,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_pandas.test_pandas_apply_args_deprecation",
+                "file": "tqdm/tests/tests_pandas.py",
+                "line": 219,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  2,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_pandas.test_pandas_data_frame",
+                "file": "tqdm/tests/tests_pandas.py",
+                "line": 86,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  6,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_pandas.test_pandas_deprecation",
+                "file": "tqdm/tests/tests_pandas.py",
+                "line": 241,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  2,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_pandas.test_pandas_groupby_apply",
+                "file": "tqdm/tests/tests_pandas.py",
+                "line": 135,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  6,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_pandas.test_pandas_leave",
+                "file": "tqdm/tests/tests_pandas.py",
+                "line": 196,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  3,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_pandas.test_pandas_rolling_expanding",
+                "file": "tqdm/tests/tests_pandas.py",
+                "line": 24,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  4,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_pandas.test_pandas_series",
+                "file": "tqdm/tests/tests_pandas.py",
+                "line": 55,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  4,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_pandas.test_pandas_setup",
+                "file": "tqdm/tests/tests_pandas.py",
+                "line": 7,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  2,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_perf.retry_on_except.wrapper.test_inner",
+                "file": "tqdm/tests/tests_perf.py",
+                "line": 72,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  4,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_perf.test_iter_overhead",
+                "file": "tqdm/tests/tests_perf.py",
+                "line": 176,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  3,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_perf.test_iter_overhead_hard",
+                "file": "tqdm/tests/tests_perf.py",
+                "line": 266,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  3,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_perf.test_iter_overhead_simplebar_hard",
+                "file": "tqdm/tests/tests_perf.py",
+                "line": 316,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  3,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_perf.test_lock_args",
+                "file": "tqdm/tests/tests_perf.py",
+                "line": 236,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  2,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_perf.test_manual_overhead",
+                "file": "tqdm/tests/tests_perf.py",
+                "line": 200,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  3,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_perf.test_manual_overhead_hard",
+                "file": "tqdm/tests/tests_perf.py",
+                "line": 291,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  3,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_perf.test_manual_overhead_simplebar_hard",
+                "file": "tqdm/tests/tests_perf.py",
+                "line": 343,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  3,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_synchronisation.test_imap",
+                "file": "tqdm/tests/tests_synchronisation.py",
+                "line": 181,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  2,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_synchronisation.test_monitor_thread",
+                "file": "tqdm/tests/tests_synchronisation.py",
+                "line": 54,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_synchronisation.test_monitoring_and_cleanup",
+                "file": "tqdm/tests/tests_synchronisation.py",
+                "line": 77,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  4,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_synchronisation.test_monitoring_multi",
+                "file": "tqdm/tests/tests_synchronisation.py",
+                "line": 133,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  3,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_synchronisation.test_threadpool",
+                "file": "tqdm/tests/tests_synchronisation.py",
+                "line": 196,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  4,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_all_defaults",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 410,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  2,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_ansi_escape_codes",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 355,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_ascii",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 931,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  6,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_auto",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 1850,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_autodisable_disable",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 1620,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_autodisable_enable",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 1629,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_bar_format",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 1157,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  2,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_bar_formatspec",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 400,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_big_min_interval",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 758,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  2,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_bool",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 1803,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  2,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_clear",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 1464,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_clear_disabled",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 1481,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_close",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 989,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  2,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_cmp",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 1427,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_custom_format",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 1174,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  3,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_deprecated_gui",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 1384,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  6,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_deprecated_nested",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 1137,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  4,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_deprecation_exception",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 1639,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_deprecation_exception.test_TqdmDeprecationWarning",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 1640,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_deprecation_exception.test_TqdmDeprecationWarning_nofpwrite",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 1645,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_disable",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 884,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  2,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_disabled_refresh",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 1513,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_dynamic_min_iters",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 689,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  5,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_external_write",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 1764,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  2,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_file_output",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 493,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  3,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_file_redirection",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 1750,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  2,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_float_progress",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 1882,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  3,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_format_interval",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 232,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_format_meter",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 250,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  3,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_format_num",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 241,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_infinite_total",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 899,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  2,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_iterate_over_csv_rows",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 475,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  3,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_leave_option",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 503,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  3,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_len",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 1608,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  2,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_max_interval",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 542,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  13,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_min_interval",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 533,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  2,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_min_iters",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 674,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  3,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_native_string_io_for_default_file",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 436,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  3,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_nototal",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 907,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  3,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_position",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 1232,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  6,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_postfix",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 1653,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  2,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_postfix_direct",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 1716,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  3,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_refresh",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 1491,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_repr",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 1456,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_reset",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 1217,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_rlock_creation",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 846,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  2,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_set_description",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 1354,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_si_format",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 372,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_smoothed_dynamic_min_iters",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 773,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  3,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_smoothed_dynamic_min_iters_with_min_interval",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 803,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  8,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_smoothing",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 1039,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  8,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_threading",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 1790,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  2,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_trange",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 519,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  3,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_unicode_string_io_for_specified_file",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 451,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  2,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_unit",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 922,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  2,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_unit_scale",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 1779,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  2,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_unpause",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 1194,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_update",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 970,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_wrapattr",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 1858,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_write",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 1525,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_tqdm.test_write_bytes",
+                "file": "tqdm/tests/tests_tqdm.py",
+                "line": 458,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  3,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              },
+              {
+                "id": "tqdm.tests.tests_version.test_version",
+                "file": "tqdm/tests/tests_version.py",
+                "line": 4,
+                "test": true,
+                "distance": null,
+                "path": [],
+                "features": [
+                  99,
+                  0,
+                  2,
+                  0,
+                  0
+                ],
+                "baseline": 0,
+                "score": 0
+              }
+            ],
+            "symbols": 299,
+            "edges": 281,
+            "unresolved_calls": 1589,
+            "warnings": [],
+            "model": "static distance baseline",
+            "graph_edges": [
+              [
+                "tqdm.tests.tests_contrib.test_enumerate",
+                "tqdm.contrib.tenumerate"
+              ],
+              [
+                "tqdm.tests.tests_contrib.test_enumerate_numpy",
+                "tqdm.contrib.tenumerate"
+              ]
+            ]
+          },
+          "answer": "The `tqdm.contrib.tenumerate` function in the `tqdm` library is designed to enumerate over numpy arrays in a way that is compatible with the tqdm progress bar. It uses `numpy.ndenumerate` to generate the indices and values of the array, which are then passed to the tqdm progress bar. The function handles numpy arrays by converting them to a list of tuples, which is then passed to the tqdm progress bar. The function is useful for iterating over large numpy arrays in a way that provides feedback to the user about the progress of the iteration.\nSources: tqdm/contrib/__init__.py:24, tqdm/tests/tests_contrib.py:24",
+          "answer_mode": "local model, unverified explanation",
+          "error": null,
+          "citations": [
+            "tqdm/contrib/__init__.py:24",
+            "tqdm/tests/tests_contrib.py:24"
+          ],
+          "generation": {
+            "model": "qwen2.5-coder:1.5b-instruct-q4_K_M",
+            "provider": "ollama",
+            "elapsed_seconds": 60.698,
+            "verified": false,
+            "generated_tokens": 152,
+            "prompt_tokens": 764,
+            "load_seconds": 31.807575037,
+            "generation_seconds": 13.879637,
+            "completion": "complete"
+          },
+          "scope": "tqdm.contrib.tenumerate",
+          "retrieval": {
+            "mode": "semantic + keyword + dependencies",
+            "semantic_available": true,
+            "total_chunks": 470,
+            "embedding_model": "C:\\Users\\dmbbs\\Downloads\\CodePulse\\models\\codebert-base",
+            "semantic_candidates": 12,
+            "semantic_scope": "Lexical shortlist of at most 12 chunks; not full-repository semantic recall.",
+            "elapsed_seconds": 2.049
+          },
+          "elapsed_seconds": 63.291,
+          "actions": 4,
+          "approval_required": [
+            "candidate acceptance",
+            "isolated verification"
+          ],
+          "repository_modified": false,
+          "agent_status": "not requested",
+          "planning_generation": {}
+        },
+        "error": null,
+        "events": [
+          {
+            "stage": "analysis",
+            "message": "Indexing functions and static dependency paths",
+            "elapsed_seconds": 0.03
+          },
+          {
+            "stage": "retrieval",
+            "message": "Finding relevant source across the repository",
+            "elapsed_seconds": 0.56
+          },
+          {
+            "stage": "retrieval",
+            "message": "Semantic reranking of 12 relevant chunks (470 indexed)",
+            "elapsed_seconds": 1.17
+          },
+          {
+            "stage": "answer",
+            "message": "Generating an answer from retrieved source and observed dependencies",
+            "elapsed_seconds": 2.61
+          }
+        ]
+      },
+      "elapsed_seconds": 65.396
+    },
+    {
+      "name": "One real Ask local model request on the public regression, with its actual outcome",
+      "passed": true,
+      "result": {
+        "http_status": 201,
+        "candidate": {
+          "id": "5175c56fea57478c948aca4e3bca3f36",
+          "snapshot_id": "1f34fc891b204c77bab394d823e81f9f",
+          "path": "tqdm/contrib/__init__.py",
+          "original": "\"\"\"\nThin wrappers around common functions.\n\nSubpackages contain potentially unstable extensions.\n\"\"\"\nfrom tqdm import tqdm\nfrom tqdm.auto import tqdm as tqdm_auto\nfrom tqdm.utils import ObjectWrapper\nfrom copy import deepcopy\nimport functools\nimport sys\n__author__ = {\"github.com/\": [\"casperdcl\"]}\n__all__ = ['tenumerate', 'tzip', 'tmap']\n\n\nclass DummyTqdmFile(ObjectWrapper):\n    \"\"\"Dummy file-like that will write to tqdm\"\"\"\n    def write(self, x, nolock=False):\n        # Avoid print() second call (useless \\n)\n        if len(x.rstrip()) > 0:\n            tqdm.write(x, file=self._wrapped, nolock=nolock)\n\n\ndef tenumerate(iterable, start=0, total=None, tqdm_class=tqdm_auto,\n               **tqdm_kwargs):\n    \"\"\"\n    Equivalent of `numpy.ndenumerate` or builtin `enumerate`.\n\n    Parameters\n    ----------\n    tqdm_class  : [default: tqdm.auto.tqdm].\n    \"\"\"\n    try:\n        import numpy as np\n    except ImportError:\n        pass\n    else:\n        if isinstance(iterable, np.ndarray):\n            return tqdm_class(np.ndenumerate(iterable),\n                              total=total or len(iterable), **tqdm_kwargs)\n    return enumerate(tqdm_class(iterable, start, **tqdm_kwargs))\n\n\ndef _tzip(iter1, *iter2plus, **tqdm_kwargs):\n    \"\"\"\n    Equivalent of builtin `zip`.\n\n    Parameters\n    ----------\n    tqdm_class  : [default: tqdm.auto.tqdm].\n    \"\"\"\n    kwargs = deepcopy(tqdm_kwargs)\n    tqdm_class = kwargs.pop(\"tqdm_class\", tqdm_auto)\n    for i in zip(tqdm_class(iter1, **tqdm_kwargs), *iter2plus):\n        yield i\n\n\ndef _tmap(function, *sequences, **tqdm_kwargs):\n    \"\"\"\n    Equivalent of builtin `map`.\n\n    Parameters\n    ----------\n    tqdm_class  : [default: tqdm.auto.tqdm].\n    \"\"\"\n    for i in _tzip(*sequences, **tqdm_kwargs):\n        yield function(*i)\n\n\nif sys.version_info[:1] < (3,):\n    @functools.wraps(_tzip)\n    def tzip(*args, **kwargs):\n        return list(_tzip(*args, **kwargs))\n\n    @functools.wraps(_tmap)\n    def tmap(*args, **kwargs):\n        return list(_tmap(*args, **kwargs))\nelse:\n    tzip = _tzip\n    tmap = _tmap\n",
+          "corrected": "\"\"\"\nThin wrappers around common functions.\n\nSubpackages contain potentially unstable extensions.\n\"\"\"\nfrom tqdm import tqdm\nfrom tqdm.auto import tqdm as tqdm_auto\nfrom tqdm.utils import ObjectWrapper\nfrom copy import deepcopy\nimport functools\nimport sys\n__author__ = {\"github.com/\": [\"casperdcl\"]}\n__all__ = ['tenumerate', 'tzip', 'tmap']\n\n\nclass DummyTqdmFile(ObjectWrapper):\n    \"\"\"Dummy file-like that will write to tqdm\"\"\"\n    def write(self, x, nolock=False):\n        # Avoid print() second call (useless \\n)\n        if len(x.rstrip()) > 0:\n            tqdm.write(x, file=self._wrapped, nolock=nolock)\n\n\ndef tenumerate(iterable, start=0, total=None, tqdm_class=tqdm_auto,\n               **tqdm_kwargs):\n    \"\"\"\n    Equivalent of `numpy.ndenumerate` or builtin `enumerate`.\n\n    Parameters\n    ----------\n    tqdm_class  : [default: tqdm.auto.tqdm].\n    \"\"\"\n    try:\n        import numpy as np\n    except ImportError:\n        pass\n    else:\n        if isinstance(iterable, np.ndarray):\n            return tqdm_class(np.ndenumerate(iterable),\n                              total=total or len(iterable), **tqdm_kwargs)\n    return tqdm_class(iterable, start, total=total or len(iterable), **tqdm_kwargs)\n\n\ndef _tzip(iter1, *iter2plus, **tqdm_kwargs):\n    \"\"\"\n    Equivalent of builtin `zip`.\n\n    Parameters\n    ----------\n    tqdm_class  : [default: tqdm.auto.tqdm].\n    \"\"\"\n    kwargs = deepcopy(tqdm_kwargs)\n    tqdm_class = kwargs.pop(\"tqdm_class\", tqdm_auto)\n    for i in zip(tqdm_class(iter1, **tqdm_kwargs), *iter2plus):\n        yield i\n\n\ndef _tmap(function, *sequences, **tqdm_kwargs):\n    \"\"\"\n    Equivalent of builtin `map`.\n\n    Parameters\n    ----------\n    tqdm_class  : [default: tqdm.auto.tqdm].\n    \"\"\"\n    for i in _tzip(*sequences, **tqdm_kwargs):\n        yield function(*i)\n\n\nif sys.version_info[:1] < (3,):\n    @functools.wraps(_tzip)\n    def tzip(*args, **kwargs):\n        return list(_tzip(*args, **kwargs))\n\n    @functools.wraps(_tmap)\n    def tmap(*args, **kwargs):\n        return list(_tmap(*args, **kwargs))\nelse:\n    tzip = _tzip\n    tmap = _tmap\n",
+          "explanation": "The original code incorrectly uses `start` as the starting index for the tqdm progress bar, which is not the intended behavior. The corrected code sets `total` to the length of the iterable, which is the correct way to use `enumerate` with tqdm.",
+          "diff": "--- a/tqdm/contrib/__init__.py\n+++ b/tqdm/contrib/__init__.py\n@@ -38,7 +38,7 @@\n         if isinstance(iterable, np.ndarray):\n             return tqdm_class(np.ndenumerate(iterable),\n                               total=total or len(iterable), **tqdm_kwargs)\n-    return enumerate(tqdm_class(iterable, start, **tqdm_kwargs))\n+    return tqdm_class(iterable, start, total=total or len(iterable), **tqdm_kwargs)\n \n \n def _tzip(iter1, *iter2plus, **tqdm_kwargs):\n",
+          "state": "proposed",
+          "verification": {
+            "verified": false,
+            "generation": {
+              "model": "qwen2.5-coder:1.5b-instruct-q4_K_M",
+              "provider": "ollama",
+              "elapsed_seconds": 35.591,
+              "verified": false,
+              "generated_tokens": 125,
+              "prompt_tokens": 686,
+              "load_seconds": 0.082205989,
+              "generation_seconds": 17.56707,
+              "completion": "complete"
+            }
+          },
+          "verified": false
+        },
+        "verified": false,
+        "scope": "One guided UI integration attempt; not a verified repair claim."
+      },
+      "elapsed_seconds": 55.915
+    },
+    {
+      "name": "Fix Studio manual reference candidate, approval, download and history",
+      "passed": true,
+      "result": {
+        "candidate_id": "a9150704424844ebbcde5174a6bda08e",
+        "generation": "Manual published reference, not model-generated"
+      },
+      "elapsed_seconds": 8.417
+    },
+    {
+      "name": "Imported verification refuses changed tests without claiming a successful repair",
+      "passed": true,
+      "result": {
+        "http_status": 400,
+        "error": "Use the same unchanged selected tests for all three revisions.",
+        "verified": false,
+        "execution_started": false
+      },
+      "elapsed_seconds": 3.351
+    },
+    {
+      "name": "Reject candidate and delete only the validation project",
+      "passed": true,
+      "elapsed_seconds": 0.806
+    }
+  ],
+  "errors": [],
+  "finished_at": "2026-12-02T17:55:21.923Z"
+}

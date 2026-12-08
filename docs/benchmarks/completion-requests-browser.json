@@ -1,0 +1,46 @@
+{
+  "scope": "Actual imported Requests on the running local API. AI/Redis/Docker/database backend checks are separately reported, not mocked.",
+  "checks": [
+    {
+      "name": "Strict script CSP, fresh nonces, hydrated frontend and blocked injected inline script",
+      "passed": true,
+      "result": {
+        "csp": "default-src 'self'; script-src 'self' 'nonce-NGU1NTI2N2UtOGM0Ny00MGZmLWEyZjEtZGNlZTFmNjM0NjJh' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "nonce_changes": true,
+        "inline_injection_blocked": true
+      },
+      "elapsed_seconds": 0.798
+    },
+    {
+      "name": "Create isolated account/project and import actual Requests archive",
+      "passed": true,
+      "result": {
+        "projectId": "f139d1b5bd79480d9430727a1282faaf"
+      },
+      "elapsed_seconds": 2.881
+    },
+    {
+      "name": "Actual repository-wide source retrieval arrives over event stream; no fake AI answer",
+      "passed": true,
+      "result": {
+        "actual_source_retrieval": true,
+        "real_ai_verified": false,
+        "reason": "Ubuntu/Ollama unavailable; explicit retrieval-only state"
+      },
+      "elapsed_seconds": 1.394
+    },
+    {
+      "name": "Actual Requests analysis, sparse explanations, grouped test pagination and export",
+      "passed": true,
+      "elapsed_seconds": 0.734
+    },
+    {
+      "name": "Preferences persist and mobile layout remains usable",
+      "passed": true,
+      "elapsed_seconds": 1.719
+    }
+  ],
+  "page_errors": [],
+  "deleted_own_validation_project": true,
+  "finished_at": "2026-12-06T04:25:19.150Z"
+}

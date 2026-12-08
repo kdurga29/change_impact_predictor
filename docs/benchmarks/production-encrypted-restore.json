@@ -1,0 +1,44 @@
+{
+  "encrypted": true,
+  "encryption": "Windows DPAPI current-user scope",
+  "restored": true,
+  "all_table_hashes_match": true,
+  "tables": {
+    "jobs": {
+      "count": 8,
+      "sha256": "237c2d40efc2bd34903db1f5c5329ed3702eea85239af0ea47a721c9002ee6db"
+    },
+    "patches": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "projects": {
+      "count": 10,
+      "sha256": "e00cc34471081bd786b6a5f56b03c85f9cd1e5db654aabe6046574c9564d3b8b"
+    },
+    "schema_version": {
+      "count": 1,
+      "sha256": "2430f1a2ad2982d0067885488a4c89e21ad1d7c83b115ba8f1b20acc88dfaea8"
+    },
+    "sessions": {
+      "count": 9,
+      "sha256": "eb39b389474ec27c25742ebc4329ce9ea1f34c4b28fbd5e149186e3900978be4"
+    },
+    "snapshots": {
+      "count": 13,
+      "sha256": "10b59e5a2011bf5a7b3a7830f70cd1a1e72a19e5915c35026306df0310c9e52c"
+    },
+    "users": {
+      "count": 5,
+      "sha256": "e26d36277baf7d47013875380c7919da05f35ae0ba32f6d2b030bfd279b3aea3"
+    },
+    "work_items": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "elapsed_seconds": 6.941,
+  "local_retention_days": 7,
+  "external_backup_or_host_recovery_certified": false,
+  "plaintext_retained": false
+}

@@ -1,0 +1,6 @@
+﻿{
+    "scope":  "Actual official MCP stdio client with real semantic vectors; isolated rerun after resource-pressure failure",
+    "status":  "passed",
+    "elapsed_seconds":  29.64,
+    "passed":  1
+}

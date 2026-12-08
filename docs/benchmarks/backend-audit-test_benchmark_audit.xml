@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="10.324" timestamp="2026-12-06T11:05:29.710334+05:30" hostname="Durga"><testcase classname="tests.test_benchmark_audit" name="test_offline_archive_audit_never_executes_source" time="0.239" /></testsuite></testsuites>

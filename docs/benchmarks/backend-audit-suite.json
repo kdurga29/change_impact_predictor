@@ -1,0 +1,6149 @@
+{
+  "started_at": 1796535278.9042778,
+  "batches": [
+    {
+      "label": "test_api",
+      "arguments": [
+        "-m",
+        "pytest",
+        "C:\\Users\\dmbbs\\Downloads\\CodePulse\\tests\\test_api.py",
+        "-q",
+        "--tb=short",
+        "--junitxml=C:\\Users\\dmbbs\\Downloads\\CodePulse\\docs\\benchmarks\\backend-audit-test_api.xml"
+      ],
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 97,
+        "total_commit_mib": 22597,
+        "free_commit_mib": 1516
+      },
+      "junit": "backend-audit-test_api.xml",
+      "exit_code": 0,
+      "elapsed_seconds": 27.076,
+      "memory_after": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 567,
+        "total_commit_mib": 22597,
+        "free_commit_mib": 842
+      },
+      "counts": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "test_benchmark_audit",
+      "arguments": [
+        "-m",
+        "pytest",
+        "C:\\Users\\dmbbs\\Downloads\\CodePulse\\tests\\test_benchmark_audit.py",
+        "-q",
+        "--tb=short",
+        "--junitxml=C:\\Users\\dmbbs\\Downloads\\CodePulse\\docs\\benchmarks\\backend-audit-test_benchmark_audit.xml"
+      ],
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 563,
+        "total_commit_mib": 22597,
+        "free_commit_mib": 839
+      },
+      "junit": "backend-audit-test_benchmark_audit.xml",
+      "exit_code": 0,
+      "elapsed_seconds": 17.05,
+      "memory_after": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 631,
+        "total_commit_mib": 23628,
+        "free_commit_mib": 1193
+      },
+      "counts": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "test_candidate_edits",
+      "arguments": [
+        "-m",
+        "pytest",
+        "C:\\Users\\dmbbs\\Downloads\\CodePulse\\tests\\test_candidate_edits.py",
+        "-q",
+        "--tb=short",
+        "--junitxml=C:\\Users\\dmbbs\\Downloads\\CodePulse\\docs\\benchmarks\\backend-audit-test_candidate_edits.xml"
+      ],
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 618,
+        "total_commit_mib": 23628,
+        "free_commit_mib": 1189
+      },
+      "junit": "backend-audit-test_candidate_edits.xml",
+      "exit_code": 0,
+      "elapsed_seconds": 14.081,
+      "memory_after": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 449,
+        "total_commit_mib": 23628,
+        "free_commit_mib": 3100
+      },
+      "counts": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "test_durable_worker",
+      "arguments": [
+        "-m",
+        "pytest",
+        "C:\\Users\\dmbbs\\Downloads\\CodePulse\\tests\\test_durable_worker.py",
+        "-q",
+        "--tb=short",
+        "--junitxml=C:\\Users\\dmbbs\\Downloads\\CodePulse\\docs\\benchmarks\\backend-audit-test_durable_worker.xml"
+      ],
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 447,
+        "total_commit_mib": 23628,
+        "free_commit_mib": 3095
+      },
+      "junit": "backend-audit-test_durable_worker.xml",
+      "exit_code": 0,
+      "elapsed_seconds": 18.048,
+      "memory_after": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 419,
+        "total_commit_mib": 23628,
+        "free_commit_mib": 3010
+      },
+      "counts": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "test_engine",
+      "arguments": [
+        "-m",
+        "pytest",
+        "C:\\Users\\dmbbs\\Downloads\\CodePulse\\tests\\test_engine.py",
+        "-q",
+        "--tb=short",
+        "--junitxml=C:\\Users\\dmbbs\\Downloads\\CodePulse\\docs\\benchmarks\\backend-audit-test_engine.xml"
+      ],
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 435,
+        "total_commit_mib": 23628,
+        "free_commit_mib": 3010
+      },
+      "junit": "backend-audit-test_engine.xml",
+      "exit_code": 0,
+      "elapsed_seconds": 21.11,
+      "memory_after": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 147,
+        "total_commit_mib": 23628,
+        "free_commit_mib": 2699
+      },
+      "counts": {
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "test_evaluation",
+      "arguments": [
+        "-m",
+        "pytest",
+        "C:\\Users\\dmbbs\\Downloads\\CodePulse\\tests\\test_evaluation.py",
+        "-q",
+        "--tb=short",
+        "--junitxml=C:\\Users\\dmbbs\\Downloads\\CodePulse\\docs\\benchmarks\\backend-audit-test_evaluation.xml"
+      ],
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 149,
+        "total_commit_mib": 23628,
+        "free_commit_mib": 2693
+      },
+      "junit": "backend-audit-test_evaluation.xml",
+      "exit_code": 0,
+      "elapsed_seconds": 27.122,
+      "memory_after": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 663,
+        "total_commit_mib": 23628,
+        "free_commit_mib": 2785
+      },
+      "counts": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "test_integrations",
+      "arguments": [
+        "-m",
+        "pytest",
+        "C:\\Users\\dmbbs\\Downloads\\CodePulse\\tests\\test_integrations.py",
+        "-q",
+        "--tb=short",
+        "--junitxml=C:\\Users\\dmbbs\\Downloads\\CodePulse\\docs\\benchmarks\\backend-audit-test_integrations.xml"
+      ],
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 652,
+        "total_commit_mib": 23628,
+        "free_commit_mib": 2785
+      },
+      "junit": "backend-audit-test_integrations.xml",
+      "exit_code": 0,
+      "elapsed_seconds": 12.041,
+      "memory_after": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 694,
+        "total_commit_mib": 23628,
+        "free_commit_mib": 2615
+      },
+      "counts": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "test_investigation_lifecycle",
+      "arguments": [
+        "-m",
+        "pytest",
+        "C:\\Users\\dmbbs\\Downloads\\CodePulse\\tests\\test_investigation_lifecycle.py",
+        "-q",
+        "--tb=short",
+        "--junitxml=C:\\Users\\dmbbs\\Downloads\\CodePulse\\docs\\benchmarks\\backend-audit-test_investigation_lifecycle.xml"
+      ],
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 678,
+        "total_commit_mib": 23628,
+        "free_commit_mib": 2615
+      },
+      "junit": "backend-audit-test_investigation_lifecycle.xml",
+      "exit_code": 0,
+      "elapsed_seconds": 13.033,
+      "memory_after": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 718,
+        "total_commit_mib": 23628,
+        "free_commit_mib": 2673
+      },
+      "counts": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "test_platform",
+      "arguments": [
+        "-m",
+        "pytest",
+        "C:\\Users\\dmbbs\\Downloads\\CodePulse\\tests\\test_platform.py",
+        "-q",
+        "--tb=short",
+        "--junitxml=C:\\Users\\dmbbs\\Downloads\\CodePulse\\docs\\benchmarks\\backend-audit-test_platform.xml"
+      ],
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 712,
+        "total_commit_mib": 23628,
+        "free_commit_mib": 2671
+      },
+      "junit": "backend-audit-test_platform.xml",
+      "exit_code": 0,
+      "elapsed_seconds": 18.048,
+      "memory_after": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 411,
+        "total_commit_mib": 23628,
+        "free_commit_mib": 4248
+      },
+      "counts": {
+        "tests": 27,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "test_process_limits",
+      "arguments": [
+        "-m",
+        "pytest",
+        "C:\\Users\\dmbbs\\Downloads\\CodePulse\\tests\\test_process_limits.py",
+        "-q",
+        "--tb=short",
+        "--junitxml=C:\\Users\\dmbbs\\Downloads\\CodePulse\\docs\\benchmarks\\backend-audit-test_process_limits.xml"
+      ],
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 406,
+        "total_commit_mib": 23628,
+        "free_commit_mib": 4247
+      },
+      "junit": "backend-audit-test_process_limits.xml",
+      "exit_code": 0,
+      "elapsed_seconds": 9.087,
+      "memory_after": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 44,
+        "total_commit_mib": 23628,
+        "free_commit_mib": 4331
+      },
+      "counts": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "test_production_configuration",
+      "arguments": [
+        "-m",
+        "pytest",
+        "C:\\Users\\dmbbs\\Downloads\\CodePulse\\tests\\test_production_configuration.py",
+        "-q",
+        "--tb=short",
+        "--junitxml=C:\\Users\\dmbbs\\Downloads\\CodePulse\\docs\\benchmarks\\backend-audit-test_production_configuration.xml"
+      ],
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 39,
+        "total_commit_mib": 23628,
+        "free_commit_mib": 4329
+      },
+      "junit": "backend-audit-test_production_configuration.xml",
+      "exit_code": 0,
+      "elapsed_seconds": 17.041,
+      "memory_after": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 504,
+        "total_commit_mib": 23628,
+        "free_commit_mib": 3227
+      },
+      "counts": {
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "test_redis_runtime",
+      "arguments": [
+        "-m",
+        "pytest",
+        "C:\\Users\\dmbbs\\Downloads\\CodePulse\\tests\\test_redis_runtime.py",
+        "-q",
+        "--tb=short",
+        "--junitxml=C:\\Users\\dmbbs\\Downloads\\CodePulse\\docs\\benchmarks\\backend-audit-test_redis_runtime.xml"
+      ],
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 503,
+        "total_commit_mib": 23628,
+        "free_commit_mib": 3389
+      },
+      "junit": "backend-audit-test_redis_runtime.xml",
+      "exit_code": 0,
+      "elapsed_seconds": 11.057,
+      "memory_after": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 426,
+        "total_commit_mib": 23628,
+        "free_commit_mib": 2856
+      },
+      "counts": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "test_release_grounding",
+      "arguments": [
+        "-m",
+        "pytest",
+        "C:\\Users\\dmbbs\\Downloads\\CodePulse\\tests\\test_release_grounding.py",
+        "-q",
+        "--tb=short",
+        "--junitxml=C:\\Users\\dmbbs\\Downloads\\CodePulse\\docs\\benchmarks\\backend-audit-test_release_grounding.xml"
+      ],
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 443,
+        "total_commit_mib": 23628,
+        "free_commit_mib": 2780
+      },
+      "junit": "backend-audit-test_release_grounding.xml",
+      "exit_code": 0,
+      "elapsed_seconds": 18.098,
+      "memory_after": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 564,
+        "total_commit_mib": 23628,
+        "free_commit_mib": 2521
+      },
+      "counts": {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "test_resolution",
+      "arguments": [
+        "-m",
+        "pytest",
+        "C:\\Users\\dmbbs\\Downloads\\CodePulse\\tests\\test_resolution.py",
+        "-q",
+        "--tb=short",
+        "--junitxml=C:\\Users\\dmbbs\\Downloads\\CodePulse\\docs\\benchmarks\\backend-audit-test_resolution.xml"
+      ],
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 558,
+        "total_commit_mib": 23628,
+        "free_commit_mib": 2521
+      },
+      "junit": "backend-audit-test_resolution.xml",
+      "exit_code": 0,
+      "elapsed_seconds": 8.058,
+      "memory_after": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 226,
+        "total_commit_mib": 23628,
+        "free_commit_mib": 2454
+      },
+      "counts": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "test_sandbox",
+      "arguments": [
+        "-m",
+        "pytest",
+        "C:\\Users\\dmbbs\\Downloads\\CodePulse\\tests\\test_sandbox.py",
+        "-q",
+        "--tb=short",
+        "--junitxml=C:\\Users\\dmbbs\\Downloads\\CodePulse\\docs\\benchmarks\\backend-audit-test_sandbox.xml"
+      ],
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 224,
+        "total_commit_mib": 23628,
+        "free_commit_mib": 2446
+      },
+      "junit": "backend-audit-test_sandbox.xml",
+      "exit_code": 0,
+      "elapsed_seconds": 6.055,
+      "memory_after": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 145,
+        "total_commit_mib": 23628,
+        "free_commit_mib": 1946
+      },
+      "counts": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "test_vector_store",
+      "arguments": [
+        "-m",
+        "pytest",
+        "C:\\Users\\dmbbs\\Downloads\\CodePulse\\tests\\test_vector_store.py",
+        "-q",
+        "--tb=short",
+        "--junitxml=C:\\Users\\dmbbs\\Downloads\\CodePulse\\docs\\benchmarks\\backend-audit-test_vector_store.xml"
+      ],
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 177,
+        "total_commit_mib": 23628,
+        "free_commit_mib": 1982
+      },
+      "junit": "backend-audit-test_vector_store.xml",
+      "exit_code": 0,
+      "elapsed_seconds": 7.063,
+      "memory_after": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 325,
+        "total_commit_mib": 23628,
+        "free_commit_mib": 2033
+      },
+      "counts": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "test_worker_sql_contracts",
+      "arguments": [
+        "-m",
+        "pytest",
+        "C:\\Users\\dmbbs\\Downloads\\CodePulse\\tests\\test_worker_sql_contracts.py",
+        "-q",
+        "--tb=short",
+        "--junitxml=C:\\Users\\dmbbs\\Downloads\\CodePulse\\docs\\benchmarks\\backend-audit-test_worker_sql_contracts.xml"
+      ],
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 274,
+        "total_commit_mib": 23628,
+        "free_commit_mib": 2025
+      },
+      "junit": "backend-audit-test_worker_sql_contracts.xml",
+      "exit_code": 0,
+      "elapsed_seconds": 26.112,
+      "memory_after": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 699,
+        "total_commit_mib": 23628,
+        "free_commit_mib": 2933
+      },
+      "counts": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "test_workflow_controls",
+      "arguments": [
+        "-m",
+        "pytest",
+        "C:\\Users\\dmbbs\\Downloads\\CodePulse\\tests\\test_workflow_controls.py",
+        "-q",
+        "--tb=short",
+        "--junitxml=C:\\Users\\dmbbs\\Downloads\\CodePulse\\docs\\benchmarks\\backend-audit-test_workflow_controls.xml"
+      ],
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 664,
+        "total_commit_mib": 23628,
+        "free_commit_mib": 2866
+      },
+      "junit": "backend-audit-test_workflow_controls.xml",
+      "exit_code": 0,
+      "elapsed_seconds": 17.091,
+      "memory_after": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 446,
+        "total_commit_mib": 23628,
+        "free_commit_mib": 4090
+      },
+      "counts": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "test_postgres",
+      "arguments": [
+        "-m",
+        "scripts.validate_postgres",
+        "--bin",
+        "C:/Program Files/PostgreSQL/18/bin",
+        "--output",
+        "C:\\Users\\dmbbs\\Downloads\\CodePulse\\docs\\benchmarks\\backend-audit-postgres.json"
+      ],
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 433,
+        "total_commit_mib": 23628,
+        "free_commit_mib": 4089
+      },
+      "junit": "backend-audit-test_postgres.xml",
+      "exit_code": 0,
+      "elapsed_seconds": 44.128,
+      "memory_after": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 461,
+        "total_commit_mib": 23628,
+        "free_commit_mib": 4756
+      },
+      "counts": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "test_gnn",
+      "arguments": [
+        "-m",
+        "pytest",
+        "tests/test_gnn.py",
+        "-q",
+        "--tb=short",
+        "--junitxml=C:\\Users\\dmbbs\\Downloads\\CodePulse\\docs\\benchmarks\\backend-audit-test_gnn.xml"
+      ],
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 431,
+        "total_commit_mib": 23628,
+        "free_commit_mib": 4737
+      },
+      "junit": "backend-audit-test_gnn.xml",
+      "exit_code": 0,
+      "elapsed_seconds": 75.215,
+      "memory_after": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 735,
+        "total_commit_mib": 23628,
+        "free_commit_mib": 4721
+      },
+      "counts": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "test_semantic_runtime",
+      "arguments": [
+        "-m",
+        "pytest",
+        "tests/test_semantic_runtime.py",
+        "-q",
+        "--tb=short",
+        "--junitxml=C:\\Users\\dmbbs\\Downloads\\CodePulse\\docs\\benchmarks\\backend-audit-test_semantic_runtime.xml"
+      ],
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 736,
+        "total_commit_mib": 23628,
+        "free_commit_mib": 4721
+      },
+      "junit": "backend-audit-test_semantic_runtime.xml",
+      "exit_code": 0,
+      "elapsed_seconds": 38.095,
+      "memory_after": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 889,
+        "total_commit_mib": 23515,
+        "free_commit_mib": 4860
+      },
+      "counts": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "test_mcp",
+      "arguments": [
+        "-m",
+        "pytest",
+        "tests/test_mcp.py",
+        "-q",
+        "--tb=short",
+        "--junitxml=C:\\Users\\dmbbs\\Downloads\\CodePulse\\docs\\benchmarks\\backend-audit-test_mcp.xml"
+      ],
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 901,
+        "total_commit_mib": 23515,
+        "free_commit_mib": 4859
+      },
+      "junit": "backend-audit-test_mcp.xml",
+      "exit_code": 0,
+      "elapsed_seconds": 46.176,
+      "memory_after": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 586,
+        "total_commit_mib": 23515,
+        "free_commit_mib": 4710
+      },
+      "counts": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "test_actual_isolated_differential_verification",
+      "arguments": [
+        "-m",
+        "pytest",
+        "tests/test_runtime_integrations.py::test_actual_isolated_differential_verification",
+        "-q",
+        "--tb=short",
+        "--junitxml=C:\\Users\\dmbbs\\Downloads\\CodePulse\\docs\\benchmarks\\backend-audit-test_actual_isolated_differential_verification.xml"
+      ],
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 600,
+        "total_commit_mib": 23515,
+        "free_commit_mib": 4718
+      },
+      "junit": "backend-audit-test_actual_isolated_differential_verification.xml",
+      "exit_code": 0,
+      "elapsed_seconds": 25.097,
+      "memory_after": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 38,
+        "total_commit_mib": 23515,
+        "free_commit_mib": 3882
+      },
+      "counts": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "arguments": [
+        "-m",
+        "pytest",
+        "tests/test_runtime_integrations.py::test_actual_authenticated_generated_patch_approval_and_tests",
+        "-q",
+        "--tb=short",
+        "--junitxml=C:\\Users\\dmbbs\\Downloads\\CodePulse\\docs\\benchmarks\\backend-audit-test_actual_authenticated_generated_patch_approval_and_tests.xml"
+      ],
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 7,
+        "total_commit_mib": 23515,
+        "free_commit_mib": 3879
+      },
+      "junit": "backend-audit-test_actual_authenticated_generated_patch_approval_and_tests.xml",
+      "exit_code": 0,
+      "elapsed_seconds": 117.955,
+      "memory_after": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 267,
+        "total_commit_mib": 23515,
+        "free_commit_mib": 2639
+      },
+      "counts": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "test_actual_agentic_inference_uses_tools_and_citations",
+      "arguments": [
+        "-m",
+        "pytest",
+        "tests/test_runtime_integrations.py::test_actual_agentic_inference_uses_tools_and_citations",
+        "-q",
+        "--tb=short",
+        "--junitxml=C:\\Users\\dmbbs\\Downloads\\CodePulse\\docs\\benchmarks\\backend-audit-test_actual_agentic_inference_uses_tools_and_citations.xml"
+      ],
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 224,
+        "total_commit_mib": 23515,
+        "free_commit_mib": 2633
+      },
+      "junit": "backend-audit-test_actual_agentic_inference_uses_tools_and_citations.xml",
+      "exit_code": 0,
+      "elapsed_seconds": 34.147,
+      "memory_after": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 683,
+        "total_commit_mib": 23515,
+        "free_commit_mib": 2508
+      },
+      "counts": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    }
+  ],
+  "samples": [
+    {
+      "stage": "before_guest",
+      "total_physical_mib": 5989,
+      "free_physical_mib": 532,
+      "total_commit_mib": 22597,
+      "free_commit_mib": 5126
+    },
+    {
+      "stage": "test_api",
+      "time": 1796535300.8184564,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 91,
+      "total_commit_mib": 22597,
+      "free_commit_mib": 1451
+    },
+    {
+      "stage": "test_api",
+      "time": 1796535301.819214,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 124,
+      "total_commit_mib": 22597,
+      "free_commit_mib": 1394
+    },
+    {
+      "stage": "test_api",
+      "time": 1796535302.8202767,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 185,
+      "total_commit_mib": 22597,
+      "free_commit_mib": 1386
+    },
+    {
+      "stage": "test_api",
+      "time": 1796535303.8213308,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 154,
+      "total_commit_mib": 22597,
+      "free_commit_mib": 1345
+    },
+    {
+      "stage": "test_api",
+      "time": 1796535304.8222675,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 180,
+      "total_commit_mib": 22597,
+      "free_commit_mib": 1331
+    },
+    {
+      "stage": "test_api",
+      "time": 1796535305.8228714,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 217,
+      "total_commit_mib": 22597,
+      "free_commit_mib": 1316
+    },
+    {
+      "stage": "test_api",
+      "time": 1796535306.8235881,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 495,
+      "total_commit_mib": 22597,
+      "free_commit_mib": 1302
+    },
+    {
+      "stage": "test_api",
+      "time": 1796535307.824221,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 213,
+      "total_commit_mib": 22597,
+      "free_commit_mib": 1281
+    },
+    {
+      "stage": "test_api",
+      "time": 1796535308.8249505,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 463,
+      "total_commit_mib": 22597,
+      "free_commit_mib": 1222
+    },
+    {
+      "stage": "test_api",
+      "time": 1796535309.825917,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 336,
+      "total_commit_mib": 22597,
+      "free_commit_mib": 1281
+    },
+    {
+      "stage": "test_api",
+      "time": 1796535310.8269136,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 322,
+      "total_commit_mib": 22597,
+      "free_commit_mib": 1191
+    },
+    {
+      "stage": "test_api",
+      "time": 1796535311.8282113,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 147,
+      "total_commit_mib": 22597,
+      "free_commit_mib": 1224
+    },
+    {
+      "stage": "test_api",
+      "time": 1796535312.829372,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 128,
+      "total_commit_mib": 22597,
+      "free_commit_mib": 1203
+    },
+    {
+      "stage": "test_api",
+      "time": 1796535313.830688,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 248,
+      "total_commit_mib": 22597,
+      "free_commit_mib": 1182
+    },
+    {
+      "stage": "test_api",
+      "time": 1796535314.8322244,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 214,
+      "total_commit_mib": 22597,
+      "free_commit_mib": 1159
+    },
+    {
+      "stage": "test_api",
+      "time": 1796535315.8342211,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 153,
+      "total_commit_mib": 22597,
+      "free_commit_mib": 1149
+    },
+    {
+      "stage": "test_api",
+      "time": 1796535316.835082,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 297,
+      "total_commit_mib": 22597,
+      "free_commit_mib": 787
+    },
+    {
+      "stage": "test_api",
+      "time": 1796535317.8354914,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 319,
+      "total_commit_mib": 22597,
+      "free_commit_mib": 796
+    },
+    {
+      "stage": "test_api",
+      "time": 1796535318.836399,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 361,
+      "total_commit_mib": 22597,
+      "free_commit_mib": 783
+    },
+    {
+      "stage": "test_api",
+      "time": 1796535319.837444,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 242,
+      "total_commit_mib": 22597,
+      "free_commit_mib": 713
+    },
+    {
+      "stage": "test_api",
+      "time": 1796535320.8381681,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 235,
+      "total_commit_mib": 22597,
+      "free_commit_mib": 648
+    },
+    {
+      "stage": "test_api",
+      "time": 1796535321.8392406,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 178,
+      "total_commit_mib": 22597,
+      "free_commit_mib": 585
+    },
+    {
+      "stage": "test_api",
+      "time": 1796535322.842228,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 172,
+      "total_commit_mib": 22597,
+      "free_commit_mib": 595
+    },
+    {
+      "stage": "test_api",
+      "time": 1796535323.8436365,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 175,
+      "total_commit_mib": 22597,
+      "free_commit_mib": 719
+    },
+    {
+      "stage": "test_api",
+      "time": 1796535324.8478832,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 248,
+      "total_commit_mib": 22597,
+      "free_commit_mib": 736
+    },
+    {
+      "stage": "test_api",
+      "time": 1796535325.8488188,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 179,
+      "total_commit_mib": 22597,
+      "free_commit_mib": 672
+    },
+    {
+      "stage": "test_api",
+      "time": 1796535326.8623202,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 566,
+      "total_commit_mib": 22597,
+      "free_commit_mib": 842
+    },
+    {
+      "stage": "test_benchmark_audit",
+      "time": 1796535327.9513931,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 545,
+      "total_commit_mib": 22597,
+      "free_commit_mib": 808
+    },
+    {
+      "stage": "test_benchmark_audit",
+      "time": 1796535328.9517465,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 389,
+      "total_commit_mib": 22597,
+      "free_commit_mib": 703
+    },
+    {
+      "stage": "test_benchmark_audit",
+      "time": 1796535329.952699,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 379,
+      "total_commit_mib": 22597,
+      "free_commit_mib": 742
+    },
+    {
+      "stage": "test_benchmark_audit",
+      "time": 1796535330.9531107,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 234,
+      "total_commit_mib": 22597,
+      "free_commit_mib": 753
+    },
+    {
+      "stage": "test_benchmark_audit",
+      "time": 1796535331.9540532,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 65,
+      "total_commit_mib": 22597,
+      "free_commit_mib": 730
+    },
+    {
+      "stage": "test_benchmark_audit",
+      "time": 1796535332.9550114,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 233,
+      "total_commit_mib": 22597,
+      "free_commit_mib": 707
+    },
+    {
+      "stage": "test_benchmark_audit",
+      "time": 1796535333.9558685,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 258,
+      "total_commit_mib": 22597,
+      "free_commit_mib": 654
+    },
+    {
+      "stage": "test_benchmark_audit",
+      "time": 1796535334.9570315,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 159,
+      "total_commit_mib": 22597,
+      "free_commit_mib": 633
+    },
+    {
+      "stage": "test_benchmark_audit",
+      "time": 1796535335.9585276,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 134,
+      "total_commit_mib": 22597,
+      "free_commit_mib": 736
+    },
+    {
+      "stage": "test_benchmark_audit",
+      "time": 1796535336.9595525,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 284,
+      "total_commit_mib": 22597,
+      "free_commit_mib": 357
+    },
+    {
+      "stage": "test_benchmark_audit",
+      "time": 1796535337.9613795,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 376,
+      "total_commit_mib": 22597,
+      "free_commit_mib": 295
+    },
+    {
+      "stage": "test_benchmark_audit",
+      "time": 1796535338.9623914,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 500,
+      "total_commit_mib": 22597,
+      "free_commit_mib": 276
+    },
+    {
+      "stage": "test_benchmark_audit",
+      "time": 1796535339.9628048,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 769,
+      "total_commit_mib": 22597,
+      "free_commit_mib": 296
+    },
+    {
+      "stage": "test_benchmark_audit",
+      "time": 1796535340.9648654,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 520,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 1223
+    },
+    {
+      "stage": "test_benchmark_audit",
+      "time": 1796535341.9660742,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 379,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 1118
+    },
+    {
+      "stage": "test_benchmark_audit",
+      "time": 1796535342.9671652,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 442,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 1071
+    },
+    {
+      "stage": "test_benchmark_audit",
+      "time": 1796535343.968471,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 630,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 1196
+    },
+    {
+      "stage": "test_candidate_edits",
+      "time": 1796535345.1246984,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 639,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 1157
+    },
+    {
+      "stage": "test_candidate_edits",
+      "time": 1796535346.125333,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 693,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 1149
+    },
+    {
+      "stage": "test_candidate_edits",
+      "time": 1796535347.126322,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 661,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 1028
+    },
+    {
+      "stage": "test_candidate_edits",
+      "time": 1796535348.1272767,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 675,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 998
+    },
+    {
+      "stage": "test_candidate_edits",
+      "time": 1796535349.1279721,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 717,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 978
+    },
+    {
+      "stage": "test_candidate_edits",
+      "time": 1796535350.12857,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 838,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 1526
+    },
+    {
+      "stage": "test_candidate_edits",
+      "time": 1796535351.1296408,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 700,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 1466
+    },
+    {
+      "stage": "test_candidate_edits",
+      "time": 1796535352.1304998,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 516,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 1556
+    },
+    {
+      "stage": "test_candidate_edits",
+      "time": 1796535353.1312742,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 221,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 1553
+    },
+    {
+      "stage": "test_candidate_edits",
+      "time": 1796535354.1325264,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 88,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 1671
+    },
+    {
+      "stage": "test_candidate_edits",
+      "time": 1796535355.1333778,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 58,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2102
+    },
+    {
+      "stage": "test_candidate_edits",
+      "time": 1796535356.1341267,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 270,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2353
+    },
+    {
+      "stage": "test_candidate_edits",
+      "time": 1796535357.1349099,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 260,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2432
+    },
+    {
+      "stage": "test_candidate_edits",
+      "time": 1796535358.1365442,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 450,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3100
+    },
+    {
+      "stage": "test_durable_worker",
+      "time": 1796535359.2025132,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 601,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3067
+    },
+    {
+      "stage": "test_durable_worker",
+      "time": 1796535360.2032769,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 669,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3030
+    },
+    {
+      "stage": "test_durable_worker",
+      "time": 1796535361.2041721,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 437,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2914
+    },
+    {
+      "stage": "test_durable_worker",
+      "time": 1796535362.2047126,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 481,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2868
+    },
+    {
+      "stage": "test_durable_worker",
+      "time": 1796535363.2056594,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 601,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2847
+    },
+    {
+      "stage": "test_durable_worker",
+      "time": 1796535364.2062783,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 449,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2782
+    },
+    {
+      "stage": "test_durable_worker",
+      "time": 1796535365.2067695,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 408,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2730
+    },
+    {
+      "stage": "test_durable_worker",
+      "time": 1796535366.2073429,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 404,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2710
+    },
+    {
+      "stage": "test_durable_worker",
+      "time": 1796535367.2077868,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 256,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2640
+    },
+    {
+      "stage": "test_durable_worker",
+      "time": 1796535368.2082942,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 243,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2836
+    },
+    {
+      "stage": "test_durable_worker",
+      "time": 1796535369.2087753,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 287,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2946
+    },
+    {
+      "stage": "test_durable_worker",
+      "time": 1796535370.2095108,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 406,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2932
+    },
+    {
+      "stage": "test_durable_worker",
+      "time": 1796535371.210351,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 462,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2906
+    },
+    {
+      "stage": "test_durable_worker",
+      "time": 1796535372.211091,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 257,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2827
+    },
+    {
+      "stage": "test_durable_worker",
+      "time": 1796535373.2131665,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 397,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2895
+    },
+    {
+      "stage": "test_durable_worker",
+      "time": 1796535374.214645,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 296,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2842
+    },
+    {
+      "stage": "test_durable_worker",
+      "time": 1796535375.2154555,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 161,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2815
+    },
+    {
+      "stage": "test_durable_worker",
+      "time": 1796535376.216065,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 419,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3012
+    },
+    {
+      "stage": "test_engine",
+      "time": 1796535377.3236554,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 587,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2954
+    },
+    {
+      "stage": "test_engine",
+      "time": 1796535378.3243117,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 708,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2886
+    },
+    {
+      "stage": "test_engine",
+      "time": 1796535379.3250852,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 580,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2813
+    },
+    {
+      "stage": "test_engine",
+      "time": 1796535380.3257499,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 452,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2717
+    },
+    {
+      "stage": "test_engine",
+      "time": 1796535381.3265843,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 539,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2673
+    },
+    {
+      "stage": "test_engine",
+      "time": 1796535382.32763,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 467,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2680
+    },
+    {
+      "stage": "test_engine",
+      "time": 1796535383.3282092,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 511,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2715
+    },
+    {
+      "stage": "test_engine",
+      "time": 1796535384.3286436,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 569,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2663
+    },
+    {
+      "stage": "test_engine",
+      "time": 1796535385.3293958,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 353,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2626
+    },
+    {
+      "stage": "test_engine",
+      "time": 1796535386.3307636,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 550,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2720
+    },
+    {
+      "stage": "test_engine",
+      "time": 1796535387.3316767,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 590,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2678
+    },
+    {
+      "stage": "test_engine",
+      "time": 1796535388.3324513,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 591,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2706
+    },
+    {
+      "stage": "test_engine",
+      "time": 1796535389.3331,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 254,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2590
+    },
+    {
+      "stage": "test_engine",
+      "time": 1796535390.3359013,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 242,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2670
+    },
+    {
+      "stage": "test_engine",
+      "time": 1796535391.3363833,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 123,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2612
+    },
+    {
+      "stage": "test_engine",
+      "time": 1796535392.3369577,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 177,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2554
+    },
+    {
+      "stage": "test_engine",
+      "time": 1796535393.337724,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 16,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2553
+    },
+    {
+      "stage": "test_engine",
+      "time": 1796535394.388094,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 4,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2554
+    },
+    {
+      "stage": "test_engine",
+      "time": 1796535395.3977876,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 5,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2617
+    },
+    {
+      "stage": "test_engine",
+      "time": 1796535396.39926,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 34,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2581
+    },
+    {
+      "stage": "test_engine",
+      "time": 1796535397.4002035,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 147,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2700
+    },
+    {
+      "stage": "test_evaluation",
+      "time": 1796535398.5090148,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 58,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2667
+    },
+    {
+      "stage": "test_evaluation",
+      "time": 1796535399.5203102,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 4,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2605
+    },
+    {
+      "stage": "test_evaluation",
+      "time": 1796535400.5210843,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 40,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2578
+    },
+    {
+      "stage": "test_evaluation",
+      "time": 1796535401.5219855,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 77,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2710
+    },
+    {
+      "stage": "test_evaluation",
+      "time": 1796535402.5228574,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 7,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2696
+    },
+    {
+      "stage": "test_evaluation",
+      "time": 1796535403.5713282,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 4,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2688
+    },
+    {
+      "stage": "test_evaluation",
+      "time": 1796535404.5762613,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 117,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2681
+    },
+    {
+      "stage": "test_evaluation",
+      "time": 1796535405.5770996,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 171,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2614
+    },
+    {
+      "stage": "test_evaluation",
+      "time": 1796535406.5777116,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 209,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2543
+    },
+    {
+      "stage": "test_evaluation",
+      "time": 1796535407.5783913,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 193,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2496
+    },
+    {
+      "stage": "test_evaluation",
+      "time": 1796535408.5791433,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 284,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2534
+    },
+    {
+      "stage": "test_evaluation",
+      "time": 1796535409.579955,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 370,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2514
+    },
+    {
+      "stage": "test_evaluation",
+      "time": 1796535410.5809205,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 467,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2577
+    },
+    {
+      "stage": "test_evaluation",
+      "time": 1796535411.581584,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 590,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2573
+    },
+    {
+      "stage": "test_evaluation",
+      "time": 1796535412.5824215,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 444,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2569
+    },
+    {
+      "stage": "test_evaluation",
+      "time": 1796535413.5842075,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 149,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2548
+    },
+    {
+      "stage": "test_evaluation",
+      "time": 1796535414.5850017,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 275,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2584
+    },
+    {
+      "stage": "test_evaluation",
+      "time": 1796535415.5858414,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 431,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2514
+    },
+    {
+      "stage": "test_evaluation",
+      "time": 1796535416.5866482,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 457,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2460
+    },
+    {
+      "stage": "test_evaluation",
+      "time": 1796535417.5871205,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 512,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2577
+    },
+    {
+      "stage": "test_evaluation",
+      "time": 1796535418.5876713,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 408,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2556
+    },
+    {
+      "stage": "test_evaluation",
+      "time": 1796535419.588493,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 482,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2537
+    },
+    {
+      "stage": "test_evaluation",
+      "time": 1796535420.5888247,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 417,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2509
+    },
+    {
+      "stage": "test_evaluation",
+      "time": 1796535421.589344,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 438,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2463
+    },
+    {
+      "stage": "test_evaluation",
+      "time": 1796535422.5905285,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 534,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2468
+    },
+    {
+      "stage": "test_evaluation",
+      "time": 1796535423.5910795,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 339,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2452
+    },
+    {
+      "stage": "test_evaluation",
+      "time": 1796535424.5921311,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 663,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2786
+    },
+    {
+      "stage": "test_integrations",
+      "time": 1796535425.6934195,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 498,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2759
+    },
+    {
+      "stage": "test_integrations",
+      "time": 1796535426.6945677,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 250,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2771
+    },
+    {
+      "stage": "test_integrations",
+      "time": 1796535427.6955965,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 282,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2787
+    },
+    {
+      "stage": "test_integrations",
+      "time": 1796535428.696914,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 524,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2777
+    },
+    {
+      "stage": "test_integrations",
+      "time": 1796535429.697643,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 531,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2766
+    },
+    {
+      "stage": "test_integrations",
+      "time": 1796535430.698145,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 422,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2740
+    },
+    {
+      "stage": "test_integrations",
+      "time": 1796535431.6989264,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 414,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2686
+    },
+    {
+      "stage": "test_integrations",
+      "time": 1796535432.6993418,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 448,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2605
+    },
+    {
+      "stage": "test_integrations",
+      "time": 1796535433.7000525,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 486,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2587
+    },
+    {
+      "stage": "test_integrations",
+      "time": 1796535434.7009866,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 475,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2550
+    },
+    {
+      "stage": "test_integrations",
+      "time": 1796535435.7029147,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 453,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2449
+    },
+    {
+      "stage": "test_integrations",
+      "time": 1796535436.70354,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 694,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2616
+    },
+    {
+      "stage": "test_investigation_lifecycle",
+      "time": 1796535437.7534876,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 524,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2577
+    },
+    {
+      "stage": "test_investigation_lifecycle",
+      "time": 1796535438.7542477,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 296,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2566
+    },
+    {
+      "stage": "test_investigation_lifecycle",
+      "time": 1796535439.754976,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 24,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2614
+    },
+    {
+      "stage": "test_investigation_lifecycle",
+      "time": 1796535440.7555666,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 48,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2707
+    },
+    {
+      "stage": "test_investigation_lifecycle",
+      "time": 1796535441.7564971,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 79,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2696
+    },
+    {
+      "stage": "test_investigation_lifecycle",
+      "time": 1796535442.7571867,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 329,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2679
+    },
+    {
+      "stage": "test_investigation_lifecycle",
+      "time": 1796535443.7600548,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 515,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2661
+    },
+    {
+      "stage": "test_investigation_lifecycle",
+      "time": 1796535444.7609124,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 468,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2641
+    },
+    {
+      "stage": "test_investigation_lifecycle",
+      "time": 1796535445.7616034,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 403,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2585
+    },
+    {
+      "stage": "test_investigation_lifecycle",
+      "time": 1796535446.762402,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 327,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2519
+    },
+    {
+      "stage": "test_investigation_lifecycle",
+      "time": 1796535447.7632473,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 284,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2475
+    },
+    {
+      "stage": "test_investigation_lifecycle",
+      "time": 1796535448.764085,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 468,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2578
+    },
+    {
+      "stage": "test_investigation_lifecycle",
+      "time": 1796535449.764614,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 719,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2674
+    },
+    {
+      "stage": "test_platform",
+      "time": 1796535450.8692954,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 765,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2638
+    },
+    {
+      "stage": "test_platform",
+      "time": 1796535451.8698857,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 605,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2582
+    },
+    {
+      "stage": "test_platform",
+      "time": 1796535452.8708375,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 435,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2570
+    },
+    {
+      "stage": "test_platform",
+      "time": 1796535453.871633,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 397,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2531
+    },
+    {
+      "stage": "test_platform",
+      "time": 1796535454.8722038,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 472,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2508
+    },
+    {
+      "stage": "test_platform",
+      "time": 1796535455.873252,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 515,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2449
+    },
+    {
+      "stage": "test_platform",
+      "time": 1796535456.874923,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 152,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2419
+    },
+    {
+      "stage": "test_platform",
+      "time": 1796535457.8763347,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 183,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2589
+    },
+    {
+      "stage": "test_platform",
+      "time": 1796535458.877098,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 281,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2574
+    },
+    {
+      "stage": "test_platform",
+      "time": 1796535459.8782213,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 369,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3402
+    },
+    {
+      "stage": "test_platform",
+      "time": 1796535460.879144,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 340,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4250
+    },
+    {
+      "stage": "test_platform",
+      "time": 1796535461.8795714,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 449,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4258
+    },
+    {
+      "stage": "test_platform",
+      "time": 1796535462.8804295,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 446,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4250
+    },
+    {
+      "stage": "test_platform",
+      "time": 1796535463.8819988,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 379,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4233
+    },
+    {
+      "stage": "test_platform",
+      "time": 1796535464.8831112,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 499,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4242
+    },
+    {
+      "stage": "test_platform",
+      "time": 1796535465.883923,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 553,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4222
+    },
+    {
+      "stage": "test_platform",
+      "time": 1796535466.8848002,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 503,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4223
+    },
+    {
+      "stage": "test_platform",
+      "time": 1796535467.88613,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 411,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4248
+    },
+    {
+      "stage": "test_process_limits",
+      "time": 1796535468.965497,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 137,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4123
+    },
+    {
+      "stage": "test_process_limits",
+      "time": 1796535469.9672325,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 14,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4106
+    },
+    {
+      "stage": "test_process_limits",
+      "time": 1796535470.9759722,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 5,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4219
+    },
+    {
+      "stage": "test_process_limits",
+      "time": 1796535471.977583,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 15,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4216
+    },
+    {
+      "stage": "test_process_limits",
+      "time": 1796535472.9995875,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 5,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4237
+    },
+    {
+      "stage": "test_process_limits",
+      "time": 1796535474.0164433,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 18,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4241
+    },
+    {
+      "stage": "test_process_limits",
+      "time": 1796535475.0182858,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 15,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4305
+    },
+    {
+      "stage": "test_process_limits",
+      "time": 1796535476.0189455,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 14,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4315
+    },
+    {
+      "stage": "test_process_limits",
+      "time": 1796535477.01947,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 44,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4332
+    },
+    {
+      "stage": "test_production_configuration",
+      "time": 1796535478.1010377,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 72,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3925
+    },
+    {
+      "stage": "test_production_configuration",
+      "time": 1796535479.1014936,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 198,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3883
+    },
+    {
+      "stage": "test_production_configuration",
+      "time": 1796535480.1020334,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 121,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3902
+    },
+    {
+      "stage": "test_production_configuration",
+      "time": 1796535481.1025157,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 160,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3879
+    },
+    {
+      "stage": "test_production_configuration",
+      "time": 1796535482.1032896,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 311,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3848
+    },
+    {
+      "stage": "test_production_configuration",
+      "time": 1796535483.1040566,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 462,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3818
+    },
+    {
+      "stage": "test_production_configuration",
+      "time": 1796535484.105042,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 494,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3727
+    },
+    {
+      "stage": "test_production_configuration",
+      "time": 1796535485.1073055,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 452,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3902
+    },
+    {
+      "stage": "test_production_configuration",
+      "time": 1796535486.108477,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 402,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3877
+    },
+    {
+      "stage": "test_production_configuration",
+      "time": 1796535487.1092777,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 383,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3813
+    },
+    {
+      "stage": "test_production_configuration",
+      "time": 1796535488.110193,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 396,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3789
+    },
+    {
+      "stage": "test_production_configuration",
+      "time": 1796535489.1108658,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 447,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3734
+    },
+    {
+      "stage": "test_production_configuration",
+      "time": 1796535490.111684,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 471,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3316
+    },
+    {
+      "stage": "test_production_configuration",
+      "time": 1796535491.1138713,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 443,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3347
+    },
+    {
+      "stage": "test_production_configuration",
+      "time": 1796535492.1145482,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 275,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3281
+    },
+    {
+      "stage": "test_production_configuration",
+      "time": 1796535493.1150098,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 405,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3290
+    },
+    {
+      "stage": "test_production_configuration",
+      "time": 1796535494.1160645,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 504,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3228
+    },
+    {
+      "stage": "test_redis_runtime",
+      "time": 1796535495.226246,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 362,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3268
+    },
+    {
+      "stage": "test_redis_runtime",
+      "time": 1796535496.22808,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 28,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3190
+    },
+    {
+      "stage": "test_redis_runtime",
+      "time": 1796535497.2286184,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 54,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3257
+    },
+    {
+      "stage": "test_redis_runtime",
+      "time": 1796535498.2295983,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 13,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3225
+    },
+    {
+      "stage": "test_redis_runtime",
+      "time": 1796535499.2312884,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 20,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3168
+    },
+    {
+      "stage": "test_redis_runtime",
+      "time": 1796535500.2356539,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 117,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3134
+    },
+    {
+      "stage": "test_redis_runtime",
+      "time": 1796535501.2424376,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 92,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3150
+    },
+    {
+      "stage": "test_redis_runtime",
+      "time": 1796535502.243058,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 158,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3183
+    },
+    {
+      "stage": "test_redis_runtime",
+      "time": 1796535503.2439816,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 108,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3224
+    },
+    {
+      "stage": "test_redis_runtime",
+      "time": 1796535504.2446778,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 239,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3208
+    },
+    {
+      "stage": "test_redis_runtime",
+      "time": 1796535505.2454991,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 424,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2856
+    },
+    {
+      "stage": "test_release_grounding",
+      "time": 1796535506.385923,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 626,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2749
+    },
+    {
+      "stage": "test_release_grounding",
+      "time": 1796535507.3871078,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 384,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2871
+    },
+    {
+      "stage": "test_release_grounding",
+      "time": 1796535508.387729,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 323,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3010
+    },
+    {
+      "stage": "test_release_grounding",
+      "time": 1796535509.3885632,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 317,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2974
+    },
+    {
+      "stage": "test_release_grounding",
+      "time": 1796535510.389493,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 388,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2908
+    },
+    {
+      "stage": "test_release_grounding",
+      "time": 1796535511.3906016,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 415,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2883
+    },
+    {
+      "stage": "test_release_grounding",
+      "time": 1796535512.3917255,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 399,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2862
+    },
+    {
+      "stage": "test_release_grounding",
+      "time": 1796535513.3924186,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 476,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2808
+    },
+    {
+      "stage": "test_release_grounding",
+      "time": 1796535514.3932621,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 477,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2793
+    },
+    {
+      "stage": "test_release_grounding",
+      "time": 1796535515.3947127,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 457,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2759
+    },
+    {
+      "stage": "test_release_grounding",
+      "time": 1796535516.3973222,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 400,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2711
+    },
+    {
+      "stage": "test_release_grounding",
+      "time": 1796535517.4019089,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 344,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2634
+    },
+    {
+      "stage": "test_release_grounding",
+      "time": 1796535518.4215827,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 351,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2709
+    },
+    {
+      "stage": "test_release_grounding",
+      "time": 1796535519.4223628,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 185,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2790
+    },
+    {
+      "stage": "test_release_grounding",
+      "time": 1796535520.4285564,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 21,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2739
+    },
+    {
+      "stage": "test_release_grounding",
+      "time": 1796535521.4308317,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 192,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2379
+    },
+    {
+      "stage": "test_release_grounding",
+      "time": 1796535522.4373026,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 375,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2383
+    },
+    {
+      "stage": "test_release_grounding",
+      "time": 1796535523.4381719,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 564,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2521
+    },
+    {
+      "stage": "test_resolution",
+      "time": 1796535524.5639942,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 566,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2505
+    },
+    {
+      "stage": "test_resolution",
+      "time": 1796535525.5649023,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 394,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2340
+    },
+    {
+      "stage": "test_resolution",
+      "time": 1796535526.5657873,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 445,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2407
+    },
+    {
+      "stage": "test_resolution",
+      "time": 1796535527.568062,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 314,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2337
+    },
+    {
+      "stage": "test_resolution",
+      "time": 1796535528.570421,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 84,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2314
+    },
+    {
+      "stage": "test_resolution",
+      "time": 1796535529.5717773,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 31,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2375
+    },
+    {
+      "stage": "test_resolution",
+      "time": 1796535530.5722048,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 6,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2370
+    },
+    {
+      "stage": "test_resolution",
+      "time": 1796535531.5731986,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 226,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2454
+    },
+    {
+      "stage": "test_sandbox",
+      "time": 1796535532.6702833,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 273,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2398
+    },
+    {
+      "stage": "test_sandbox",
+      "time": 1796535533.6716337,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 168,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2384
+    },
+    {
+      "stage": "test_sandbox",
+      "time": 1796535534.674657,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 206,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2342
+    },
+    {
+      "stage": "test_sandbox",
+      "time": 1796535535.6755743,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 244,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2295
+    },
+    {
+      "stage": "test_sandbox",
+      "time": 1796535536.6774971,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 171,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2037
+    },
+    {
+      "stage": "test_sandbox",
+      "time": 1796535537.6794071,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 147,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 1948
+    },
+    {
+      "stage": "test_vector_store",
+      "time": 1796535538.8762004,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 133,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 1920
+    },
+    {
+      "stage": "test_vector_store",
+      "time": 1796535539.8776731,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 173,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 1838
+    },
+    {
+      "stage": "test_vector_store",
+      "time": 1796535540.8793871,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 202,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 1894
+    },
+    {
+      "stage": "test_vector_store",
+      "time": 1796535541.881506,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 220,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 1944
+    },
+    {
+      "stage": "test_vector_store",
+      "time": 1796535542.8828623,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 317,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 1940
+    },
+    {
+      "stage": "test_vector_store",
+      "time": 1796535543.8833792,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 466,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2253
+    },
+    {
+      "stage": "test_vector_store",
+      "time": 1796535544.8889587,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 328,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2033
+    },
+    {
+      "stage": "test_worker_sql_contracts",
+      "time": 1796535546.0088346,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 116,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 1815
+    },
+    {
+      "stage": "test_worker_sql_contracts",
+      "time": 1796535547.0102286,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 324,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2220
+    },
+    {
+      "stage": "test_worker_sql_contracts",
+      "time": 1796535548.0111654,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 399,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2248
+    },
+    {
+      "stage": "test_worker_sql_contracts",
+      "time": 1796535549.012063,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 378,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2230
+    },
+    {
+      "stage": "test_worker_sql_contracts",
+      "time": 1796535550.0142403,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 478,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2223
+    },
+    {
+      "stage": "test_worker_sql_contracts",
+      "time": 1796535551.0152223,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 342,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2240
+    },
+    {
+      "stage": "test_worker_sql_contracts",
+      "time": 1796535552.0219955,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 388,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2106
+    },
+    {
+      "stage": "test_worker_sql_contracts",
+      "time": 1796535553.0226293,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 385,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 1907
+    },
+    {
+      "stage": "test_worker_sql_contracts",
+      "time": 1796535554.0236876,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 363,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 1943
+    },
+    {
+      "stage": "test_worker_sql_contracts",
+      "time": 1796535555.0247838,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 317,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 1894
+    },
+    {
+      "stage": "test_worker_sql_contracts",
+      "time": 1796535556.0257082,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 356,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 1986
+    },
+    {
+      "stage": "test_worker_sql_contracts",
+      "time": 1796535557.0265863,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 503,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2566
+    },
+    {
+      "stage": "test_worker_sql_contracts",
+      "time": 1796535558.0275993,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 719,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2883
+    },
+    {
+      "stage": "test_worker_sql_contracts",
+      "time": 1796535559.0311258,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 354,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2430
+    },
+    {
+      "stage": "test_worker_sql_contracts",
+      "time": 1796535560.033555,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 448,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2804
+    },
+    {
+      "stage": "test_worker_sql_contracts",
+      "time": 1796535561.0572765,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 258,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2860
+    },
+    {
+      "stage": "test_worker_sql_contracts",
+      "time": 1796535562.057882,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 149,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2882
+    },
+    {
+      "stage": "test_worker_sql_contracts",
+      "time": 1796535563.0587637,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 19,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2867
+    },
+    {
+      "stage": "test_worker_sql_contracts",
+      "time": 1796535564.0597484,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 175,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2860
+    },
+    {
+      "stage": "test_worker_sql_contracts",
+      "time": 1796535565.06335,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 424,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2857
+    },
+    {
+      "stage": "test_worker_sql_contracts",
+      "time": 1796535566.065852,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 181,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2510
+    },
+    {
+      "stage": "test_worker_sql_contracts",
+      "time": 1796535567.0673797,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 299,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2501
+    },
+    {
+      "stage": "test_worker_sql_contracts",
+      "time": 1796535568.0684144,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 519,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2680
+    },
+    {
+      "stage": "test_worker_sql_contracts",
+      "time": 1796535569.0701532,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 439,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2646
+    },
+    {
+      "stage": "test_worker_sql_contracts",
+      "time": 1796535570.071577,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 388,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2600
+    },
+    {
+      "stage": "test_worker_sql_contracts",
+      "time": 1796535571.0734098,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 697,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2931
+    },
+    {
+      "stage": "test_workflow_controls",
+      "time": 1796535572.218657,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 443,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2585
+    },
+    {
+      "stage": "test_workflow_controls",
+      "time": 1796535573.2195494,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 466,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2544
+    },
+    {
+      "stage": "test_workflow_controls",
+      "time": 1796535574.2209628,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 374,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2550
+    },
+    {
+      "stage": "test_workflow_controls",
+      "time": 1796535575.2218523,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 473,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2622
+    },
+    {
+      "stage": "test_workflow_controls",
+      "time": 1796535576.229428,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 302,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2649
+    },
+    {
+      "stage": "test_workflow_controls",
+      "time": 1796535577.2313974,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 445,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2895
+    },
+    {
+      "stage": "test_workflow_controls",
+      "time": 1796535578.2332485,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 27,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2488
+    },
+    {
+      "stage": "test_workflow_controls",
+      "time": 1796535579.234595,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 61,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2538
+    },
+    {
+      "stage": "test_workflow_controls",
+      "time": 1796535580.2356071,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 87,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2580
+    },
+    {
+      "stage": "test_workflow_controls",
+      "time": 1796535581.2366683,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 242,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2609
+    },
+    {
+      "stage": "test_workflow_controls",
+      "time": 1796535582.237673,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 349,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2594
+    },
+    {
+      "stage": "test_workflow_controls",
+      "time": 1796535583.2382188,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 707,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 2918
+    },
+    {
+      "stage": "test_workflow_controls",
+      "time": 1796535584.2387807,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 650,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3497
+    },
+    {
+      "stage": "test_workflow_controls",
+      "time": 1796535585.2392933,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 514,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3474
+    },
+    {
+      "stage": "test_workflow_controls",
+      "time": 1796535586.2437258,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 81,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3378
+    },
+    {
+      "stage": "test_workflow_controls",
+      "time": 1796535587.2451358,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 277,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4019
+    },
+    {
+      "stage": "test_workflow_controls",
+      "time": 1796535588.2459857,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 447,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4091
+    },
+    {
+      "stage": "test_postgres",
+      "time": 1796535589.3371246,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 316,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4616
+    },
+    {
+      "stage": "test_postgres",
+      "time": 1796535590.348684,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 9,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4674
+    },
+    {
+      "stage": "test_postgres",
+      "time": 1796535591.349908,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 20,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4603
+    },
+    {
+      "stage": "test_postgres",
+      "time": 1796535592.350544,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 111,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4620
+    },
+    {
+      "stage": "test_postgres",
+      "time": 1796535593.3514853,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 249,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4622
+    },
+    {
+      "stage": "test_postgres",
+      "time": 1796535594.3524876,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 424,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4623
+    },
+    {
+      "stage": "test_postgres",
+      "time": 1796535595.3533604,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 522,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4607
+    },
+    {
+      "stage": "test_postgres",
+      "time": 1796535596.3539677,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 438,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4496
+    },
+    {
+      "stage": "test_postgres",
+      "time": 1796535597.3547618,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 521,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4494
+    },
+    {
+      "stage": "test_postgres",
+      "time": 1796535598.355623,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 348,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4447
+    },
+    {
+      "stage": "test_postgres",
+      "time": 1796535599.3568163,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 483,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4573
+    },
+    {
+      "stage": "test_postgres",
+      "time": 1796535600.3595357,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 339,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4430
+    },
+    {
+      "stage": "test_postgres",
+      "time": 1796535601.3601098,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 395,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4603
+    },
+    {
+      "stage": "test_postgres",
+      "time": 1796535602.3605344,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 478,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4712
+    },
+    {
+      "stage": "test_postgres",
+      "time": 1796535603.361197,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 501,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4763
+    },
+    {
+      "stage": "test_postgres",
+      "time": 1796535604.3619184,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 440,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4675
+    },
+    {
+      "stage": "test_postgres",
+      "time": 1796535605.3626933,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 494,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4639
+    },
+    {
+      "stage": "test_postgres",
+      "time": 1796535606.3634367,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 433,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4649
+    },
+    {
+      "stage": "test_postgres",
+      "time": 1796535607.3726256,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 304,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4591
+    },
+    {
+      "stage": "test_postgres",
+      "time": 1796535608.3736317,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 42,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4511
+    },
+    {
+      "stage": "test_postgres",
+      "time": 1796535609.3741775,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 105,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4623
+    },
+    {
+      "stage": "test_postgres",
+      "time": 1796535610.3756735,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 13,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4675
+    },
+    {
+      "stage": "test_postgres",
+      "time": 1796535611.3767986,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 15,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4701
+    },
+    {
+      "stage": "test_postgres",
+      "time": 1796535612.3774638,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 259,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4732
+    },
+    {
+      "stage": "test_postgres",
+      "time": 1796535613.3779166,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 289,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4697
+    },
+    {
+      "stage": "test_postgres",
+      "time": 1796535614.378773,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 397,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4751
+    },
+    {
+      "stage": "test_postgres",
+      "time": 1796535615.379414,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 559,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4739
+    },
+    {
+      "stage": "test_postgres",
+      "time": 1796535616.3824472,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 292,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4664
+    },
+    {
+      "stage": "test_postgres",
+      "time": 1796535617.383214,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 297,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4599
+    },
+    {
+      "stage": "test_postgres",
+      "time": 1796535618.3839414,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 529,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4612
+    },
+    {
+      "stage": "test_postgres",
+      "time": 1796535619.3846,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 445,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4611
+    },
+    {
+      "stage": "test_postgres",
+      "time": 1796535620.385355,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 368,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4502
+    },
+    {
+      "stage": "test_postgres",
+      "time": 1796535621.4150355,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 506,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4567
+    },
+    {
+      "stage": "test_postgres",
+      "time": 1796535622.415442,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 402,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4558
+    },
+    {
+      "stage": "test_postgres",
+      "time": 1796535623.4158688,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 343,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4548
+    },
+    {
+      "stage": "test_postgres",
+      "time": 1796535624.423606,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 197,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4456
+    },
+    {
+      "stage": "test_postgres",
+      "time": 1796535625.4241107,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 64,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4427
+    },
+    {
+      "stage": "test_postgres",
+      "time": 1796535626.4248676,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 40,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4487
+    },
+    {
+      "stage": "test_postgres",
+      "time": 1796535627.4256446,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 52,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4559
+    },
+    {
+      "stage": "test_postgres",
+      "time": 1796535628.4261975,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 82,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4523
+    },
+    {
+      "stage": "test_postgres",
+      "time": 1796535629.426767,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 309,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4527
+    },
+    {
+      "stage": "test_postgres",
+      "time": 1796535630.4271486,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 541,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4704
+    },
+    {
+      "stage": "test_postgres",
+      "time": 1796535631.4278564,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 623,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4765
+    },
+    {
+      "stage": "test_postgres",
+      "time": 1796535632.4287703,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 467,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4756
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535633.5223682,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 440,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4727
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535634.5233836,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 459,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4725
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535635.524093,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 419,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4715
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535636.5247014,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 157,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4634
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535637.5253072,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 52,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4645
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535638.5258946,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 258,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4640
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535639.5266883,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 424,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4635
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535640.527472,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 562,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4636
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535641.5280583,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 585,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4623
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535642.5416877,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 127,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4447
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535643.581933,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 3,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4458
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535644.5935116,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 7,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4450
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535645.5947094,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 17,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4467
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535646.5955796,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 94,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4490
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535647.596722,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 18,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4488
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535648.6504362,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 4,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4580
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535649.6532266,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 4,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4577
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535650.656268,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 88,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4569
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535651.6568763,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 573,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4556
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535652.6575925,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 613,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4539
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535653.658464,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 361,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4525
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535654.659115,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 16,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4519
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535655.6618276,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 104,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4576
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535656.6627443,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 650,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4562
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535657.6638603,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 1173,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4553
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535658.6650276,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 1038,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4454
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535659.666268,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 1049,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4401
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535660.6673083,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 1028,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4389
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535661.6679504,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 938,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4352
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535662.6693609,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 721,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4254
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535663.6701417,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 617,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4332
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535664.67122,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 241,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4374
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535665.6720037,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 425,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4537
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535666.672615,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 693,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4538
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535667.6732078,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 658,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4540
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535668.6740875,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 495,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4422
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535669.67487,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 520,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4399
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535670.675356,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 570,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4433
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535671.676085,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 563,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4391
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535672.6765642,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 609,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4385
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535673.6768963,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 590,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4388
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535674.67771,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 547,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4388
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535675.6788318,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 403,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4409
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535676.6796255,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 548,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4456
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535677.680119,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 516,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4454
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535678.6804073,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 481,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4466
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535679.6810555,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 427,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4451
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535680.6817825,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 510,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4445
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535681.6823964,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 472,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4441
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535682.683172,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 416,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4429
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535683.6836932,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 339,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4389
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535684.6841629,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 188,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4348
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535685.6851525,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 315,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4550
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535686.685749,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 382,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4536
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535687.686863,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 321,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4537
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535688.687451,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 212,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4421
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535689.6883092,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 371,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4497
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535690.689076,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 253,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4391
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535691.689695,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 98,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4345
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535692.6901238,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 47,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4299
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535693.6914003,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 148,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3890
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535694.6924684,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 238,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3823
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535695.6928775,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 447,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3794
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535696.6934903,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 308,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3693
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535697.6944094,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 95,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3697
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535698.695978,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 82,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3616
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535699.6966424,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 55,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3663
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535700.6972585,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 364,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3637
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535701.6982484,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 202,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3590
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535702.6993947,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 179,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3611
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535703.7002716,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 190,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3605
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535704.7012239,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 391,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3645
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535705.7015643,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 588,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4269
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535706.7021887,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 383,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4242
+    },
+    {
+      "stage": "test_gnn",
+      "time": 1796535707.7029214,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 735,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4722
+    },
+    {
+      "stage": "test_semantic_runtime",
+      "time": 1796535708.785219,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 631,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4652
+    },
+    {
+      "stage": "test_semantic_runtime",
+      "time": 1796535709.7861507,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 590,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4636
+    },
+    {
+      "stage": "test_semantic_runtime",
+      "time": 1796535710.7867742,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 445,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4512
+    },
+    {
+      "stage": "test_semantic_runtime",
+      "time": 1796535711.7871957,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 402,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4472
+    },
+    {
+      "stage": "test_semantic_runtime",
+      "time": 1796535712.7881415,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 471,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4457
+    },
+    {
+      "stage": "test_semantic_runtime",
+      "time": 1796535713.7886903,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 492,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4416
+    },
+    {
+      "stage": "test_semantic_runtime",
+      "time": 1796535714.789398,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 464,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4432
+    },
+    {
+      "stage": "test_semantic_runtime",
+      "time": 1796535715.7902963,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 426,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4353
+    },
+    {
+      "stage": "test_semantic_runtime",
+      "time": 1796535716.79112,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 470,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4333
+    },
+    {
+      "stage": "test_semantic_runtime",
+      "time": 1796535717.791657,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 462,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4313
+    },
+    {
+      "stage": "test_semantic_runtime",
+      "time": 1796535718.792081,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 332,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4336
+    },
+    {
+      "stage": "test_semantic_runtime",
+      "time": 1796535719.7923782,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 357,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4437
+    },
+    {
+      "stage": "test_semantic_runtime",
+      "time": 1796535720.794162,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 18,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4422
+    },
+    {
+      "stage": "test_semantic_runtime",
+      "time": 1796535721.8125074,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 4,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4458
+    },
+    {
+      "stage": "test_semantic_runtime",
+      "time": 1796535722.8137422,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 6,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4455
+    },
+    {
+      "stage": "test_semantic_runtime",
+      "time": 1796535723.8155534,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 8,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4453
+    },
+    {
+      "stage": "test_semantic_runtime",
+      "time": 1796535724.816562,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 41,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4524
+    },
+    {
+      "stage": "test_semantic_runtime",
+      "time": 1796535725.8175564,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 139,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4502
+    },
+    {
+      "stage": "test_semantic_runtime",
+      "time": 1796535726.8183646,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 355,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4581
+    },
+    {
+      "stage": "test_semantic_runtime",
+      "time": 1796535727.8193974,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 602,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4569
+    },
+    {
+      "stage": "test_semantic_runtime",
+      "time": 1796535728.8199792,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 516,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4489
+    },
+    {
+      "stage": "test_semantic_runtime",
+      "time": 1796535729.8211918,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 474,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4444
+    },
+    {
+      "stage": "test_semantic_runtime",
+      "time": 1796535730.8244386,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 214,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4347
+    },
+    {
+      "stage": "test_semantic_runtime",
+      "time": 1796535731.8254066,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 247,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4478
+    },
+    {
+      "stage": "test_semantic_runtime",
+      "time": 1796535732.8259923,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 206,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4473
+    },
+    {
+      "stage": "test_semantic_runtime",
+      "time": 1796535733.8265858,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 360,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4508
+    },
+    {
+      "stage": "test_semantic_runtime",
+      "time": 1796535734.8270354,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 354,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4494
+    },
+    {
+      "stage": "test_semantic_runtime",
+      "time": 1796535735.8276246,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 285,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4481
+    },
+    {
+      "stage": "test_semantic_runtime",
+      "time": 1796535736.8281865,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 118,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4523
+    },
+    {
+      "stage": "test_semantic_runtime",
+      "time": 1796535737.8423388,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 5,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4246
+    },
+    {
+      "stage": "test_semantic_runtime",
+      "time": 1796535738.842954,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 363,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4435
+    },
+    {
+      "stage": "test_semantic_runtime",
+      "time": 1796535739.8434763,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 88,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4013
+    },
+    {
+      "stage": "test_semantic_runtime",
+      "time": 1796535740.8445456,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 210,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4014
+    },
+    {
+      "stage": "test_semantic_runtime",
+      "time": 1796535741.8453736,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 215,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4009
+    },
+    {
+      "stage": "test_semantic_runtime",
+      "time": 1796535742.8459418,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 207,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 3996
+    },
+    {
+      "stage": "test_semantic_runtime",
+      "time": 1796535743.8471837,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 98,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4013
+    },
+    {
+      "stage": "test_semantic_runtime",
+      "time": 1796535744.8479867,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 20,
+      "total_commit_mib": 23628,
+      "free_commit_mib": 4026
+    },
+    {
+      "stage": "test_semantic_runtime",
+      "time": 1796535745.848592,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 888,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4860
+    },
+    {
+      "stage": "test_mcp",
+      "time": 1796535747.0140555,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 631,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4820
+    },
+    {
+      "stage": "test_mcp",
+      "time": 1796535748.0142848,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 507,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4835
+    },
+    {
+      "stage": "test_mcp",
+      "time": 1796535749.0149438,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 303,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4721
+    },
+    {
+      "stage": "test_mcp",
+      "time": 1796535750.015379,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 251,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4796
+    },
+    {
+      "stage": "test_mcp",
+      "time": 1796535751.0160449,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 41,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4792
+    },
+    {
+      "stage": "test_mcp",
+      "time": 1796535752.0165062,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 328,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4762
+    },
+    {
+      "stage": "test_mcp",
+      "time": 1796535753.0173051,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 147,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4749
+    },
+    {
+      "stage": "test_mcp",
+      "time": 1796535754.0185037,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 51,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4739
+    },
+    {
+      "stage": "test_mcp",
+      "time": 1796535755.0194414,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 363,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4730
+    },
+    {
+      "stage": "test_mcp",
+      "time": 1796535756.0204585,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 400,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4714
+    },
+    {
+      "stage": "test_mcp",
+      "time": 1796535757.0210018,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 161,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4623
+    },
+    {
+      "stage": "test_mcp",
+      "time": 1796535758.0218012,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 279,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4690
+    },
+    {
+      "stage": "test_mcp",
+      "time": 1796535759.0223713,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 211,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4672
+    },
+    {
+      "stage": "test_mcp",
+      "time": 1796535760.022922,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 202,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4620
+    },
+    {
+      "stage": "test_mcp",
+      "time": 1796535761.0233486,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 124,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4550
+    },
+    {
+      "stage": "test_mcp",
+      "time": 1796535762.0239546,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 112,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4526
+    },
+    {
+      "stage": "test_mcp",
+      "time": 1796535763.0243516,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 140,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4508
+    },
+    {
+      "stage": "test_mcp",
+      "time": 1796535764.0250137,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 43,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4503
+    },
+    {
+      "stage": "test_mcp",
+      "time": 1796535765.0261166,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 62,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4492
+    },
+    {
+      "stage": "test_mcp",
+      "time": 1796535766.0278943,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 93,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4442
+    },
+    {
+      "stage": "test_mcp",
+      "time": 1796535767.0287175,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 311,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4406
+    },
+    {
+      "stage": "test_mcp",
+      "time": 1796535768.0294523,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 315,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4539
+    },
+    {
+      "stage": "test_mcp",
+      "time": 1796535769.029936,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 221,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4526
+    },
+    {
+      "stage": "test_mcp",
+      "time": 1796535770.030401,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 166,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4518
+    },
+    {
+      "stage": "test_mcp",
+      "time": 1796535771.0307896,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 267,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4512
+    },
+    {
+      "stage": "test_mcp",
+      "time": 1796535772.0310943,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 326,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4507
+    },
+    {
+      "stage": "test_mcp",
+      "time": 1796535773.0319095,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 243,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4483
+    },
+    {
+      "stage": "test_mcp",
+      "time": 1796535774.0327635,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 186,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4463
+    },
+    {
+      "stage": "test_mcp",
+      "time": 1796535775.0335026,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 379,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4447
+    },
+    {
+      "stage": "test_mcp",
+      "time": 1796535776.0340629,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 522,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4423
+    },
+    {
+      "stage": "test_mcp",
+      "time": 1796535777.034455,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 297,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4307
+    },
+    {
+      "stage": "test_mcp",
+      "time": 1796535778.0353892,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 250,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4216
+    },
+    {
+      "stage": "test_mcp",
+      "time": 1796535779.0365531,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 23,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4053
+    },
+    {
+      "stage": "test_mcp",
+      "time": 1796535780.0373769,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 109,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4231
+    },
+    {
+      "stage": "test_mcp",
+      "time": 1796535781.0395544,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 10,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 3760
+    },
+    {
+      "stage": "test_mcp",
+      "time": 1796535782.0408046,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 58,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 3810
+    },
+    {
+      "stage": "test_mcp",
+      "time": 1796535783.0425322,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 108,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 3807
+    },
+    {
+      "stage": "test_mcp",
+      "time": 1796535784.0434434,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 184,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 3800
+    },
+    {
+      "stage": "test_mcp",
+      "time": 1796535785.0442402,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 167,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 3751
+    },
+    {
+      "stage": "test_mcp",
+      "time": 1796535786.0619543,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 4,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 3722
+    },
+    {
+      "stage": "test_mcp",
+      "time": 1796535787.064517,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 6,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 3665
+    },
+    {
+      "stage": "test_mcp",
+      "time": 1796535788.0665884,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 12,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 3683
+    },
+    {
+      "stage": "test_mcp",
+      "time": 1796535789.0677545,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 9,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 3669
+    },
+    {
+      "stage": "test_mcp",
+      "time": 1796535790.0687757,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 431,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4644
+    },
+    {
+      "stage": "test_mcp",
+      "time": 1796535791.0696843,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 300,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4639
+    },
+    {
+      "stage": "test_mcp",
+      "time": 1796535792.070423,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 586,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4711
+    },
+    {
+      "stage": "test_actual_isolated_differential_verification",
+      "time": 1796535793.152839,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 631,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4691
+    },
+    {
+      "stage": "test_actual_isolated_differential_verification",
+      "time": 1796535794.1539593,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 452,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4662
+    },
+    {
+      "stage": "test_actual_isolated_differential_verification",
+      "time": 1796535795.1546907,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 256,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4659
+    },
+    {
+      "stage": "test_actual_isolated_differential_verification",
+      "time": 1796535796.1559074,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 106,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4677
+    },
+    {
+      "stage": "test_actual_isolated_differential_verification",
+      "time": 1796535797.1566281,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 102,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4642
+    },
+    {
+      "stage": "test_actual_isolated_differential_verification",
+      "time": 1796535798.15729,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 78,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4613
+    },
+    {
+      "stage": "test_actual_isolated_differential_verification",
+      "time": 1796535799.1610565,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 5,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4563
+    },
+    {
+      "stage": "test_actual_isolated_differential_verification",
+      "time": 1796535800.1633053,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 10,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4517
+    },
+    {
+      "stage": "test_actual_isolated_differential_verification",
+      "time": 1796535801.1701155,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 8,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4509
+    },
+    {
+      "stage": "test_actual_isolated_differential_verification",
+      "time": 1796535802.1733446,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 5,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4521
+    },
+    {
+      "stage": "test_actual_isolated_differential_verification",
+      "time": 1796535803.1758451,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 88,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4493
+    },
+    {
+      "stage": "test_actual_isolated_differential_verification",
+      "time": 1796535804.1767492,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 173,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4484
+    },
+    {
+      "stage": "test_actual_isolated_differential_verification",
+      "time": 1796535805.1783826,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 104,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4489
+    },
+    {
+      "stage": "test_actual_isolated_differential_verification",
+      "time": 1796535806.179473,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 257,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4486
+    },
+    {
+      "stage": "test_actual_isolated_differential_verification",
+      "time": 1796535807.1805115,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 427,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4476
+    },
+    {
+      "stage": "test_actual_isolated_differential_verification",
+      "time": 1796535808.1812444,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 579,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4464
+    },
+    {
+      "stage": "test_actual_isolated_differential_verification",
+      "time": 1796535809.187284,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 309,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4363
+    },
+    {
+      "stage": "test_actual_isolated_differential_verification",
+      "time": 1796535810.1880786,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 305,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4008
+    },
+    {
+      "stage": "test_actual_isolated_differential_verification",
+      "time": 1796535811.1889744,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 164,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 4010
+    },
+    {
+      "stage": "test_actual_isolated_differential_verification",
+      "time": 1796535812.1898224,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 42,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 3922
+    },
+    {
+      "stage": "test_actual_isolated_differential_verification",
+      "time": 1796535813.1904316,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 73,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 3873
+    },
+    {
+      "stage": "test_actual_isolated_differential_verification",
+      "time": 1796535814.1913161,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 15,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 3882
+    },
+    {
+      "stage": "test_actual_isolated_differential_verification",
+      "time": 1796535815.1919162,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 11,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 3877
+    },
+    {
+      "stage": "test_actual_isolated_differential_verification",
+      "time": 1796535816.1931665,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 25,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 3854
+    },
+    {
+      "stage": "test_actual_isolated_differential_verification",
+      "time": 1796535817.1954846,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 50,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 3883
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535818.5485835,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 4,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 3858
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535819.5971754,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 4,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 3880
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535820.6180568,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 4,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 3852
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535821.6704485,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 2,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 3807
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535822.6843984,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 4,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 3859
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535823.692117,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 4,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 3854
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535824.6953394,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 5,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 3829
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535825.7049417,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 2,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 3806
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535826.712133,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 3,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 3799
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535827.7167268,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 4,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 3813
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535828.7183583,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 5,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 3778
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535829.7199419,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 52,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 3756
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535830.7226489,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 4,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 3747
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535831.7239401,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 25,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 3796
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535832.7254066,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 108,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 3770
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535833.726084,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 242,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 3783
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535834.7272668,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 33,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 3739
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535835.7287905,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 43,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 3693
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535836.7300339,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 153,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 3727
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535837.7306764,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 286,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 3736
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535838.7313564,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 376,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 3712
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535839.7324147,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 452,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 3679
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535840.7330122,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 396,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 3692
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535841.733884,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 456,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 3631
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535842.737244,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 440,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 3582
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535843.738243,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 473,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 3555
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535844.7391498,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 505,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 3552
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535845.7399905,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 450,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 3434
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535846.7410333,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 436,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 3295
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535847.7416215,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 324,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2961
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535848.7432432,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 311,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2801
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535849.7444267,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 177,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2500
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535850.7454948,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 36,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2259
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535851.7489564,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 6,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2153
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535852.801684,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 4,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2076
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535853.8083246,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 11,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 1972
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535854.8216412,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 10,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 1935
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535855.8288827,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 13,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 1885
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535856.8447807,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 17,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 1865
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535857.8461702,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 35,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2481
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535858.902678,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 10,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2478
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535859.9108453,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 17,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2471
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535860.9166844,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 18,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2454
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535861.9273164,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 14,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2399
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535862.9379199,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 15,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2397
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535863.9413998,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 8,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2401
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535864.989048,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 4,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2398
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535865.9932325,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 12,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2399
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535866.9946797,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 227,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2364
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535867.9962537,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 163,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2341
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535869.0246263,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 4,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2325
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535870.0262249,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 7,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2375
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535871.034919,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 4,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2372
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535872.0795338,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 4,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2371
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535873.0804923,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 39,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2370
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535874.0829568,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 252,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2381
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535875.0948434,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 136,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2350
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535876.096245,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 3,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2364
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535877.1772923,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 26,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2434
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535878.17855,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 16,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2440
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535879.1807556,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 158,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2461
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535880.181825,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 249,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2475
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535881.182616,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 213,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2438
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535882.1848087,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 135,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2443
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535883.187613,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 15,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2403
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535884.1940014,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 4,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2370
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535885.2078884,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 122,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2361
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535886.208956,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 318,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2395
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535887.209617,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 317,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2009
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535888.210134,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 187,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 1997
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535889.211282,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 286,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2037
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535890.2122996,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 434,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 1978
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535891.2135594,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 623,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 1943
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535892.214335,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 543,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 1928
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535893.2150345,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 485,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 1923
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535894.216472,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 389,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 1906
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535895.2178826,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 588,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 1902
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535896.2190874,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 643,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 1898
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535897.2313945,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 738,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 1890
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535898.235361,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 624,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 1838
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535899.236098,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 655,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 1831
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535900.237392,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 513,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 1815
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535901.23874,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 417,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 1784
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535902.2397726,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 510,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 1848
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535903.240872,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 528,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 1853
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535904.242185,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 234,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 1859
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535905.2429535,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 129,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 1877
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535906.2436037,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 155,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 1828
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535907.2441533,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 241,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 1858
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535908.2445788,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 181,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 1487
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535909.2452705,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 253,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 1472
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535910.2458572,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 430,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 1446
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535911.249083,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 264,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 1383
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535912.249712,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 207,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 1354
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535913.2523665,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 122,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 1335
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535914.2533429,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 13,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 1373
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535915.2545803,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 21,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 1441
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535916.2558107,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 166,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 1447
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535917.2567284,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 103,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 1431
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535918.257539,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 141,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 1412
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535919.2587485,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 388,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 1389
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535920.259131,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 570,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 1935
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535921.2601774,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 542,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 1924
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535922.2654593,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 331,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 1814
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535923.2664316,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 352,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 1893
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535924.2673004,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 124,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 1904
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535925.2811744,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 13,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 1901
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535926.2819793,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 4,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2349
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535927.2826617,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 242,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2565
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535928.2833915,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 151,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2505
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535929.284578,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 254,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2502
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535930.285282,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 299,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2511
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535931.2859201,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 227,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2475
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535932.2863674,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 237,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2474
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535933.2870646,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 79,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2475
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535934.2877507,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 101,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2509
+    },
+    {
+      "stage": "test_actual_authenticated_generated_patch_approval_and_tests",
+      "time": 1796535935.2883832,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 269,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2640
+    },
+    {
+      "stage": "test_actual_agentic_inference_uses_tools_and_citations",
+      "time": 1796535936.516478,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 488,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2617
+    },
+    {
+      "stage": "test_actual_agentic_inference_uses_tools_and_citations",
+      "time": 1796535937.517385,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 389,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2593
+    },
+    {
+      "stage": "test_actual_agentic_inference_uses_tools_and_citations",
+      "time": 1796535938.5178392,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 464,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2543
+    },
+    {
+      "stage": "test_actual_agentic_inference_uses_tools_and_citations",
+      "time": 1796535939.5184221,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 419,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2491
+    },
+    {
+      "stage": "test_actual_agentic_inference_uses_tools_and_citations",
+      "time": 1796535940.5192363,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 436,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2583
+    },
+    {
+      "stage": "test_actual_agentic_inference_uses_tools_and_citations",
+      "time": 1796535941.5196295,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 457,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2572
+    },
+    {
+      "stage": "test_actual_agentic_inference_uses_tools_and_citations",
+      "time": 1796535942.5205107,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 471,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2500
+    },
+    {
+      "stage": "test_actual_agentic_inference_uses_tools_and_citations",
+      "time": 1796535943.5211823,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 423,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2430
+    },
+    {
+      "stage": "test_actual_agentic_inference_uses_tools_and_citations",
+      "time": 1796535944.5219257,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 482,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2375
+    },
+    {
+      "stage": "test_actual_agentic_inference_uses_tools_and_citations",
+      "time": 1796535945.5225291,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 441,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2374
+    },
+    {
+      "stage": "test_actual_agentic_inference_uses_tools_and_citations",
+      "time": 1796535946.5244608,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 430,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2374
+    },
+    {
+      "stage": "test_actual_agentic_inference_uses_tools_and_citations",
+      "time": 1796535947.525321,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 371,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2400
+    },
+    {
+      "stage": "test_actual_agentic_inference_uses_tools_and_citations",
+      "time": 1796535948.5261908,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 472,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2370
+    },
+    {
+      "stage": "test_actual_agentic_inference_uses_tools_and_citations",
+      "time": 1796535949.5281494,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 336,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2373
+    },
+    {
+      "stage": "test_actual_agentic_inference_uses_tools_and_citations",
+      "time": 1796535950.529265,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 405,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2532
+    },
+    {
+      "stage": "test_actual_agentic_inference_uses_tools_and_citations",
+      "time": 1796535951.5298805,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 560,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2537
+    },
+    {
+      "stage": "test_actual_agentic_inference_uses_tools_and_citations",
+      "time": 1796535952.5306344,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 531,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2535
+    },
+    {
+      "stage": "test_actual_agentic_inference_uses_tools_and_citations",
+      "time": 1796535953.5320277,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 521,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2501
+    },
+    {
+      "stage": "test_actual_agentic_inference_uses_tools_and_citations",
+      "time": 1796535954.533377,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 474,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2442
+    },
+    {
+      "stage": "test_actual_agentic_inference_uses_tools_and_citations",
+      "time": 1796535955.5341668,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 546,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2425
+    },
+    {
+      "stage": "test_actual_agentic_inference_uses_tools_and_citations",
+      "time": 1796535956.535508,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 610,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2400
+    },
+    {
+      "stage": "test_actual_agentic_inference_uses_tools_and_citations",
+      "time": 1796535957.5365834,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 514,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2305
+    },
+    {
+      "stage": "test_actual_agentic_inference_uses_tools_and_citations",
+      "time": 1796535958.5374925,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 441,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2251
+    },
+    {
+      "stage": "test_actual_agentic_inference_uses_tools_and_citations",
+      "time": 1796535959.53867,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 535,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2247
+    },
+    {
+      "stage": "test_actual_agentic_inference_uses_tools_and_citations",
+      "time": 1796535960.5400648,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 580,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2241
+    },
+    {
+      "stage": "test_actual_agentic_inference_uses_tools_and_citations",
+      "time": 1796535961.540801,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 568,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2244
+    },
+    {
+      "stage": "test_actual_agentic_inference_uses_tools_and_citations",
+      "time": 1796535962.5428429,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 542,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2274
+    },
+    {
+      "stage": "test_actual_agentic_inference_uses_tools_and_citations",
+      "time": 1796535963.5442874,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 532,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2283
+    },
+    {
+      "stage": "test_actual_agentic_inference_uses_tools_and_citations",
+      "time": 1796535964.5452666,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 498,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2278
+    },
+    {
+      "stage": "test_actual_agentic_inference_uses_tools_and_citations",
+      "time": 1796535965.5463414,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 536,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2278
+    },
+    {
+      "stage": "test_actual_agentic_inference_uses_tools_and_citations",
+      "time": 1796535966.5690775,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 439,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2198
+    },
+    {
+      "stage": "test_actual_agentic_inference_uses_tools_and_citations",
+      "time": 1796535967.570405,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 317,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2279
+    },
+    {
+      "stage": "test_actual_agentic_inference_uses_tools_and_citations",
+      "time": 1796535968.571158,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 380,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2411
+    },
+    {
+      "stage": "test_actual_agentic_inference_uses_tools_and_citations",
+      "time": 1796535969.5728195,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 684,
+      "total_commit_mib": 23515,
+      "free_commit_mib": 2509
+    }
+  ],
+  "scope": "Complete existing tests/test_*.py suite, one file/process at a time; PostgreSQL in an isolated temporary cluster; semantic/MCP and real model/Docker tests explicitly enabled.",
+  "guest_started": true,
+  "preflight": {
+    "exit_code": 0,
+    "output": "Redis PONG; existing pinned attestation valid\n",
+    "error": ""
+  },
+  "totals": {
+    "tests": 117,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "all_batches_passed": true,
+  "finished_at": 1796535969.8546588
+}

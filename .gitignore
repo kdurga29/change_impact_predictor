@@ -1,0 +1,36 @@
+__pycache__/
+*.pyc
+.venv/
+.env*
+!.env.example
+!.env.*.example
+*.local
+
+# Credentials and private keys
+credentials/
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+node_modules/
+.next/
+.pytest_cache/
+*.db
+*.db-wal
+*.db-shm
+*.tsbuildinfo
+playwright-report/
+test-results/
+.hypothesis/
+models/
+datasets/
+.codepulse/
+
+# Local runtime output
+*.log
+coverage/
+.coverage
+.ruff_cache/
+.mypy_cache/

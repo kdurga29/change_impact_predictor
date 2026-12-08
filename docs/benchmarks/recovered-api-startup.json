@@ -1,0 +1,5 @@
+{
+    "status":  200,
+    "body":  "{\"status\":\"ok\",\"execution\":\"disabled\",\"ranker\":\"static distance baseline\",\"semantic_model\":\"unavailable\",\"local_model\":\"unavailable\"}",
+    "command":  ".venv/Scripts/python.exe run.py --port 8020"
+}

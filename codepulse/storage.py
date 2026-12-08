@@ -1,0 +1,213 @@
+"""SQLAlchemy storage shared by local SQLite and production PostgreSQL."""
+import os
+import time
+import uuid
+from functools import lru_cache
+from sqlalchemy import create_engine, Column, String, Text, Float, ForeignKey, Integer, Boolean, UniqueConstraint, event, select, inspect, text
+from sqlalchemy.engine import URL
+from sqlalchemy.orm import declarative_base, sessionmaker
+
+Base = declarative_base()
+
+
+def identifier():
+    return uuid.uuid4().hex
+
+
+class SchemaVersion(Base):
+    __tablename__ = 'schema_version'
+    version = Column(Integer, primary_key=True)
+
+
+class User(Base):
+    __tablename__ = 'users'
+    id = Column(String(32), primary_key=True, default=identifier)
+    email = Column(String(254), unique=True, nullable=False)
+    password = Column(Text, nullable=False)
+    preferences = Column(Text, nullable=False, default='{}')
+
+
+class LoginSession(Base):
+    __tablename__ = 'sessions'
+    digest = Column(String(64), primary_key=True)
+    user_id = Column(String(32), ForeignKey('users.id', ondelete='CASCADE'), nullable=False, index=True)
+    expires = Column(Float, nullable=False)
+
+
+class Project(Base):
+    __tablename__ = 'projects'
+    id = Column(String(32), primary_key=True, default=identifier)
+    owner = Column(String(32), ForeignKey('users.id', ondelete='CASCADE'), nullable=False, index=True)
+    name = Column(String(120), nullable=False)
+    created = Column(Float, default=time.time, nullable=False)
+
+
+class Snapshot(Base):
+    __tablename__ = 'snapshots'
+    id = Column(String(32), primary_key=True, default=identifier)
+    project_id = Column(String(32), ForeignKey('projects.id', ondelete='CASCADE'), nullable=False, index=True)
+    label = Column(String(160), nullable=False)
+    files = Column(Text, nullable=False)
+    created = Column(Float, default=time.time, nullable=False)
+
+
+class Job(Base):
+    __tablename__ = 'jobs'
+    id = Column(String(32), primary_key=True, default=identifier)
+    project_id = Column(String(32), ForeignKey('projects.id', ondelete='CASCADE'), nullable=False, index=True)
+    snapshot_id = Column(String(32), ForeignKey('snapshots.id', ondelete='CASCADE'), nullable=False)
+    state = Column(String(20), default='queued', nullable=False)
+    progress = Column(Integer, default=0, nullable=False)
+    message = Column(Text, default='Queued', nullable=False)
+    result = Column(Text)
+    created = Column(Float, default=time.time, nullable=False)
+
+
+class Patch(Base):
+    __tablename__ = 'patches'
+    id = Column(String(32), primary_key=True, default=identifier)
+    project_id = Column(String(32), ForeignKey('projects.id', ondelete='CASCADE'), nullable=False, index=True)
+    snapshot_id = Column(String(32), ForeignKey('snapshots.id', ondelete='CASCADE'), nullable=False)
+    path = Column(String(500), nullable=False)
+    original = Column(Text, nullable=False)
+    corrected = Column(Text, nullable=False)
+    explanation = Column(Text, nullable=False)
+    diff = Column(Text, nullable=False)
+    state = Column(String(20), default='proposed', nullable=False)
+    verification = Column(Text)
+    created = Column(Float, default=time.time, nullable=False)
+
+
+class RecoveryCode(Base):
+    __tablename__ = 'recovery_codes'
+    digest = Column(String(64), primary_key=True)
+    user_id = Column(String(32), ForeignKey('users.id', ondelete='CASCADE'), nullable=False, index=True)
+    expires = Column(Float, nullable=False)
+
+
+class OAuthIdentity(Base):
+    __tablename__ = 'oauth_identities'
+    __table_args__ = (
+        UniqueConstraint('provider', 'subject', name='uq_oauth_provider_subject'),
+        UniqueConstraint('user_id', 'provider', name='uq_oauth_user_provider'),
+    )
+    id = Column(String(32), primary_key=True, default=identifier)
+    user_id = Column(String(32), ForeignKey('users.id', ondelete='CASCADE'), nullable=False, index=True)
+    provider = Column(String(16), nullable=False)
+    subject = Column(String(255), nullable=False)
+    email = Column(String(254))
+    email_verified = Column(Boolean, nullable=False, default=False)
+    created = Column(Float, nullable=False, default=time.time)
+
+
+class WorkItem(Base):
+    """Durable payload/result; Redis contains only wake-up IDs and leases."""
+    __tablename__ = 'work_items'
+    id = Column(String(32), primary_key=True, default=identifier)
+    project_id = Column(String(32), ForeignKey('projects.id', ondelete='CASCADE'), nullable=False, index=True)
+    owner = Column(String(32), ForeignKey('users.id', ondelete='CASCADE'), nullable=False, index=True)
+    kind = Column(String(24), nullable=False)
+    payload = Column(Text, nullable=False)
+    state = Column(String(20), nullable=False, default='queued', index=True)
+    progress = Column(Integer, nullable=False, default=0)
+    message = Column(Text, nullable=False, default='Waiting for a background worker')
+    result = Column(Text)
+    error = Column(Text)
+    events = Column(Text, nullable=False, default='[]')
+    created = Column(Float, nullable=False, default=time.time)
+    updated = Column(Float, nullable=False, default=time.time)
+    lease = Column(String(64))
+    lease_until = Column(Float, nullable=False, default=0)
+    attempts = Column(Integer, nullable=False, default=0)
+    timeout = Column(Integer, nullable=False, default=180)
+
+
+@lru_cache(maxsize=4)
+def database(url=None):
+    url = url or database_url()
+    sqlite = str(url).startswith('sqlite')
+    engine = create_engine(url, pool_pre_ping=True,
+                           hide_parameters=True,
+                           connect_args={'check_same_thread': False, 'timeout': 15} if sqlite else {},
+                           **({} if sqlite else {'pool_size':3, 'max_overflow':2, 'pool_timeout':10}))
+    if sqlite:
+        @event.listens_for(engine, 'connect')
+        def sqlite_options(connection, _):
+            connection.execute('PRAGMA foreign_keys=ON')
+            connection.execute('PRAGMA journal_mode=WAL')
+    return engine, sessionmaker(engine, expire_on_commit=False)
+
+
+def migrate():
+    """Ordered additive migrations; runtime credentials never need DDL privileges."""
+    engine, _ = database()
+    with engine.begin() as connection:
+        if engine.dialect.name == 'postgresql':
+            connection.execute(text('SELECT pg_advisory_xact_lock(379421807)'))
+        SchemaVersion.__table__.create(connection, checkfirst=True)
+        versions = set(connection.execute(select(SchemaVersion.version)).scalars())
+        if 1 not in versions:
+            Base.metadata.create_all(connection, tables=[t for t in Base.metadata.sorted_tables if t.name != 'recovery_codes'])
+            connection.execute(SchemaVersion.__table__.insert().values(version=1))
+        if 2 not in versions:
+            RecoveryCode.__table__.create(connection, checkfirst=True)
+            connection.execute(SchemaVersion.__table__.insert().values(version=2))
+        if 3 not in versions:
+            if 'created' not in {c['name'] for c in inspect(connection).get_columns('patches')}:
+                connection.execute(text('ALTER TABLE patches ADD COLUMN created FLOAT'))
+                connection.execute(text('UPDATE patches SET created=:now WHERE created IS NULL'), {'now':time.time()})
+            connection.execute(SchemaVersion.__table__.insert().values(version=3))
+        if 4 not in versions:
+            OAuthIdentity.__table__.create(connection, checkfirst=True)
+            if engine.dialect.name == 'postgresql':
+                role = connection.execute(text("SELECT 1 FROM pg_roles WHERE rolname='codepulse_app'")).first()
+                if role:
+                    connection.execute(text(
+                        'GRANT SELECT, INSERT, DELETE ON TABLE oauth_identities TO codepulse_app'))
+            connection.execute(SchemaVersion.__table__.insert().values(version=4))
+
+
+def database_url():
+    explicit = os.getenv('CODEPULSE_DATABASE_URL')
+    if explicit:
+        return explicit
+    if os.getenv('CODEPULSE_DB_HOST'):
+        return URL.create('postgresql+psycopg', username=os.environ['CODEPULSE_DB_USER'],
+                          password=os.environ['CODEPULSE_DB_PASSWORD'], host=os.environ['CODEPULSE_DB_HOST'],
+                          port=int(os.getenv('CODEPULSE_DB_PORT','5432')),
+                          database=os.getenv('CODEPULSE_DB_NAME','codepulse'))
+    return 'sqlite:///./codepulse.db'
+
+
+def session():
+    return database()[1]()
+
+
+def lock_record(db, model, key):
+    """Serialize admission/deletion across processes; call before reading quotas.
+
+    SQLite ignores FOR UPDATE, so reserve its writer before the first read.
+    PostgreSQL locks the stable owner/project row until commit or rollback.
+    """
+    if db.bind.dialect.name == 'sqlite':
+        if not db.info.get('write_reserved'):
+            db.connection().exec_driver_sql('BEGIN IMMEDIATE')
+            db.info['write_reserved'] = True
+        record = db.get(model, key)
+        if record is not None:
+            db.refresh(record)
+        return record
+    return db.scalar(select(model).where(model.id == key).with_for_update().execution_options(populate_existing=True))
+
+
+def reserve_queue(db):
+    """SQL-scoped global queue admission survives Redis restart/lock loss."""
+    if db.bind.dialect.name == 'postgresql':
+        db.execute(text('SELECT pg_advisory_xact_lock(379421808)'))
+    elif not db.info.get('write_reserved'):
+        db.connection().exec_driver_sql('BEGIN IMMEDIATE')
+        db.info['write_reserved'] = True
+
+
+if __name__ == '__main__':
+    migrate()

@@ -1,0 +1,338 @@
+{
+  "scope": "Post-hoc diagnosis of the existing controlled mutation fixture only; no new accuracy estimate.",
+  "original_metrics": {
+    "rows": 90,
+    "train_changes": 10,
+    "held_out_changes": 5,
+    "average_precision": 0.5222,
+    "baseline_average_precision": 0.6063,
+    "model_half_budget": {
+      "failure_recall": 1.0,
+      "tests_selected": 15,
+      "tests_total": 30
+    },
+    "baseline_half_budget": {
+      "failure_recall": 1.0,
+      "tests_selected": 15,
+      "tests_total": 30
+    }
+  },
+  "training_rows": 60,
+  "heldout_rows": 30,
+  "training_positives": 17,
+  "heldout_positives": 5,
+  "unique_feature_values": {
+    "distance": 4,
+    "dependents": 1,
+    "complexity": 1,
+    "churn": 2,
+    "breaking": 1
+  },
+  "contradictory_feature_groups": [
+    {
+      "features": {
+        "distance": 1.0,
+        "dependents": 0.0,
+        "complexity": 1.0,
+        "churn": 1.0,
+        "breaking": 0.0
+      },
+      "observations": [
+        {
+          "change_id": "mutation-06",
+          "failed": 1,
+          "partition": "training"
+        },
+        {
+          "change_id": "mutation-07",
+          "failed": 1,
+          "partition": "training"
+        },
+        {
+          "change_id": "mutation-08",
+          "failed": 0,
+          "partition": "training"
+        },
+        {
+          "change_id": "mutation-09",
+          "failed": 1,
+          "partition": "heldout"
+        },
+        {
+          "change_id": "mutation-10",
+          "failed": 1,
+          "partition": "training"
+        },
+        {
+          "change_id": "mutation-11",
+          "failed": 1,
+          "partition": "heldout"
+        },
+        {
+          "change_id": "mutation-12",
+          "failed": 1,
+          "partition": "training"
+        },
+        {
+          "change_id": "mutation-13",
+          "failed": 0,
+          "partition": "heldout"
+        },
+        {
+          "change_id": "mutation-14",
+          "failed": 0,
+          "partition": "training"
+        }
+      ]
+    },
+    {
+      "features": {
+        "distance": 2.0,
+        "dependents": 0.0,
+        "complexity": 1.0,
+        "churn": 1.0,
+        "breaking": 0.0
+      },
+      "observations": [
+        {
+          "change_id": "mutation-00",
+          "failed": 1,
+          "partition": "heldout"
+        },
+        {
+          "change_id": "mutation-00",
+          "failed": 1,
+          "partition": "heldout"
+        },
+        {
+          "change_id": "mutation-01",
+          "failed": 1,
+          "partition": "training"
+        },
+        {
+          "change_id": "mutation-01",
+          "failed": 1,
+          "partition": "training"
+        },
+        {
+          "change_id": "mutation-02",
+          "failed": 0,
+          "partition": "training"
+        },
+        {
+          "change_id": "mutation-02",
+          "failed": 0,
+          "partition": "training"
+        },
+        {
+          "change_id": "mutation-03",
+          "failed": 1,
+          "partition": "training"
+        },
+        {
+          "change_id": "mutation-03",
+          "failed": 1,
+          "partition": "training"
+        },
+        {
+          "change_id": "mutation-04",
+          "failed": 1,
+          "partition": "training"
+        },
+        {
+          "change_id": "mutation-04",
+          "failed": 1,
+          "partition": "training"
+        },
+        {
+          "change_id": "mutation-05",
+          "failed": 0,
+          "partition": "heldout"
+        },
+        {
+          "change_id": "mutation-05",
+          "failed": 0,
+          "partition": "heldout"
+        },
+        {
+          "change_id": "mutation-06",
+          "failed": 1,
+          "partition": "training"
+        },
+        {
+          "change_id": "mutation-07",
+          "failed": 1,
+          "partition": "training"
+        },
+        {
+          "change_id": "mutation-08",
+          "failed": 0,
+          "partition": "training"
+        }
+      ]
+    },
+    {
+      "features": {
+        "distance": 3.0,
+        "dependents": 0.0,
+        "complexity": 1.0,
+        "churn": 1.0,
+        "breaking": 0.0
+      },
+      "observations": [
+        {
+          "change_id": "mutation-00",
+          "failed": 1,
+          "partition": "heldout"
+        },
+        {
+          "change_id": "mutation-01",
+          "failed": 1,
+          "partition": "training"
+        },
+        {
+          "change_id": "mutation-02",
+          "failed": 0,
+          "partition": "training"
+        },
+        {
+          "change_id": "mutation-03",
+          "failed": 1,
+          "partition": "training"
+        },
+        {
+          "change_id": "mutation-04",
+          "failed": 1,
+          "partition": "training"
+        },
+        {
+          "change_id": "mutation-05",
+          "failed": 0,
+          "partition": "heldout"
+        },
+        {
+          "change_id": "mutation-06",
+          "failed": 1,
+          "partition": "training"
+        },
+        {
+          "change_id": "mutation-07",
+          "failed": 1,
+          "partition": "training"
+        },
+        {
+          "change_id": "mutation-08",
+          "failed": 0,
+          "partition": "training"
+        }
+      ]
+    }
+  ],
+  "heldout_changes": [
+    {
+      "change_id": "mutation-00",
+      "tests": 6,
+      "failures": 3,
+      "learned_average_precision": 1.0,
+      "static_average_precision": 1.0
+    },
+    {
+      "change_id": "mutation-05",
+      "tests": 6,
+      "failures": 0,
+      "learned_average_precision": null,
+      "static_average_precision": null
+    },
+    {
+      "change_id": "mutation-09",
+      "tests": 6,
+      "failures": 1,
+      "learned_average_precision": 1.0,
+      "static_average_precision": 1.0
+    },
+    {
+      "change_id": "mutation-11",
+      "tests": 6,
+      "failures": 1,
+      "learned_average_precision": 1.0,
+      "static_average_precision": 1.0
+    },
+    {
+      "change_id": "mutation-13",
+      "tests": 6,
+      "failures": 0,
+      "learned_average_precision": null,
+      "static_average_precision": null
+    }
+  ],
+  "mean_positive_change_ap": {
+    "learned": 1.0,
+    "static": 1.0
+  },
+  "pooled_ranking_inversions": [
+    {
+      "failing_observation": 2,
+      "passing_observation": 30,
+      "same_change": false,
+      "failing_score": 0.714191691987425,
+      "passing_score": 0.7271757242189635
+    },
+    {
+      "failing_observation": 2,
+      "passing_observation": 31,
+      "same_change": false,
+      "failing_score": 0.714191691987425,
+      "passing_score": 0.7271757242189635
+    },
+    {
+      "failing_observation": 54,
+      "passing_observation": 30,
+      "same_change": false,
+      "failing_score": 0.6665834098364057,
+      "passing_score": 0.7271757242189635
+    },
+    {
+      "failing_observation": 54,
+      "passing_observation": 31,
+      "same_change": false,
+      "failing_score": 0.6665834098364057,
+      "passing_score": 0.7271757242189635
+    },
+    {
+      "failing_observation": 54,
+      "passing_observation": 32,
+      "same_change": false,
+      "failing_score": 0.6665834098364057,
+      "passing_score": 0.714191691987425
+    },
+    {
+      "failing_observation": 66,
+      "passing_observation": 30,
+      "same_change": false,
+      "failing_score": 0.6665834098364057,
+      "passing_score": 0.7271757242189635
+    },
+    {
+      "failing_observation": 66,
+      "passing_observation": 31,
+      "same_change": false,
+      "failing_score": 0.6665834098364057,
+      "passing_score": 0.7271757242189635
+    },
+    {
+      "failing_observation": 66,
+      "passing_observation": 32,
+      "same_change": false,
+      "failing_score": 0.6665834098364057,
+      "passing_score": 0.714191691987425
+    }
+  ],
+  "production_ranker": "static distance baseline",
+  "interpretation": [
+    "Identical structural features with opposite observed outcomes establish information loss; no structural classifier can separate those observations.",
+    "Pooled average precision also compares scores between unrelated changes. Per-change test ranking is a separate evaluation and is reported explicitly.",
+    "The training set is small and contains only one arithmetic fixture; feature correlations cannot establish generalization to other repositories.",
+    "No hyperparameter or model was selected using these held-out labels. This analysis diagnoses the existing model; it does not promote a replacement."
+  ],
+  "dataset_sha256": "72e07fbfff3ea330393c7f35162ec3b10878c3643cd1b3c35482f5bfcf7d479d"
+}

@@ -1,0 +1,50 @@
+{
+  "checked_at": 1796277859,
+  "checked_at_utc": "2026-12-03T06:04:19Z",
+  "checks": {
+    "ubuntu_guest": {
+      "passed": false,
+      "result": "Not launched: Ubuntu is stopped; host has 599 MiB free physical memory, 0 MiB available-memory counter, and a previously documented unresolved VHD sharing lock."
+    },
+    "docker": {
+      "passed": false,
+      "result": "docker.exe not found on Windows PATH; com.docker.service is not registered."
+    },
+    "redis": {
+      "passed": false,
+      "result": "No TCP listener on 127.0.0.1:6379."
+    },
+    "ollama": {
+      "passed": false,
+      "result": "No TCP listener on 127.0.0.1:11434; inference not attempted."
+    },
+    "postgresql_host": {
+      "passed": true,
+      "result": "postgresql-x64-18 is running; pg_isready accepts connections on 127.0.0.1:5432."
+    },
+    "postgresql_codepulse": {
+      "passed": false,
+      "result": "No response on configured CodePulse PostgreSQL port 127.0.0.1:55432."
+    },
+    "postgres_api": {
+      "passed": false,
+      "result": "Port 8000 is owned by python.exe, but GET /api/ready returns HTTP 404; not valid CodePulse readiness evidence."
+    },
+    "durable_workers": {
+      "passed": false,
+      "result": "Not validated; Redis is unavailable and CodePulse API readiness was not established."
+    },
+    "frontend": {
+      "passed": true,
+      "result": "GET http://127.0.0.1:3000/ returned HTTP 200."
+    },
+    "memory": {
+      "passed": false,
+      "physical_total_mib": 5990,
+      "physical_free_mib": 599,
+      "available_memory_counter_mib": 0,
+      "committed_mib": 14284,
+      "commit_limit_mib": 16773
+    }
+  }
+}

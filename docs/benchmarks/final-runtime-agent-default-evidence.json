@@ -1,0 +1,378 @@
+{
+  "trace": [
+    {
+      "action": "analyze",
+      "kind": "observed fact",
+      "detail": {
+        "symbol": "core.total",
+        "resolved_edges": 2,
+        "unresolved_calls": 0
+      }
+    },
+    {
+      "action": "retrieve",
+      "kind": "observed fact",
+      "detail": {
+        "sources": [
+          {
+            "file": "core.py",
+            "line": 1
+          },
+          {
+            "file": "test_core.py",
+            "line": 2
+          },
+          {
+            "file": "test_core.py",
+            "line": 3
+          },
+          {
+            "file": "test_core.py",
+            "line": 1
+          }
+        ],
+        "retrieval": {
+          "mode": "keyword baseline",
+          "semantic_available": false,
+          "total_chunks": 4,
+          "elapsed_seconds": 0.053
+        }
+      }
+    },
+    {
+      "action": "recommend_tests",
+      "kind": "static prediction",
+      "detail": {
+        "tests": [
+          "test_core.test_total",
+          "test_core.test_zero"
+        ],
+        "limitation": "Reachability does not establish a regression."
+      }
+    },
+    {
+      "action": "source",
+      "kind": "observed fact",
+      "status": "completed",
+      "detail": {
+        "file": "core.py",
+        "line": 1,
+        "text": "def total(a, b):\n    return a + b"
+      },
+      "selected_by": "local model, validated allowlist"
+    },
+    {
+      "action": "explain",
+      "kind": "unverified hypothesis",
+      "status": "completed",
+      "detail": {
+        "answer": "Source-grounded observations selected by the local model:\n\ncore.py:1\ndef total(a, b):\n    return a + b\n\ntest_core.py:2\ndef test_total(): assert total(2,3)==5\n\ntest_core.py:3\ndef test_zero(): assert total(0,0)==0\n\nUncertainty: these excerpts show source behavior only. They do not establish runtime results, a complete repository explanation or a verified root cause.",
+        "mode": "local model, source-validated excerpts",
+        "citations_in_answer": [
+          "core.py:1",
+          "test_core.py:2",
+          "test_core.py:3"
+        ]
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "file": "core.py",
+      "line": 1,
+      "end": 2,
+      "symbol": "core.total",
+      "text": "def total(a, b):\n    return a + b",
+      "selection": "explicit function focus"
+    },
+    {
+      "file": "test_core.py",
+      "line": 2,
+      "end": 2,
+      "symbol": "test_core.test_total",
+      "text": "def test_total(): assert total(2,3)==5",
+      "score": 0.07851
+    },
+    {
+      "file": "test_core.py",
+      "line": 3,
+      "end": 3,
+      "symbol": "test_core.test_zero",
+      "text": "def test_zero(): assert total(0,0)==0",
+      "score": 0.07233
+    },
+    {
+      "file": "test_core.py",
+      "line": 1,
+      "end": 3,
+      "symbol": null,
+      "text": "from core import total\ndef test_total(): assert total(2,3)==5\ndef test_zero(): assert total(0,0)==0",
+      "score": 0.05186
+    }
+  ],
+  "tests": [
+    {
+      "id": "test_core.test_total",
+      "file": "test_core.py",
+      "line": 2,
+      "test": true,
+      "distance": 1,
+      "path": [
+        "core.total",
+        "test_core.test_total"
+      ],
+      "features": [
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "baseline": 0.5,
+      "score": 0.5
+    },
+    {
+      "id": "test_core.test_zero",
+      "file": "test_core.py",
+      "line": 3,
+      "test": true,
+      "distance": 1,
+      "path": [
+        "core.total",
+        "test_core.test_zero"
+      ],
+      "features": [
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "baseline": 0.5,
+      "score": 0.5
+    }
+  ],
+  "analysis": {
+    "call_coverage": {
+      "resolved_internal": 2,
+      "external": 0,
+      "builtins": 0,
+      "unresolved_internal": 0,
+      "unknown": 0
+    },
+    "dependency_context": {
+      "callers": 2,
+      "direct_callees": 0,
+      "message": "Impact follows resolved callers of the changed functions. Unlinked tests are grouped separately and may still fail."
+    },
+    "ranking_explanation": "Imported repositories use static call distance. Trained ML/GNN checkpoints are evaluation artifacts from a small three-project benchmark; none has been validated and promoted for this repository. Scores order tests and are not failure probabilities.",
+    "resolution_summary": {
+      "total_calls": 2,
+      "resolved_calls": 2,
+      "unresolved_calls": 0,
+      "categories": {},
+      "source_roots": [],
+      "limitation": "Static call edges; unknown receiver types and ambiguous bindings stay unresolved."
+    },
+    "unresolved_details": [],
+    "unresolved_details_truncated": false,
+    "changes": {
+      "core.total": {
+        "kind": "manual",
+        "churn": 1
+      }
+    },
+    "file_changes": [],
+    "cycles": [],
+    "affected": [
+      {
+        "id": "core.total",
+        "file": "core.py",
+        "line": 1,
+        "test": false,
+        "distance": 0,
+        "path": [
+          "core.total"
+        ],
+        "features": [
+          0,
+          2,
+          1,
+          1,
+          0
+        ],
+        "baseline": 1.0,
+        "score": 1.0
+      },
+      {
+        "id": "test_core.test_total",
+        "file": "test_core.py",
+        "line": 2,
+        "test": true,
+        "distance": 1,
+        "path": [
+          "core.total",
+          "test_core.test_total"
+        ],
+        "features": [
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        "baseline": 0.5,
+        "score": 0.5
+      },
+      {
+        "id": "test_core.test_zero",
+        "file": "test_core.py",
+        "line": 3,
+        "test": true,
+        "distance": 1,
+        "path": [
+          "core.total",
+          "test_core.test_zero"
+        ],
+        "features": [
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        "baseline": 0.5,
+        "score": 0.5
+      }
+    ],
+    "tests": [
+      {
+        "id": "test_core.test_total",
+        "file": "test_core.py",
+        "line": 2,
+        "test": true,
+        "distance": 1,
+        "path": [
+          "core.total",
+          "test_core.test_total"
+        ],
+        "features": [
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        "baseline": 0.5,
+        "score": 0.5
+      },
+      {
+        "id": "test_core.test_zero",
+        "file": "test_core.py",
+        "line": 3,
+        "test": true,
+        "distance": 1,
+        "path": [
+          "core.total",
+          "test_core.test_zero"
+        ],
+        "features": [
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        "baseline": 0.5,
+        "score": 0.5
+      }
+    ],
+    "symbols": 3,
+    "edges": 2,
+    "unresolved_calls": 0,
+    "warnings": [],
+    "model": "static distance baseline",
+    "graph_edges": [
+      [
+        "test_core.test_total",
+        "core.total"
+      ],
+      [
+        "test_core.test_zero",
+        "core.total"
+      ]
+    ]
+  },
+  "answer": "Source-grounded observations selected by the local model:\n\ncore.py:1\ndef total(a, b):\n    return a + b\n\ntest_core.py:2\ndef test_total(): assert total(2,3)==5\n\ntest_core.py:3\ndef test_zero(): assert total(0,0)==0\n\nUncertainty: these excerpts show source behavior only. They do not establish runtime results, a complete repository explanation or a verified root cause.",
+  "answer_mode": "local model, source-validated excerpts",
+  "error": null,
+  "citations": [
+    "core.py:1",
+    "test_core.py:2",
+    "test_core.py:3"
+  ],
+  "generation": {
+    "model": "qwen2.5-coder:1.5b-instruct-q4_K_M",
+    "provider": "ollama",
+    "elapsed_seconds": 8.433,
+    "verified": false,
+    "generated_tokens": 21,
+    "prompt_tokens": 301,
+    "load_seconds": 0.029320161,
+    "generation_seconds": 2.630991,
+    "prompt_seconds": 4.927461,
+    "first_token_seconds": 5.566,
+    "completion": "complete"
+  },
+  "grounding": {
+    "quotes": [
+      {
+        "file": "core.py",
+        "line": 1,
+        "quote": "def total(a, b):\n    return a + b"
+      },
+      {
+        "file": "test_core.py",
+        "line": 2,
+        "quote": "def test_total(): assert total(2,3)==5"
+      },
+      {
+        "file": "test_core.py",
+        "line": 3,
+        "quote": "def test_zero(): assert total(0,0)==0"
+      }
+    ],
+    "uncertain": true,
+    "model_uncertain": false,
+    "policy": "Extractive source observations; free-form model claims are not presented as facts."
+  },
+  "citation_check": "exact snapshot text and line validated",
+  "scope": "core.total",
+  "retrieval": {
+    "mode": "keyword baseline",
+    "semantic_available": false,
+    "total_chunks": 4,
+    "elapsed_seconds": 0.053
+  },
+  "elapsed_seconds": 27.981,
+  "actions": 5,
+  "approval_required": [
+    "candidate acceptance",
+    "isolated verification"
+  ],
+  "repository_modified": false,
+  "agent_status": "completed",
+  "planning_generation": {
+    "model": "qwen2.5-coder:1.5b-instruct-q4_K_M",
+    "provider": "ollama",
+    "elapsed_seconds": 19.407,
+    "verified": false,
+    "generated_tokens": 39,
+    "prompt_tokens": 123,
+    "load_seconds": 0.121551694,
+    "generation_seconds": 9.460044,
+    "prompt_seconds": 7.410245,
+    "first_token_seconds": 9.234,
+    "completion": "complete"
+  }
+}

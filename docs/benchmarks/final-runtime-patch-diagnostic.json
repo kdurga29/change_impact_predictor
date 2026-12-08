@@ -1,0 +1,56 @@
+{
+  "scope": "Diagnostic of the unchanged controlled-fixture candidate request; no test edits or hardcoded correction.",
+  "model": "qwen2.5-coder:0.5b-instruct-q4_K_M",
+  "accepted": false,
+  "error": "RuntimeError: Local model returned no valid candidate: Each model edit must match one unique original span and change it (matches=1, old='    return a - b').",
+  "proposal": {
+    "edits": [
+      {
+        "old": "    return a - b",
+        "new": "    return a - b"
+      },
+      {
+        "old": "    return a - b",
+        "new": "    return a - b"
+      },
+      {
+        "old": "    return a - b",
+        "new": "    return a - b"
+      },
+      {
+        "old": "    return a - b",
+        "new": "    return a - b"
+      },
+      {
+        "old": "    return a - b",
+        "new": "    return a - b"
+      },
+      {
+        "old": "    return a - b",
+        "new": "    return a - b"
+      },
+      {
+        "old": "    return a - b",
+        "new": "    return a - b"
+      },
+      {
+        "old": "    return a - b",
+        "new": "    return a - b"
+      }
+    ],
+    "explanation": "The original code does not handle the case where the second argument is zero, which would result in a division by zero error. The corrected code now correctly handles this case by returning 0 when the second argument is zero."
+  },
+  "generation": {
+    "model": "qwen2.5-coder:0.5b-instruct-q4_K_M",
+    "provider": "ollama",
+    "elapsed_seconds": 25.647,
+    "verified": false,
+    "generated_tokens": 216,
+    "prompt_tokens": 431,
+    "load_seconds": 13.861743772,
+    "generation_seconds": 7.361189,
+    "prompt_seconds": 2.912275,
+    "first_token_seconds": 17.82,
+    "completion": "complete"
+  }
+}

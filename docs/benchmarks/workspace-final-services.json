@@ -1,0 +1,38 @@
+﻿{
+    "redis":  "PONG",
+    "postgres":  "Running",
+    "ollama":  [
+                   "qwen2.5-coder:1.5b-instruct-q4_K_M",
+                   "qwen2.5-coder:0.5b-instruct-q4_K_M"
+               ],
+    "docker_version":  "29.1.3",
+    "note":  "Local profile remains running. Existing SQLite application configuration preserved; PostgreSQL service is available. No deployment.",
+    "checked_at":  "2026-12-02T23:30:58.3665792+05:30",
+    "requests":  [
+                     {
+                         "body":  "frontend HTML returned",
+                         "status":  200,
+                         "url":  "http://127.0.0.1:3000"
+                     },
+                     {
+                         "body":  "{\"status\":\"ok\",\"execution\":\"configured; attestation and candidate approval required\",\"ranker\":\"static distance baseline\",\"semantic_model\":\"configured\",\"local_model\":\"configured\"}",
+                         "status":  200,
+                         "url":  "http://127.0.0.1:3000/api/health"
+                     },
+                     {
+                         "body":  "{\"status\":\"ready\"}",
+                         "status":  200,
+                         "url":  "http://127.0.0.1:3000/api/ready"
+                     },
+                     {
+                         "body":  "{\"status\":\"ok\",\"execution\":\"configured; attestation and candidate approval required\",\"ranker\":\"static distance baseline\",\"semantic_model\":\"configured\",\"local_model\":\"configured\"}",
+                         "status":  200,
+                         "url":  "http://127.0.0.1:8000/api/health"
+                     },
+                     {
+                         "body":  "{\"status\":\"ready\"}",
+                         "status":  200,
+                         "url":  "http://127.0.0.1:8000/api/ready"
+                     }
+                 ]
+}

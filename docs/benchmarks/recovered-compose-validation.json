@@ -1,0 +1,7 @@
+{
+    "configuration_exit_code":  0,
+    "scope":  "Configuration validation with nonproduction fixture settings only; no build, up or deployment.",
+    "checked_at":  "2026-12-02T21:16:46.6866122+05:30",
+    "version":  "Docker Compose version 2.40.3+ds1-0ubuntu1~24.04.1",
+    "output":  ""
+}

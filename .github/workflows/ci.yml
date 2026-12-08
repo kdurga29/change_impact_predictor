@@ -1,0 +1,49 @@
+name: CodePulse checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: codepulse
+          POSTGRES_USER: codepulse
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U codepulse" --health-interval 10s --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+        options: --health-cmd "redis-cli ping" --health-interval 10s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13', cache: pip}
+      - uses: actions/setup-node@v4
+        with: {node-version: '24', cache: npm}
+      - run: python -m venv .venv
+      - run: .venv/bin/python -m pip install -r requirements.txt
+      - run: .venv/bin/python -m pytest -q
+      - name: PostgreSQL migrations and readiness
+        env:
+          CODEPULSE_DATABASE_URL: postgresql+psycopg://codepulse@127.0.0.1:5432/codepulse
+          CODEPULSE_REDIS_URL: redis://127.0.0.1:6379/0
+        run: |
+          .venv/bin/python -m codepulse.storage
+          .venv/bin/python -c "from codepulse.api import ready; assert ready()['status']=='ready'"
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+        env: {NEXT_TELEMETRY_DISABLED: '1'}
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-test-report
+          path: |
+            playwright-report/
+            test-results/

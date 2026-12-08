@@ -1,0 +1,12 @@
+# Runtime versions actually exercised on Windows/Python 3.13, CPU.
+filelock==4.3.0
+# First install torch from https://download.pytorch.org/whl/cpu, then this file.
+torch==2.15.0+cpu
+torch-geometric==2.8.1
+transformers==5.25.0
+sentence-transformers==5.7.0
+faiss-cpu==1.16.0
+xgboost==3.4.1
+huggingface-hub==2.5.0
+tokenizers==0.23.3
+safetensors==0.8.0

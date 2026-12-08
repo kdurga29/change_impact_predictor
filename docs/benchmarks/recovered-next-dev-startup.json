@@ -1,0 +1,5 @@
+{
+    "status":  200,
+    "command":  "npm.cmd run dev -- --port 3020",
+    "contains_brand":  true
+}

@@ -1,0 +1,138 @@
+{
+  "id": "d132021029304ff0b1d7b3e7b7b478a9",
+  "snapshot_id": "73edc792e8db4a1d9953fb3029d5d250",
+  "path": "core.py",
+  "original": "def total(a, b):\n    return a - b\n",
+  "corrected": "def total(a, b):\n    return a + b\n",
+  "explanation": "The original function `total` subtracts two numbers, but the test expects addition. The change from subtraction to addition preserves the expected outcome.",
+  "diff": "--- a/core.py\n+++ b/core.py\n@@ -1,2 +1,2 @@\n def total(a, b):\n-    return a - b\n+    return a + b\n",
+  "state": "approved",
+  "verification": {
+    "verified": true,
+    "same_test_inventory": true,
+    "regressions": [
+      [
+        "test_core",
+        "test_total"
+      ]
+    ],
+    "recovered": [
+      [
+        "test_core",
+        "test_total"
+      ]
+    ],
+    "reason": "Reproduced regressions pass after the candidate.",
+    "runs": {
+      "baseline": {
+        "exit_code": 0,
+        "tests": [
+          {
+            "name": "test_total",
+            "class": "test_core",
+            "duration_seconds": 0.001,
+            "state": "passed",
+            "traceback": "",
+            "phases": [
+              "call"
+            ]
+          },
+          {
+            "name": "test_zero",
+            "class": "test_core",
+            "duration_seconds": 0.001,
+            "state": "passed",
+            "traceback": "",
+            "phases": [
+              "call"
+            ]
+          }
+        ],
+        "runner_image": "sha256:65051a60627046a8af05453554cfb6df6538aec1c8e593ea904a95acaedcf17d",
+        "source_sha256": "5db3c9b5265f068e44e9c43330219c0a1f5c945be55a5b83ea51fdfa8d4f8da3",
+        "assets_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "report_sha256": "ce8d1c22c5bd4ed685fb8fc0e0d3479a6d30c11c3ab919c38771b6da593e8ccc",
+        "verified": true
+      },
+      "changed": {
+        "exit_code": 1,
+        "tests": [
+          {
+            "name": "test_total",
+            "class": "test_core",
+            "duration_seconds": 0.002,
+            "state": "failed",
+            "traceback": ">   def test_total(): assert total(2,3)==5\n                      ^^^^^^^^^^^^^^^^^^^^\nE   assert -1 == 5\nE    +  where -1 = total(2, 3)\n\ntest_core.py:2: AssertionError",
+            "phases": [
+              "call"
+            ]
+          },
+          {
+            "name": "test_zero",
+            "class": "test_core",
+            "duration_seconds": 0.001,
+            "state": "passed",
+            "traceback": "",
+            "phases": [
+              "call"
+            ]
+          }
+        ],
+        "runner_image": "sha256:65051a60627046a8af05453554cfb6df6538aec1c8e593ea904a95acaedcf17d",
+        "source_sha256": "44633f18c1e83dc9262950cb758e0910097d77e19b18452067e1ec2e73d51285",
+        "assets_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "report_sha256": "68b670cc9805edd696c6578f98804d24d362657d1d1e0533ed0d3264a0b55535",
+        "verified": false
+      },
+      "corrected": {
+        "exit_code": 0,
+        "tests": [
+          {
+            "name": "test_total",
+            "class": "test_core",
+            "duration_seconds": 0.001,
+            "state": "passed",
+            "traceback": "",
+            "phases": [
+              "call"
+            ]
+          },
+          {
+            "name": "test_zero",
+            "class": "test_core",
+            "duration_seconds": 0.0,
+            "state": "passed",
+            "traceback": "",
+            "phases": [
+              "call"
+            ]
+          }
+        ],
+        "runner_image": "sha256:65051a60627046a8af05453554cfb6df6538aec1c8e593ea904a95acaedcf17d",
+        "source_sha256": "5db3c9b5265f068e44e9c43330219c0a1f5c945be55a5b83ea51fdfa8d4f8da3",
+        "assets_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "report_sha256": "b28efd65b3802b2653ff785884c82d6363426b603a7b249a6e36accece039edd",
+        "verified": true
+      }
+    },
+    "baseline_snapshot_id": "71418c0f6d92419bba53a7ea5cf3113c",
+    "changed_snapshot_id": "73edc792e8db4a1d9953fb3029d5d250",
+    "generation": {
+      "model": "qwen2.5-coder:1.5b-instruct-q4_K_M",
+      "provider": "ollama",
+      "elapsed_seconds": 60.292,
+      "verified": false,
+      "generated_tokens": 71,
+      "prompt_tokens": 431,
+      "load_seconds": 25.99157578,
+      "generation_seconds": 13.89701,
+      "prompt_seconds": 15.077735,
+      "first_token_seconds": 44.951,
+      "completion": "complete"
+    }
+  },
+  "verified": true,
+  "experimental": true,
+  "verification_required": true,
+  "scope": "Controlled API integration fixture; real model and Docker, not a real-world accuracy benchmark."
+}

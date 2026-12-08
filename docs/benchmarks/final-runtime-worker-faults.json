@@ -1,0 +1,26 @@
+{
+  "scope": "Owned supervisor crash/restart and active cancellation using real Redis with an isolated SQLite test store; no live PostgreSQL multi-worker certification.",
+  "checks": [
+    {
+      "name": "Owned supervisor interrupted after durable claim",
+      "passed": true,
+      "state": "running",
+      "observed_progress": 0
+    },
+    {
+      "name": "Restart reclaims expired lease and fences stale publisher",
+      "passed": true,
+      "attempts": 2,
+      "evidence_count": 2
+    },
+    {
+      "name": "Active job cancellation prevents late result publication",
+      "passed": true,
+      "observed_progress": 5
+    },
+    {
+      "name": "Supervisor accepts work after cancellation",
+      "passed": true
+    }
+  ]
+}

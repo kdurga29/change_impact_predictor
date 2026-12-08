@@ -1,0 +1,14 @@
+.venv
+.git
+__pycache__
+.pytest_cache
+*.pyc
+node_modules
+.next
+*.db*
+.env
+test-results
+playwright-report
+models
+datasets
+.codepulse

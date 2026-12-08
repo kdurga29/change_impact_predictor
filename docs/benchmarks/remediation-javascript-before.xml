@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="4" time="2.290" timestamp="2026-12-06T12:00:21.616546+05:30" hostname="Durga"><testcase classname="tests.test_javascript_resolution" name="test_commonjs_named_destructured_and_namespace_imports_resolve" time="0.049"><failure message="AssertionError: assert set() == {'math.add'}&#10;  &#10;  Extra items in the right set:&#10;  'math.add'&#10;  Use -v to get more diff">tests\test_javascript_resolution.py:8: in test_commonjs_named_destructured_and_namespace_imports_resolve
+    assert graph['use.total']=={'math.add'}
+E   AssertionError: assert set() == {'math.add'}
+E     
+E     Extra items in the right set:
+E     'math.add'
+E     Use -v to get more diff</failure></testcase><testcase classname="tests.test_javascript_resolution" name="test_typescript_reexports_follow_aliases_and_do_not_loop" time="0.017"><failure message="AssertionError: assert set() == {'math.add'}&#10;  &#10;  Extra items in the right set:&#10;  'math.add'&#10;  Use -v to get more diff">tests\test_javascript_resolution.py:16: in test_typescript_reexports_follow_aliases_and_do_not_loop
+    assert index_report(files)[1]['use.total']=={'math.add'}
+E   AssertionError: assert set() == {'math.add'}
+E     
+E     Extra items in the right set:
+E     'math.add'
+E     Use -v to get more diff</failure></testcase><testcase classname="tests.test_javascript_resolution" name="test_javascript_unknown_calls_have_actual_source_locations" time="0.002"><failure message="IndexError: list index out of range">tests\test_javascript_resolution.py:22: in test_javascript_unknown_calls_have_actual_source_locations
+    detail=report['unresolved_details'][0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   IndexError: list index out of range</failure></testcase><testcase classname="tests.test_javascript_resolution" name="test_javascript_parameter_shadowing_cannot_invent_import_edges" time="0.005"><failure message="AssertionError: assert not {'math.add'}">tests\test_javascript_resolution.py:30: in test_javascript_parameter_shadowing_cannot_invent_import_edges
+    assert not index_report(files)[1]['use.caller']
+E   AssertionError: assert not {'math.add'}</failure></testcase></testsuite></testsuites>

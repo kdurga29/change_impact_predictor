@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="5" skipped="0" tests="8" time="8.560" timestamp="2026-12-06T11:42:18.561651+05:30" hostname="Durga"><testcase classname="tests.test_audit_regressions" name="test_unexpected_errors_keep_request_id_security_headers_and_hide_exception" time="0.256"><failure message="AssertionError: assert None&#10; +  where None = get('x-request-id')&#10; +    where get = Headers({'content-length': '21', 'content-type': 'text/plain; charset=utf-8'}).get&#10; +      where Headers({'content-length': '21', 'content-type': 'text/plain; charset=utf-8'}) = &lt;Response [500 Internal Server Error]&gt;.headers">tests\test_audit_regressions.py:34: in test_unexpected_errors_keep_request_id_security_headers_and_hide_exception
+    assert response.headers.get('x-request-id')
+E   AssertionError: assert None
+E    +  where None = get('x-request-id')
+E    +    where get = Headers({'content-length': '21', 'content-type': 'text/plain; charset=utf-8'}).get
+E    +      where Headers({'content-length': '21', 'content-type': 'text/plain; charset=utf-8'}) = &lt;Response [500 Internal Server Error]&gt;.headers</failure></testcase><testcase classname="tests.test_audit_regressions" name="test_project_deletion_cancels_running_local_investigation_and_clears_result" time="1.223"><failure message="assert False&#10; +  where False = is_set()&#10; +    where is_set = &lt;threading.Event at 0x1d4efb2d590: unset&gt;.is_set&#10; +      where &lt;threading.Event at 0x1d4efb2d590: unset&gt; = &lt;codepulse.investigation_control.InvestigationControl object at 0x000001D4EF9E02F0&gt;.cancelled&#10; +        where &lt;codepulse.investigation_control.InvestigationControl object at 0x000001D4EF9E02F0&gt; = &lt;codepulse.investigations.InvestigationTask object at 0x000001D4EF9E34D0&gt;.control">tests\test_audit_regressions.py:54: in test_project_deletion_cancels_running_local_investigation_and_clears_result
+    assert task.control.cancelled.is_set()
+E   assert False
+E    +  where False = is_set()
+E    +    where is_set = &lt;threading.Event at 0x1d4efb2d590: unset&gt;.is_set
+E    +      where &lt;threading.Event at 0x1d4efb2d590: unset&gt; = &lt;codepulse.investigation_control.InvestigationControl object at 0x000001D4EF9E02F0&gt;.cancelled
+E    +        where &lt;codepulse.investigation_control.InvestigationControl object at 0x000001D4EF9E02F0&gt; = &lt;codepulse.investigations.InvestigationTask object at 0x000001D4EF9E34D0&gt;.control</failure></testcase><testcase classname="tests.test_audit_regressions" name="test_analysis_events_stop_at_all_terminal_states[completed]" time="0.003" /><testcase classname="tests.test_audit_regressions" name="test_analysis_events_stop_at_all_terminal_states[failed]" time="0.002" /><testcase classname="tests.test_audit_regressions" name="test_analysis_events_stop_at_all_terminal_states[cancelled]" time="0.002" /><testcase classname="tests.test_audit_regressions" name="test_analysis_events_stop_at_all_terminal_states[timed_out]" time="0.002"><failure message="Failed: Terminal stream attempted another polling sleep">tests\test_audit_regressions.py:74: in test_analysis_events_stop_at_all_terminal_states
+    messages = asyncio.run(observe())
+               ^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py:719: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests\test_audit_regressions.py:73: in observe
+    return [chunk async for chunk in response.body_iterator]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+codepulse\routes.py:302: in stream
+    await asyncio.sleep(.5)
+tests\test_audit_regressions.py:69: in must_not_sleep
+    pytest.fail('Terminal stream attempted another polling sleep')
+E   Failed: Terminal stream attempted another polling sleep</failure></testcase><testcase classname="tests.test_audit_regressions" name="test_analysis_stream_closes_with_retryable_error_on_unexpected_read_failure" time="0.003"><failure message="RuntimeError: private SQL details">tests\test_audit_regressions.py:88: in test_analysis_stream_closes_with_retryable_error_on_unexpected_read_failure
+    chunks = asyncio.run(observe())
+             ^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py:719: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests\test_audit_regressions.py:87: in observe
+    return [chunk async for chunk in response.body_iterator]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+codepulse\routes.py:295: in stream
+    state = get_job(project_id, job_id, user)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_audit_regressions.py:82: in read
+    if len(calls)&gt;1: raise RuntimeError('private SQL details')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: private SQL details</failure></testcase><testcase classname="tests.test_audit_regressions" name="test_progress_logs_do_not_contain_source_question_or_untrusted_stage" time="0.001"><failure message="AssertionError: assert 'API_SECRET' not in 'INFO     co...T = secret\n'&#10;  &#10;  'API_SECRET' is contained here:&#10;    vate.py:1&#10;    API_SECRET = secret">tests\test_audit_regressions.py:98: in test_progress_logs_do_not_contain_source_question_or_untrusted_stage
+    assert 'API_SECRET' not in caplog.text
+E   AssertionError: assert 'API_SECRET' not in 'INFO     co...T = secret\n'
+E     
+E     'API_SECRET' is contained here:
+E       vate.py:1
+E       API_SECRET = secret</failure></testcase></testsuite></testsuites>

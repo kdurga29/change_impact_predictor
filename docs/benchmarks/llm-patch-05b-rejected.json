@@ -1,0 +1,25 @@
+{
+  "repository": "tqdm/tqdm",
+  "bug": 1,
+  "path": "tqdm/contrib/__init__.py",
+  "attempts": [
+    {
+      "attempt": 1,
+      "error": "RuntimeError: Local model returned no valid candidate."
+    },
+    {
+      "attempt": 2,
+      "error": "RuntimeError: Local model returned no valid candidate."
+    }
+  ],
+  "source_revisions": {
+    "python_version": "3.6.9",
+    "pythonpath": "tqdm/build/lib/",
+    "buggy_commit_id": "8cc777fe8401a05d07f2c97e65d15e4460feab88",
+    "fixed_commit_id": "c0dcf39b046d1b4ff6de14ac99ad9a1b10487512",
+    "test_file": "tqdm/tests/tests_contrib.py"
+  },
+  "model": "qwen2.5-coder:0.5b-instruct-q4_K_M",
+  "scope": "Real public paired regression; only unchanged tests_contrib.py is the verification scope.",
+  "verified": false
+}

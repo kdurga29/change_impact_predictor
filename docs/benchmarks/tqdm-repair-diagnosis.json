@@ -1,0 +1,68 @@
+{
+  "scope": "Static audit of actual recorded attempts and published paired source; no execution or new inference.",
+  "buggy": {
+    "signature_ast": "arguments(args=[arg(arg='iterable'), arg(arg='start'), arg(arg='total'), arg(arg='tqdm_class')], kwarg=arg(arg='tqdm_kwargs'), defaults=[Constant(value=0), Constant(value=None), Name(id='tqdm_auto', ctx=Load())])",
+    "return_source": "return enumerate(tqdm_class(iterable, start, **tqdm_kwargs))",
+    "enumerate_positional_arguments": 1,
+    "progress_positional_arguments": 2
+  },
+  "published_fixed_reference": {
+    "signature_ast": "arguments(args=[arg(arg='iterable'), arg(arg='start'), arg(arg='total'), arg(arg='tqdm_class')], kwarg=arg(arg='tqdm_kwargs'), defaults=[Constant(value=0), Constant(value=None), Name(id='tqdm_auto', ctx=Load())])",
+    "return_source": "return enumerate(tqdm_class(iterable, **tqdm_kwargs), start)",
+    "enumerate_positional_arguments": 2,
+    "progress_positional_arguments": 1
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "recorded_error": "RuntimeError: Local model returned no valid candidate: Each model edit must match one unique original span and change it (matches=1, old='def tenumerate(iterable, start=0, total=None, tqdm_class=tqdm_auto,\\n               **tqdm_kwargs):\\n    \"\"\"\\n    Equivalen').",
+      "generation": {
+        "model": "qwen2.5-coder:1.5b-instruct-q4_K_M",
+        "provider": "ollama",
+        "elapsed_seconds": 127.014,
+        "verified": false,
+        "generated_tokens": 462,
+        "prompt_tokens": 1590,
+        "load_seconds": 43.43772846,
+        "generation_seconds": 56.308181,
+        "completion": "complete"
+      },
+      "verified": false,
+      "unchanged_edits": 1
+    },
+    {
+      "attempt": 2,
+      "recorded_error": null,
+      "generation": {
+        "model": "qwen2.5-coder:1.5b-instruct-q4_K_M",
+        "provider": "ollama",
+        "elapsed_seconds": 70.414,
+        "verified": false,
+        "generated_tokens": 419,
+        "prompt_tokens": 1677,
+        "load_seconds": 0.124572809,
+        "generation_seconds": 49.58834,
+        "completion": "complete"
+      },
+      "verified": false,
+      "proposed": {
+        "signature_ast": "arguments(args=[arg(arg='iterable'), arg(arg='start'), arg(arg='total'), arg(arg='tqdm_class')], kwarg=arg(arg='tqdm_kwargs'), defaults=[Constant(value=42), Constant(value=None), Name(id='tqdm_auto', ctx=Load())])",
+        "return_source": "return enumerate(tqdm_class(iterable, start, **tqdm_kwargs))",
+        "enumerate_positional_arguments": 1,
+        "progress_positional_arguments": 2
+      },
+      "signature_changed": true,
+      "buggy_return_preserved": true
+    }
+  ],
+  "findings": [
+    "Buggy code forwards start into tqdm_class, leaving enumerate with one positional argument.",
+    "The published fixed reference forwards start into enumerate, preserving the public signature.",
+    "Recorded attempt 1 is a no-op. Attempt 2 changes the default start to 42 and leaves the defective return unchanged.",
+    "The explanation reverses the real forwarding error; it is not trustworthy reasoning.",
+    "Current candidate validation excludes whole function-definition spans. It rejects the old broad edits, but new actual model inference and Docker verification remain necessary."
+  ],
+  "source_execution_performed": false,
+  "new_model_inference_performed": false,
+  "verified": false
+}

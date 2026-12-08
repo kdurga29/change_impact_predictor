@@ -1,0 +1,635 @@
+"""Authenticated project workflow. Identifiers always resolve through ownership."""
+import asyncio
+import difflib
+import json
+import re
+import time
+import threading
+import subprocess
+import zipfile
+import logging
+from fastapi import APIRouter, Depends, HTTPException, Request, Response
+from fastapi.responses import StreamingResponse
+from starlette.concurrency import run_in_threadpool
+from pydantic import BaseModel, Field
+from sqlalchemy import select, delete, func
+from sqlalchemy.exc import IntegrityError
+from codepulse.storage import User, LoginSession, OAuthIdentity, Project, Snapshot, Job, Patch, WorkItem, session, lock_record, reserve_queue
+from codepulse.security import current_user, password_hash, verify_password, create_login, rate_limit, token_digest, COOKIE, DUMMY_PASSWORD
+from codepulse.validation import validate, unpack
+from codepulse.parsing import index
+from codepulse import jobs
+
+router = APIRouter(prefix='/api')
+verification_gate = threading.BoundedSemaphore(1)
+logger = logging.getLogger('codepulse.routes')
+
+
+@router.get('/capabilities')
+def capabilities(user=Depends(current_user)):
+    from codepulse.runtime_status import capabilities as status
+    return status()
+
+
+class Credentials(BaseModel):
+    email: str = Field(min_length=3, max_length=254)
+    password: str = Field(min_length=12, max_length=128)
+
+
+@router.post('/auth/register', status_code=201)
+def register(data: Credentials, request: Request, response: Response):
+    from codepulse.security import production
+    import os
+    if production() and os.getenv('CODEPULSE_PUBLIC_REGISTRATION')!='1':
+        raise HTTPException(403,'Public registration is disabled. Contact the operator for access and account recovery.')
+    rate_limit('register:' + request.client.host, 5, 3600)
+    email = data.email.strip().lower()
+    if not re.fullmatch(r'[^\s@]+@[^\s@]+\.[^\s@]+', email):
+        raise HTTPException(422, 'Enter a valid email address.')
+    with session() as db:
+        user = User(email=email, password=password_hash(data.password))
+        db.add(user)
+        try:
+            db.flush()
+            create_login(db, user, response)
+        except IntegrityError:
+            db.rollback()
+            raise HTTPException(409, 'Account cannot be registered with this address.')
+        return {'id': user.id, 'email': user.email}
+
+
+@router.post('/auth/login')
+def login(data: Credentials, request: Request, response: Response):
+    rate_limit('login:' + request.client.host, 10, 300)
+    with session() as db:
+        user = db.scalar(select(User).where(User.email == data.email.strip().lower()))
+        if user:
+            user = lock_record(db, User, user.id)
+        # A missing account still pays the password KDF cost.
+        encoded = user.password if user else DUMMY_PASSWORD
+        valid = verify_password(data.password, encoded)
+        if not user or not valid:
+            raise HTTPException(401, 'Invalid email or password.')
+        create_login(db, user, response)
+        return {'id': user.id, 'email': user.email}
+
+
+@router.get('/auth/me')
+def me(user=Depends(current_user)):
+    with session() as db:
+        identities = list(db.scalars(select(OAuthIdentity).where(OAuthIdentity.user_id == user.id).order_by(OAuthIdentity.created)))
+        identity = identities[0] if identities else None
+        return {'id': user.id, 'email': identity.email if identity and identity.email else user.email,
+                'preferences': json.loads(user.preferences),
+                'providers': [item.provider for item in identities],
+                'password_sign_in_available': not bool(identities)}
+
+
+@router.post('/auth/logout')
+def logout(request: Request, response: Response, user=Depends(current_user)):
+    with session() as db:
+        db.execute(delete(LoginSession).where(LoginSession.digest == token_digest(request.cookies[COOKIE])))
+        db.commit()
+    response.delete_cookie(COOKIE, path='/')
+    return {'signed_out': True}
+
+
+class Preferences(BaseModel):
+    theme: str = Field(pattern='^(light|dark|system)$')
+    reduced_motion: bool = False
+
+
+@router.put('/settings')
+def preferences(data: Preferences, user=Depends(current_user)):
+    with session() as db:
+        stored = db.get(User, user.id)
+        stored.preferences = data.model_dump_json()
+        db.commit()
+    return data
+
+
+def owned(db, project_id, user):
+    project = db.get(Project, project_id)
+    if not project or project.owner != user.id:
+        raise HTTPException(404, 'Project not found.')
+    return project
+
+
+def snapshot_for(db, project_id, snapshot_id):
+    snapshot = db.get(Snapshot, snapshot_id)
+    if not snapshot or snapshot.project_id != project_id:
+        raise HTTPException(404, 'Snapshot not found.')
+    return snapshot
+
+
+class ProjectInput(BaseModel):
+    name: str = Field(min_length=1, max_length=120)
+
+
+@router.post('/projects', status_code=201)
+def create_project(data: ProjectInput, user=Depends(current_user)):
+    with session() as db:
+        lock_record(db, User, user.id)
+        if db.scalar(select(func.count()).select_from(Project).where(Project.owner == user.id)) >= 20:
+            raise HTTPException(409, 'Project limit reached (20).')
+        project = Project(name=data.name.strip() or 'Untitled', owner=user.id)
+        db.add(project)
+        db.commit()
+        return {'id': project.id, 'name': project.name}
+
+
+@router.get('/projects')
+def projects(user=Depends(current_user)):
+    with session() as db:
+        return [{'id': p.id, 'name': p.name, 'created': p.created} for p in db.scalars(
+            select(Project).where(Project.owner == user.id).order_by(Project.created.desc()))]
+
+
+@router.get('/projects/{project_id}')
+def project_detail(project_id: str, user=Depends(current_user)):
+    with session() as db:
+        project = owned(db, project_id, user)
+        snapshots = db.scalars(select(Snapshot).where(Snapshot.project_id == project_id).order_by(Snapshot.created.desc()))
+        history = db.scalars(select(Job).where(Job.project_id == project_id).order_by(Job.created.desc()).limit(100))
+        patches = db.scalars(select(Patch).where(Patch.project_id == project_id))
+        return {'id': project.id, 'name': project.name,
+                'snapshots': [{'id': s.id, 'label': s.label, 'created': s.created} for s in snapshots],
+                'history': [job_view(j) for j in history], 'patches': [patch_view(p) for p in patches]}
+
+
+@router.delete('/projects/{project_id}')
+def delete_project(project_id: str, user=Depends(current_user)):
+    from codepulse import investigations
+    with session() as db:
+        lock_record(db, User, user.id)
+        project = owned(db, project_id, user)
+        work_ids = list(db.scalars(select(WorkItem.id).where(WorkItem.project_id == project_id)))
+        # Revoke leases in the same transaction as deletion. Child monitors and
+        # fenced publishers cannot write after the cascading row deletion.
+        from sqlalchemy import update
+        db.execute(update(WorkItem).where(WorkItem.project_id == project_id).values(
+            state='cancelled', lease=None, lease_until=0, updated=time.time()))
+        for job in db.scalars(select(Job).where(Job.project_id == project_id, Job.state.in_(['queued', 'running']))):
+            job.state = 'cancelled'
+        db.flush()
+        db.delete(project)
+        # Hold the local registry fence across commit and cancellation so a
+        # finishing task cannot publish between the two operations.
+        with investigations.project_guard():
+            db.commit()
+            investigations.cancel_project(user.id, project_id)
+    from codepulse_core.engine import _cached_index_report
+    _cached_index_report.cache_clear()
+    if work_ids:
+        from codepulse.worker import client, prefix
+        try:
+            client().zrem(prefix()+'ready', *work_ids)
+        except Exception:
+            # SQL is authoritative; stale wake-ups have no row and cannot run.
+            logger.warning('project_dispatch_cleanup_deferred')
+    return {'deleted': True, 'note': 'Logical deletion complete. Backup expiration follows operator retention policy.'}
+
+
+class SnapshotInput(BaseModel):
+    label: str = Field(min_length=1, max_length=160)
+    files: dict[str, str]
+
+
+@router.post('/projects/{project_id}/snapshots', status_code=201)
+def store_snapshot(project_id: str, data: SnapshotInput, user=Depends(current_user)):
+    try:
+        validate(data.files)
+        symbols, _, warnings, unresolved = index(data.files)
+    except (ValueError, RecursionError) as error:
+        raise HTTPException(400, str(error))
+    with session() as db:
+        lock_record(db, User, user.id)
+        owned(db, project_id, user)
+        import os
+        # JSON is ASCII-escaped before storage, so character length equals bytes.
+        used=db.scalar(select(func.coalesce(func.sum(func.length(Snapshot.files)),0)).join(
+            Project,Snapshot.project_id==Project.id).where(Project.owner==user.id))
+        stored_files=json.dumps(data.files)
+        quota=int(os.getenv('CODEPULSE_SOURCE_QUOTA_BYTES',str(64*1024*1024)))
+        if used+len(stored_files)>quota:
+            raise HTTPException(409,'Source storage quota reached. Delete an unused project before importing more source.')
+        if db.scalar(select(func.count()).select_from(Snapshot).where(Snapshot.project_id == project_id)) >= 20:
+            raise HTTPException(409, 'Snapshot retention limit reached (20).')
+        snapshot = Snapshot(project_id=project_id, label=data.label, files=stored_files)
+        db.add(snapshot)
+        db.commit()
+        return {'id': snapshot.id, 'label': snapshot.label, 'symbols': sorted(symbols), 'warnings': warnings, 'unresolved': unresolved}
+
+
+@router.get('/projects/{project_id}/snapshots/{snapshot_id}')
+def get_snapshot(project_id: str, snapshot_id: str, user=Depends(current_user)):
+    with session() as db:
+        owned(db, project_id, user)
+        snapshot = snapshot_for(db, project_id, snapshot_id)
+        files = json.loads(snapshot.files)
+        symbols, _, warnings, _ = index(files)
+        return {'id': snapshot.id, 'label': snapshot.label, 'files': files, 'symbols': sorted(symbols), 'warnings': warnings}
+
+
+class JobInput(BaseModel):
+    snapshot_id: str = Field(max_length=32)
+    before_id: str | None = Field(default=None, max_length=32)
+    symbol: str | None = Field(default=None, max_length=1000)
+
+
+def job_view(job):
+    from codepulse.worker import enabled, view
+    if enabled():
+        with session() as db:
+            from codepulse.storage import WorkItem
+            work = db.scalar(select(WorkItem).where(WorkItem.id == job.id))
+            if work:
+                state = view(work.id)
+                return state | {'snapshot_id':job.snapshot_id, 'created':job.created}
+    return {'id': job.id, 'state': job.state, 'progress': job.progress, 'message': job.message,
+            'snapshot_id': job.snapshot_id, 'created': job.created, 'result': json.loads(job.result) if job.result else None}
+
+
+@router.post('/projects/{project_id}/jobs', status_code=202)
+def start_analysis(project_id: str, data: JobInput, user=Depends(current_user)):
+    rate_limit('analysis:' + user.id, 30, 3600)
+    from codepulse.worker import enabled, enqueue
+    durable = enabled()
+    with session() as db:
+        if durable:reserve_queue(db)
+        lock_record(db, User, user.id)
+        owned(db, project_id, user)
+        snapshot = snapshot_for(db, project_id, data.snapshot_id)
+        if data.before_id:
+            snapshot_for(db, project_id, data.before_id)
+        elif data.symbol not in index(json.loads(snapshot.files))[0]:
+            raise HTTPException(400, 'Select an indexed function or a previous snapshot.')
+        if not durable and not jobs.capacity.acquire(blocking=False):
+            raise HTTPException(503, 'Analysis queue full. Try again shortly.')
+        try:
+            job = Job(project_id=project_id, snapshot_id=data.snapshot_id)
+            db.add(job)
+            if durable:db.flush()
+            else:db.commit()
+        except Exception:
+            if not durable:
+                jobs.capacity.release()
+            raise
+        if durable:
+            try:
+                enqueue(user.id, project_id, 'analysis', {'snapshot_id':data.snapshot_id,
+                        'before_id':data.before_id, 'symbol':data.symbol, 'job_id':job.id}, 120, key=job.id, db=db)
+            except Exception:
+                db.rollback()
+                raise HTTPException(503, 'Background queue unavailable. Retry shortly.')
+        else:
+            jobs.submit(job.id, data.before_id, data.symbol)
+        return job_view(job)
+
+
+@router.get('/projects/{project_id}/jobs/{job_id}')
+def get_job(project_id: str, job_id: str, user=Depends(current_user)):
+    with session() as db:
+        owned(db, project_id, user)
+        job = db.get(Job, job_id)
+        if not job or job.project_id != project_id:
+            raise HTTPException(404, 'Analysis not found.')
+        return job_view(job)
+
+
+@router.post('/projects/{project_id}/jobs/{job_id}/cancel')
+def cancel(project_id: str, job_id: str, user=Depends(current_user)):
+    with session() as db:
+        owned(db, project_id, user)
+        job = db.get(Job, job_id)
+        if not job or job.project_id != project_id:
+            raise HTTPException(404, 'Analysis not found.')
+        if job.state in {'queued', 'running'}:
+            from codepulse.worker import enabled, cancel as cancel_work
+            if enabled():
+                cancel_work(job.id)
+            job.state, job.message = 'cancelled', 'Cancelled by user'
+            db.commit()
+        return job_view(job)
+
+
+@router.get('/projects/{project_id}/jobs/{job_id}/events')
+async def events(project_id: str, job_id: str, user=Depends(current_user)):
+    await run_in_threadpool(get_job, project_id, job_id, user)
+    async def stream():
+        last = None
+        for _ in range(240):
+            # Re-check ownership and job existence for every event.
+            try:
+                state = await run_in_threadpool(get_job, project_id, job_id, user)
+            except Exception:
+                logger.warning('analysis_stream_unavailable')
+                # Named error invokes EventSource.onerror: close and fall back
+                # to authenticated polling, never invent a persisted job state.
+                yield 'event: error\ndata: {"detail":"Status stream unavailable. Retry status polling.","retryable":true}\n\n'
+                return
+            encoded = json.dumps(state)
+            if encoded != last:
+                yield 'data: ' + encoded + '\n\n'
+                last = encoded
+            if state['state'] in {'completed', 'failed', 'cancelled', 'timed_out'}:
+                return
+            await asyncio.sleep(.5)
+        yield 'event: error\ndata: {"detail":"Stream time budget reached; poll for status.","retryable":true}\n\n'
+    return StreamingResponse(stream(), media_type='text/event-stream', headers={'Cache-Control': 'no-cache', 'X-Accel-Buffering': 'no'})
+
+
+class PatchInput(BaseModel):
+    snapshot_id: str = Field(max_length=32)
+    path: str = Field(max_length=500)
+    corrected: str = Field(max_length=500000)
+    explanation: str = Field(min_length=1, max_length=5000)
+
+
+class InvestigationInput(BaseModel):
+    snapshot_id: str = Field(max_length=32)
+    symbol: str | None = Field(default=None, max_length=1000)
+    question: str = Field(min_length=1, max_length=1000)
+    agentic: bool = False
+    timeout_seconds: int = Field(default=180, ge=5, le=180)
+
+
+@router.post('/projects/{project_id}/investigate')
+def investigate(project_id: str, data: InvestigationInput, user=Depends(current_user)):
+    from codepulse.security import production
+    if production():
+        raise HTTPException(409,'Use the durable investigations endpoint in production.')
+    from codepulse.workflow import investigate as run
+    rate_limit('investigate:' + user.id, 10, 3600)
+    with session() as db:
+        owned(db, project_id, user)
+        snapshot = snapshot_for(db, project_id, data.snapshot_id)
+        files = json.loads(snapshot.files)
+    try:
+        return run(files, data.symbol, data.question, agentic=data.agentic)
+    except ValueError as error:
+        raise HTTPException(400, str(error))
+    except Exception:
+        raise HTTPException(503, 'Investigation could not reach the configured local model.')
+
+
+@router.post('/projects/{project_id}/investigations', status_code=202)
+def start_investigation(project_id: str, data: InvestigationInput, user=Depends(current_user)):
+    from codepulse import investigations
+    rate_limit('investigate:' + user.id, 10, 3600)
+    with session() as db:
+        owned(db, project_id, user)
+        snapshot = snapshot_for(db, project_id, data.snapshot_id)
+        files = json.loads(snapshot.files)
+    if data.symbol and data.symbol not in index(files)[0]:
+        raise HTTPException(400, 'Choose an indexed function or select the entire repository.')
+    try:
+        from codepulse.worker import enabled
+        if enabled():
+            return investigations.start_durable(user.id, project_id, snapshot.id, data.symbol or None,
+                        data.question, data.agentic, data.timeout_seconds).view()
+        # Serialize registration with deletion; a previously read snapshot alone
+        # must not authorize a task after its project was deleted.
+        with session() as db:
+            lock_record(db, User, user.id)
+            owned(db, project_id, user)
+            snapshot_for(db, project_id, data.snapshot_id)
+            with investigations.project_guard():
+                return investigations.start(user.id, project_id, files, data.symbol or None, data.question,
+                                            data.agentic, data.timeout_seconds).view()
+    except RuntimeError as error:
+        raise HTTPException(409, str(error))
+
+
+def owned_investigation(project_id, investigation_id, user):
+    from codepulse import investigations
+    with session() as db:
+        owned(db, project_id, user)
+    task = investigations.get(investigation_id, user.id, project_id)
+    if not task:
+        raise HTTPException(404, 'Investigation not found for this project and account.')
+    return task
+
+
+@router.get('/projects/{project_id}/investigations/{investigation_id}')
+def get_investigation(project_id: str, investigation_id: str, user=Depends(current_user)):
+    return owned_investigation(project_id, investigation_id, user).view()
+
+
+@router.post('/projects/{project_id}/investigations/{investigation_id}/cancel')
+def cancel_investigation(project_id: str, investigation_id: str, user=Depends(current_user)):
+    from codepulse import investigations
+    return investigations.cancel(owned_investigation(project_id, investigation_id, user))
+
+
+@router.get('/projects/{project_id}/investigations/{investigation_id}/events')
+async def investigation_events(project_id: str, investigation_id: str, user=Depends(current_user)):
+    await run_in_threadpool(owned_investigation, project_id, investigation_id, user)
+    async def stream():
+        last = None
+        for _ in range(420):
+            try:
+                task = await run_in_threadpool(owned_investigation, project_id, investigation_id, user)
+                state = await run_in_threadpool(task.view)
+            except Exception:
+                logger.warning('investigation_stream_unavailable')
+                yield 'event: error\ndata: {"detail":"Status stream unavailable. Retry status polling.","retryable":true}\n\n'
+                return
+            encoded = json.dumps(state)
+            if encoded != last:
+                yield 'data: ' + encoded + '\n\n'
+                last = encoded
+            if state['state'] in {'completed','failed','cancelled','timed_out'}:
+                return
+            await asyncio.sleep(.5)
+    return StreamingResponse(stream(), media_type='text/event-stream', headers={'Cache-Control':'no-cache','X-Accel-Buffering':'no'})
+
+
+def patch_view(p):
+    return {'id': p.id, 'snapshot_id': p.snapshot_id, 'path': p.path, 'original': p.original, 'corrected': p.corrected,
+            'explanation': p.explanation, 'diff': p.diff, 'state': p.state,
+            'verification': json.loads(p.verification) if p.verification else None,
+            'verified': bool(p.state!='rejected' and p.verification and json.loads(p.verification).get('verified')),
+            'experimental':True, 'verification_required':True}
+
+
+class GeneratePatchInput(BaseModel):
+    snapshot_id: str = Field(max_length=32)
+    path: str = Field(max_length=500)
+    instruction: str = Field(min_length=1, max_length=5000)
+
+
+@router.post('/projects/{project_id}/patches/generate', status_code=201)
+def generate_patch(project_id: str, data: GeneratePatchInput, user=Depends(current_user)):
+    from codepulse.local_model import candidate
+    rate_limit('generate:' + user.id, 10, 3600)
+    with session() as db:
+        owned(db, project_id, user)
+        snapshot = snapshot_for(db, project_id, data.snapshot_id)
+        files = json.loads(snapshot.files)
+    if data.path not in files:
+        raise HTTPException(404, 'Source file not found.')
+    try:
+        from codepulse.worker import enabled,enqueue,view
+        if enabled():
+            key=enqueue(user.id,project_id,'candidate',data.model_dump(),180)
+            deadline=time.monotonic()+190
+            while time.monotonic()<deadline:
+                state=view(key,user.id,project_id)
+                if not state or state['state'] in {'failed','cancelled','timed_out'}:
+                    raise RuntimeError('Candidate background operation did not complete.')
+                if state['state']=='completed':break
+                time.sleep(.25)
+            else:
+                from codepulse.worker import cancel
+                cancel(key)
+                raise RuntimeError('Candidate request timed out.')
+            result=state['result']
+        else:
+            result = candidate(files, data.path, data.instruction)
+        created = propose_patch(project_id, PatchInput(snapshot_id=data.snapshot_id, path=data.path,
+                             corrected=result['corrected'], explanation=result['explanation']), user)
+        with session() as db:
+            patch=db.get(Patch,created['id'])
+            patch.verification=json.dumps({'verified':False,'generation':result['generation']})
+            db.commit()
+            return patch_view(patch)
+    except (RuntimeError, ValueError):
+        raise HTTPException(503, 'Local model unavailable or candidate invalid. Configure Ollama and a local coding model, or prepare a candidate manually.')
+
+
+class RepairInput(GeneratePatchInput):
+    before_snapshot_id: str = Field(max_length=32)
+    tests: list[str] = Field(min_length=1,max_length=20)
+    approved: bool = False
+    max_attempts: int = Field(default=2,ge=1,le=2)
+
+
+@router.post('/projects/{project_id}/repairs',status_code=202)
+def repair(project_id: str, data: RepairInput, user=Depends(current_user)):
+    if not data.approved:
+        raise HTTPException(409,'Explicit approval for bounded isolated verification is required.')
+    rate_limit('repair:'+user.id,3,3600)
+    with session() as db:
+        owned(db,project_id,user)
+        before=json.loads(snapshot_for(db,project_id,data.before_snapshot_id).files)
+        changed=json.loads(snapshot_for(db,project_id,data.snapshot_id).files)
+    if data.path not in changed or data.before_snapshot_id==data.snapshot_id:
+        raise HTTPException(400,'Select source and a distinct baseline snapshot.')
+    try:
+        from codepulse.sandbox import require_validation
+        require_validation()
+        from codepulse.worker import enabled, enqueue, view
+        if not enabled():
+            raise HTTPException(503,'Experimental iterative repair requires a durable background worker.')
+        # Validate inventory before accepting any job or spending inference time.
+        if any(test not in before or test not in changed or before[test]!=changed[test] for test in data.tests):
+            raise ValueError('Use the same unchanged selected tests for all three revisions.')
+        key=enqueue(user.id,project_id,'repair',data.model_dump(),600)
+        return view(key,user.id,project_id)
+    except ValueError as error:
+        raise HTTPException(400,str(error))
+    except (RuntimeError,OSError):
+        raise HTTPException(503,'Experimental repair could not complete; no verified correction was recorded.')
+
+
+@router.get('/projects/{project_id}/repairs/{repair_id}')
+def repair_status(project_id: str,repair_id: str,user=Depends(current_user)):
+    return owned_investigation(project_id,repair_id,user).view()
+
+
+@router.post('/projects/{project_id}/patches', status_code=201)
+def propose_patch(project_id: str, data: PatchInput, user=Depends(current_user)):
+    with session() as db:
+        lock_record(db, User, user.id)
+        owned(db, project_id, user)
+        if db.scalar(select(func.count()).select_from(Patch).where(Patch.project_id==project_id))>=100:
+            raise HTTPException(409,'Candidate retention limit reached (100 per project).')
+        snapshot = snapshot_for(db, project_id, data.snapshot_id)
+        original = json.loads(snapshot.files).get(data.path)
+        if original is None:
+            raise HTTPException(404, 'Source file not found.')
+        if original == data.corrected:
+            raise HTTPException(400, 'The candidate does not change the file.')
+        validate({data.path: data.corrected})
+        diff_lines = difflib.unified_diff(original.splitlines(True), data.corrected.splitlines(True),
+                                          fromfile='a/' + data.path, tofile='b/' + data.path)
+        diff = ''.join(line if line.endswith('\n') else line + '\n\\ No newline at end of file\n'
+                       for line in diff_lines)
+        patch = Patch(project_id=project_id, snapshot_id=snapshot.id, path=data.path, original=original,
+                      corrected=data.corrected, explanation=data.explanation, diff=diff)
+        db.add(patch)
+        db.commit()
+        return patch_view(patch)
+
+
+class Decision(BaseModel):
+    decision: str = Field(pattern='^(approved|rejected)$')
+
+
+@router.post('/projects/{project_id}/patches/{patch_id}/decision')
+def decide(project_id: str, patch_id: str, data: Decision, user=Depends(current_user)):
+    with session() as db:
+        owned(db, project_id, user)
+        patch = db.get(Patch, patch_id)
+        if not patch or patch.project_id != project_id:
+            raise HTTPException(404, 'Patch not found.')
+        patch.state = data.decision
+        db.commit()
+        return patch_view(patch)
+
+
+class VerificationInput(BaseModel):
+    before_snapshot_id: str | None = Field(default=None,max_length=32)
+    tests: list[str] | None = Field(default=None,min_length=1,max_length=200)
+
+
+@router.post('/projects/{project_id}/patches/{patch_id}/verify')
+def verify_patch(project_id: str, patch_id: str, data: VerificationInput | None = None, user=Depends(current_user)):
+    with session() as db:
+        owned(db, project_id, user)
+        patch = db.get(Patch, patch_id)
+        if not patch or patch.project_id != project_id:
+            raise HTTPException(404, 'Patch not found.')
+        if patch.state != 'approved':
+            raise HTTPException(409, 'Approve the candidate before requesting verification.')
+        from codepulse.sandbox import require_validation
+        try:
+            require_validation()
+        except RuntimeError:
+            raise HTTPException(503,'Imported execution is disabled: no current attestation for the configured Docker runtime.')
+        snapshot=snapshot_for(db,project_id,patch.snapshot_id)
+        if data and data.before_snapshot_id:
+            baseline=snapshot_for(db,project_id,data.before_snapshot_id)
+        else:
+            baseline=db.scalar(select(Snapshot).where(Snapshot.project_id==project_id,Snapshot.id!=snapshot.id,
+                    Snapshot.created<=snapshot.created).order_by(Snapshot.created.desc()).limit(1))
+        if baseline is None or baseline.id==snapshot.id:
+            raise HTTPException(400,'Select a distinct baseline snapshot before verifying a regression.')
+        before,changed=json.loads(baseline.files),json.loads(snapshot.files)
+        symbols,_,_,_=index(changed)
+        tests=data.tests if data and data.tests else sorted({s['file'] for s in symbols.values() if s['test']})
+        path,corrected,patch_snapshot_id=patch.path,patch.corrected,patch.snapshot_id
+        provenance=(json.loads(patch.verification) if patch.verification else {}).get('generation')
+        baseline_id=baseline.id
+    if not verification_gate.acquire(blocking=False):
+        raise HTTPException(503,'Another local verification is running. Retry when it finishes.')
+    try:
+        rate_limit('verify:'+user.id,10,3600)
+        from codepulse.verification import verify_candidate
+        report=verify_candidate(before,changed,path,corrected,tests,approved=True)
+        report.update(baseline_snapshot_id=baseline_id,changed_snapshot_id=patch_snapshot_id,generation=provenance)
+        with session() as db:
+            owned(db,project_id,user)
+            patch=db.get(Patch,patch_id)
+            if not patch or patch.state!='approved' or patch.corrected!=corrected or patch.snapshot_id!=patch_snapshot_id:
+                raise HTTPException(409,'Candidate changed during verification; results were not applied.')
+            patch.verification=json.dumps(report)
+            db.commit()
+            return patch_view(patch)
+    except ValueError as error:
+        raise HTTPException(400,str(error))
+    except (RuntimeError,OSError,subprocess.SubprocessError):
+        raise HTTPException(503,'Isolated verification could not complete. No successful verification was recorded.')
+    finally:
+        verification_gate.release()

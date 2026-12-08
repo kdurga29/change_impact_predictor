@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="106.801" timestamp="2026-12-06T11:13:43.501887+05:30" hostname="Durga"><testcase classname="tests.test_runtime_integrations" name="test_actual_authenticated_generated_patch_approval_and_tests" time="106.602" /></testsuite></testsuites>

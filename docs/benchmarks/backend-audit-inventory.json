@@ -1,0 +1,2163 @@
+{
+  "source_hashes": {
+    ".dockerignore": "73b43f58d2a8dfac3fe316ab13046e364959a294b4a31c5e3c5ed413430be9b3",
+    ".github/workflows/ci.yml": "e8de36f6b27439c5b9e0a1546233279f112a9fd7dba4a5a99c26aa72a04d4d20",
+    ".gitignore": "57f1f2e946791927121216ebc5c2642a3d22cf1f8d10f929708c4769a49d6d61",
+    "analyzer/analysis/function_analyzer.py": "e9a66f6828a118d765e741bd0e5d410c2b87216bad06e6cd28f610a947f45282",
+    "analyzer/analysis/function_impact.py": "faad0cdfe97bec77c306602acc7511a30c2ac49ed1a6c861959cc4bc00006e7e",
+    "analyzer/analysis/impact_analyzer.py": "13f83f88e4c0a86d0c5ca4de0a8cee85b02d10886508886619c956fa8c7eb909",
+    "analyzer/analysis/import_resolver.py": "3cef6f9038052851999388fc6b0c19ce505a336f4ea78255bcb44cbef3b27e61",
+    "analyzer/analysis/real_impact_test.py": "6440ac203146bbea613babf94f184517abc159e4d062482d8476f00ade68c197",
+    "analyzer/analysis/repository_analyzer.py": "7362330f73826e0f5ec1d0484829e41ee3e5dbd5b2c5549ceee870e056d06c27",
+    "analyzer/analysis/risk_scorer.py": "642c2692bb927e5ed33741e8fa7f5e059b95064efac11183d5ad0d7a08ee0294",
+    "analyzer/analysis/test_resolver.py": "f658bc5a99a01cc5e37fff7fef542e96221e66634f642aaff3eee45b7be52156",
+    "analyzer/analyze.py": "d48e06932a356dc40f3e63d83b9763e4f67cfd0772e7bed5c97cf180260b9d66",
+    "analyzer/git/changed_functions.py": "182fd033d99157019b961df2320f8b07e97dd0ff4c84ee868a5916e384fd552d",
+    "analyzer/git/git_changes.py": "42235cd30a37a4a09e4c63cac28226ced71e8bcda300fc758acb9eccb4446435",
+    "analyzer/graph/dependency_graph.py": "dc5901d1450363fa3600c0b3b3055d038b3526a78b808dc817a1da76d02600d4",
+    "analyzer/graph/function_graph.py": "49e42998c3483c91567028a16a1bb5df1bf45665e2a8c7d6a9d4974629666ec0",
+    "analyzer/parser/dependency_extractor.py": "21c5b39a0c5b605b5ebebfc42c088c51b58385ce13dc60e20a3c9545c60b86fa",
+    "analyzer/parser/javascript_parser.py": "0d34cb79ef5e1d8e241531b035772180b905fe731fc02732775af30eb8ef6edf",
+    "analyzer/parser/python_dependency_extractor.py": "5237bcf565d6412d27459dd2e0a78998319436cff409eb6b957dde0c4cc900a7",
+    "analyzer/repository/repository_scanner.py": "7a00cead3c98a70969c1ed32e678272de370dd057c0d41c15d29159dbf741bfc",
+    "codepulse/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "codepulse/api.py": "dbca86849514e1db3fccb55d6db0244170a3ed0e01ab8113f1af98086a9deef4",
+    "codepulse/embeddings.py": "9a0dc8548b0305235e115e3c34d9516aeb3919a170398b808022ffde2d9c2041",
+    "codepulse/graph_model.py": "52356da00a62e69bb5005737b2b53335f26ab4e8cb36cd630f6c258211da1f9c",
+    "codepulse/inference.py": "5ccc3784283f9346da5087e7966b7c6d3ee56542aa82f4371a3d960c16b864a7",
+    "codepulse/integrations.py": "3faeb1e768063ac4da5c81f818ae79ec273d7be021f76de9c7c402b792861f0f",
+    "codepulse/investigation_control.py": "30fd1c5522cb2c3dbef0289f5e1c1c0cc5aab87f2cda15dc0c78f72bc33d5d5c",
+    "codepulse/investigations.py": "9247b7cb6a744a2a81a5978c458b7b0fd00a459097bc3f8a593fd25ea736b5f7",
+    "codepulse/jobs.py": "bcc5558bb434ab3d63d200a2a5ef44e9e9cff3cd14508b51b4e4cfaacc7ba6c2",
+    "codepulse/local_model.py": "53e4ea5c75fd81b13da4de33d3cc8db4c1da3b05dc1f805157250f5eac340b37",
+    "codepulse/local_runtime.py": "58521b2db222390f28289ff4ebff11676adb5bf4a66d54659b5865b922da5fcc",
+    "codepulse/mcp_server.py": "cc9fe1969e574d5cf959471e042a5b24c328bb610c1e2ce3f27d80b97f476c20",
+    "codepulse/parsing.py": "6738dbe9840a701237e2d4dcc3d5963470e2473c210700bc126bd6a812f4aba8",
+    "codepulse/process_limits.py": "cc0838a06cf37fbe56e314acc07902ce708c5b1e0ef423293774b0496e2f736c",
+    "codepulse/repair.py": "fe78aaddcd1faf6a466f9446115415364c16dd2b21b8e6fd8a9025bf0c656c30",
+    "codepulse/retrieval.py": "0c72af3286a492ec886d9dcb18284237d2d730c47f626a6043cc377a04fd92ac",
+    "codepulse/routes.py": "17afe42bf769af766bdd2330d84fb415e6909e940d146dd7899f22bb69cd7690",
+    "codepulse/sandbox.py": "440e3bd1d7be6b2cbeabf28efa5d84b813cc0948efef6c8e3c2cd94d1c559458",
+    "codepulse/security.py": "d400778b002555da131e3ae0ecc653d9d63d9393c2264634ca8069157898e9b3",
+    "codepulse/storage.py": "e68ecfa9ae335d313a288442f4f678701e4e694ef377416cb209dcf72addc545",
+    "codepulse/validation.py": "6ab86a67e8db292b27e2e8c551430f964b15549bcf41489e3fb9c3a0bb8d6e6c",
+    "codepulse/vector_store.py": "48cf3f2e516e190d0ca5134e5faf2c2156322842dee9e6e7686de926e9fa7794",
+    "codepulse/verification.py": "4a8f89cf52a38d754166d4e8bb55ebcb5d9e5d61e7f7fb81f83b683ade9c49d6",
+    "codepulse/web/app.js": "d35f349b5a9354f3c8f1ef1f6b22adc6a5259eec702ecdb6470950f711be0bd5",
+    "codepulse/web/style.css": "a64a9fdffe83f43b60f89c00aaa3ca10ca854443e1c6f1dc4e03e211702d9f3d",
+    "codepulse/worker.py": "4c557a358ddb8ad4819730e013d93dba4ee908a5920cbc24149d4570e6589ce5",
+    "codepulse/workflow.py": "cfa3702d78201ce4a645884c9822fd489258e119c9f180791d998a25515baa2a",
+    "codepulse_core/__init__.py": "e5a1bb89207c62aef28295e250cf9c7f4a9c8403766eaa7490e58b68d88c56e0",
+    "codepulse_core/benchmark.py": "358f0f23a0e3e4a270a3b4a419f36d81db66cc6814cc862af77c5dce0d258438",
+    "codepulse_core/compare_models.py": "d016b449835156b5aac0c0aee35d1f2d9ba0a4018cabb58ede1101bf99f630f8",
+    "codepulse_core/demo.py": "f358d3b7f116df0356ce84cd8c3b0344e6824a5d08f4aa7f547197f2eeef60f0",
+    "codepulse_core/diagnose_ranker.py": "4e93968773ec7cf3175e5488edf51902fea685561b7d87e5b154ee22d94a217e",
+    "codepulse_core/engine.py": "bf637acde50fb03b46de6f598e10bd240023f3f71729fabb2afc5df1ddb1e5ea",
+    "codepulse_core/evaluation.py": "8cf04966e296af7bbe8542131aeb6b5880e278676bb6589fb8305a90926cf849",
+    "codepulse_core/gnn.py": "78eb33ca8e193bb54f3c369c851ac71a47f08bcd0623f4123b8865be050a7117",
+    "codepulse_core/javascript.py": "2cbe7ec535755b014884175b36d0bb40e350c5faa56d614a359e83729d4f0751",
+    "codepulse_core/model.py": "da5fa90658552f77133dd9051b4cb99800d3e7d838bb87f8ed45bc3fc0a3d9ac",
+    "codepulse_core/prepare_dataset.py": "cc7d8c3a11ef9654ffec7b99eb1684f7a4311cd0d7fec8876e5e36768e587e76",
+    "codepulse_core/python_resolution.py": "12ddad0dd829f96b6664fa7999a8f92c54a8142cd71ff039a3ae0b15dc46f426",
+    "codepulse_core/repository_benchmark.py": "b5dad1ffd6e3fe6ab297d032b2e82c5ddfe306869dceec4b0682c6750feaddcc",
+    "compose.yaml": "194346fd21321061f4ddad64e301966b79bcef1c61eb197117fc84fa48a1d48d",
+    "Dockerfile": "8fcb1b7e8095052abe4749186a53fe9f4a79ecb4acf8ee3e1377897189c0fef4",
+    "Dockerfile.benchmark": "960299218d7a0d5c89b7312ba2c8ddc3ec2542ea75f26811c7a52256645a812a",
+    "Dockerfile.frontend": "e368f7d98d1b2382d4f181b7630dcba3d5f82eb77edf28143b6b3679d1c667a5",
+    "Dockerfile.runner": "3d011f318b56614accef28117f80e89f99a1b357270dae376aa30f715316f491",
+    "next.config.ts": "260307a70ef9792e92f22806623a078060d81192818284a9f6ba739249a4ced2",
+    "package-lock.json": "e2d7f1da930de4abf55e0861e8ffe1a3231cdb7e38d622c20d73e4ad823affc3",
+    "package.json": "678c3415a91f65d26b02690554821a7e872567082961d476717cfdfca1da28a8",
+    "pytest.ini": "6c6ccf864e8f2d2e0223ee8e39bfde660c12435aa37d81e2b14000a6bee15003",
+    "requirements-ml-tested.txt": "e2fe73dbec350a5bd08657a256d0fdb71f8419a20e5518df89025c30198c4353",
+    "requirements-optional.txt": "2e02b3180305b6ec7aaed5fe05b0ae2043bc837962d685c3f09c66967b720015",
+    "requirements.txt": "1d5d8bcc2a8da124a1e66580b4190dbc90436ec74c7f36278fe123ef86b8c881",
+    "run.py": "1a50b9e992473f7460586423dd746a69c6f967106ce63f96d143d72a29f35818",
+    "scripts/acquire_bugsinpy.py": "7b9344c51efbe3b94e88263a93dff37e31606d33542c39ad163f53dad1817dd7",
+    "scripts/build-frontend.mjs": "e0c1080b3b4ac602b77bab387dc2734825ff5af0549a8fe4a37b78d26aa93600",
+    "scripts/check_completion_services.py": "cb76b105d538aa906f5cb638bb59b789122040b1ad1ec89f2eed29b71c8a28a0",
+    "scripts/check_release_services.py": "17029dc3060c35bfc520ef06240d28e8b5b583e142e57dae9368675621924dc1",
+    "scripts/configure-local-services.sh": "56fe660d02f25aad882786024fae3e55c3d02818f3b92f24c1d054699c5bc010",
+    "scripts/configure_production_database.py": "0805fe81136f0fb97ef0e81abcbfa55d7b98e64f8bf232b2c527e52f6bf905fa",
+    "scripts/diagnose_tqdm_repair.py": "372e8757bdaac4d454ab8a82648c984a6b6381a1b78f2ebe903d18cb9c20b2e9",
+    "scripts/evaluate_repository_rotations.py": "c75122bf5c112333d120db91fc647888ae86e22a65114d72f30d90af1f7ccbc3",
+    "scripts/evaluate_training_seeds.py": "ab71ded50f7cc59155b0f3603acb36d8358e2b385f2784ede89ea0e19af4c9a6",
+    "scripts/measure_frontend.mjs": "e1011fc1b87693fd25dc2eec9bbd7647bcaa9b3476a2276c2ec054a7cef0213a",
+    "scripts/profile_source_retrieval.py": "4e48910635efda00ae968c4f0bfd88f590a0aa4cf3991c7eec7e5f737d04020d",
+    "scripts/provision-local-docker.sh": "2446b0e6775e508ef7b870236a5990e16690ea139427140c125b0f1903928739",
+    "scripts/provision-local-ollama.sh": "d74e62e6676a8cb7c95febddccd43ecbbf8bf928fbef072e12061ef573121aff",
+    "scripts/pytest_runner.py": "372cef52140fe3113c68491c231d12be1a8dee9e484f7b80ef1713f593812070",
+    "scripts/record_bugsinpy.py": "08639659bde17c5f75b132d84565535d9f808d8e27bfe11d7c1f5559926d0df6",
+    "scripts/resume_validation.py": "a3b7df2dda7a4435f7786cfa8edbe1cff2a5cb928dfe5eb48252489978b37f09",
+    "scripts/start-codepulse.mjs": "5f680908db527e5b2976398400e2b8404343625bec214e4a74beb0889fa80075",
+    "scripts/start-e2e-frontend.mjs": "f53bfa1cb684629f5263c83f3d00f96d4a5668b874287fd7e059737e728bfa55",
+    "scripts/start-frontend.mjs": "061f3c7d214c5cf03f2711dfead7ec14c08276bdf5aa9cd57d8c52326882202d",
+    "scripts/start-local-ollama.sh": "02f58d6ea6b5702ce576d1aedff3631d1f71bb3dfb8934f17ea20b55362827ed",
+    "scripts/start_local_postgres.py": "e4dad5753766016f25bb69b012784781538cbf14c5495b69675143a6147a39e6",
+    "scripts/validate_backup_restore.py": "71e2bf3902563e5377d05b64e53b9c6beaebe8302115de28563f211b92f403f9",
+    "scripts/validate_llm_patch.py": "430894553c23eaab51b2289e54156b9adc7774790c21bc2fcd392c1b9477a9d8",
+    "scripts/validate_postgres.py": "5f17e4546ca03b25b78388272812702ab941906a5f66a8fdc0170bb177a83e1d",
+    "scripts/validate_production_backup.py": "56b0656068dc1434f9bd90391d8e744c859f1eded6ba3343896b60220a48fec3",
+    "scripts/validate_public_repository_workspace.mjs": "f044f3fde82b1981f197c0c837c29f0d578684962fec508c9f15460583c6c5e7",
+    "scripts/validate_redesign_visuals.mjs": "ee0ab1caf71904e96d004583aeb6b158b9528e1b608305283a765ef95e152c0a",
+    "scripts/validate_release_browser.mjs": "c6bce300ed2be6645ff7f4152ff79178ea61f12f99f80c594571634ddf040c98",
+    "scripts/validate_release_load.py": "77381aa852bb3e62ef62fc8537cd5b2a767a2887bff0c6b11961fdadec44bbfc",
+    "scripts/validate_sandbox.py": "f5a5d7572d6f373a5598253cd32cf87c6aa00b4042fd1145fcf0e4570c2d9564",
+    "scripts/validate_semantic.py": "cf608733aac19bbd476ed9edd0e15b9750b5dadad2b7c7445119792f60ac81f1",
+    "scripts/validate_semantic_api.py": "6c9556a51be1ddbac8b8d12f8df20576ace7c6179ff60b721a32dedbc426b0df",
+    "scripts/validate_sequential.py": "f1bcf3d63abc2415ec8ed400d44b69dcbfdd5126314b241488a2c4b800206e3f",
+    "scripts/validate_tqdm_reference.py": "bcd9b5237363d5c033aa6940ef8766d67163cffde74973be67b8da36e8be1ebb",
+    "scripts/validate_workspace_browser.mjs": "040ebacaa2872bb20c5006b3705be268380bfdc3983fd614cc37b3087129659a",
+    "src/app/demo/page.tsx": "bb3d39e4d3023d961525e55ca7fb5fb3584c1f429a579ba786d7c07d2e9db33d",
+    "src/app/error.tsx": "9d82f17667fbc9499b33671c0fa73be1c159055d6fc28a653f999f532e69ebb2",
+    "src/app/features/page.tsx": "1826e7442a42d75a94f29295ea704267b9416f82d8ab6c9fe24ddfed72dcdedb",
+    "src/app/globals.css": "b5c7a5aedf91db5932749e198d0a91902078d5031581a1261daeee29aa5b5c2e",
+    "src/app/layout.tsx": "fa1e4303d3bb422d1130ef3cfcdbc29f602748bbfec9ecb89e5f2807832af598",
+    "src/app/loading.tsx": "56075fff4835cf83056d0f0f1184d8979615b7a10432cef8b40241918f05b7f7",
+    "src/app/login/page.tsx": "19a5cd4e658fa24f0581c79ee3d55835d4ef9220e38828d4bee6f7103d080b07",
+    "src/app/not-found.tsx": "8885796e26182cc0ecf44c99673a9ef4b02665093f184e3ee2f0a7f2559e8770",
+    "src/app/page.tsx": "b465d2e0849804d76a6a45b1f5f04683e0aef62da73e0438a4db7ddbcf28750d",
+    "src/app/redesign.css": "2aa3cb3c06ad2ccbbb8e79ee4eec323ecad6ad552bf6009bdbea7f85438ab958",
+    "src/app/register/page.tsx": "130bf1c9a2b15990fb953e5eeaa3edf1b92b8736576a5dd4e4553dffc9bcb203",
+    "src/app/template.tsx": "9046dc6cedcae017464ef39b2082ebebc4fec5109eed34650de8bb97408f0a5d",
+    "src/app/workspace/[id]/page.tsx": "e4b05f3af38a0f4971ca9439f0b0a48d451ac6626467142c907d7c1ff1c63e9f",
+    "src/app/workspace/page.tsx": "0807a4d54e356b39d32020f96d6a4a15f33500c5e9c4f2cb8755aa75f560a0d9",
+    "src/components/auth-form.tsx": "82e40e8f3e62eb8b953c2e7b9261fb0fb8b220099613ba5338d9a8bacdbc15f8",
+    "src/components/code-observatory.tsx": "c9190622533a4b3111714481d12336c9a6df19480e02dc496adfd7d237ca25de",
+    "src/components/explorer.tsx": "9f4ae8ae51bf8888e9df25bf17b4f3013f6657ed749a60e37c9528c50b736d69",
+    "src/components/graph-scene.tsx": "f0ad3321f468f6ead8781552d411cb19dc3dd1500c05a5b319ba1a0ae541e556",
+    "src/components/header.tsx": "c7b7284cbe4ddae97ab51a5c0b93ab9c286c10a5ccb3861b1949fa56a47d33d4",
+    "src/components/hero.tsx": "c33ce287e7172e6a987c4040068c7cf942b182815ff7a2e1ecc9c86ec000b6e6",
+    "src/components/results.tsx": "ed02767eb88c256c9fa2b32721f459d789e49a4acc9de1a5a6d2a71a2b3fb175",
+    "src/components/source-assistant.tsx": "83d58c80add4bc198fc2c9120a0a9ef00478965a74cdca8e48020be67e260b88",
+    "src/components/test-recommendations.tsx": "0bec24c537d3d70dbd0e57166df8521736b79085d5a79e558b4f0122a0f6271d",
+    "src/components/ui/button.tsx": "654a2cc1919dd1a0f5d4b52ce304dce38be5abbb4ea8d00cb325f0100cf9df50",
+    "src/components/verification-results.tsx": "6550d89db1cdd9e95e15e2e596395293c4135d46433fe0404cacaa71e1c63613",
+    "src/components/workspace.tsx": "eee88f93719a73b34d5495ab91cbce8fe624e37b780df2281312e6a0bfde2779",
+    "src/lib/api.ts": "28a91101dbeea25d21b7e1d19faab7d2353cd5a53ceaf3277db53fc0da484a31",
+    "src/lib/store.ts": "4fadf24dce91ad2df7cf241aa07f63cb8fec00e3bc2c1fbfe9c271a69a9330bd",
+    "src/lib/utils.ts": "0c97f5ec0478867d5369a4369f811e1b779c7f2548f671ef252f1503a6392d9d",
+    "src/proxy.ts": "0a0120c67feedc412e92902b17572fc24c45aa0f399a620e3da1927cfc44ea1a",
+    "tests/e2e/platform.spec.ts": "bd04358e6366c8e02b63f19a60718a8d01a83e8f445e4649d18a79550d2e9fb0",
+    "tests/e2e/runtime.spec.ts": "6f40fe31dc61a428ccd7346acf8dd62f29a036a5588c3ade7a58444e295f76fc",
+    "tests/test_api.py": "1a6494ec5eb3fc7281ca0bf161f394573536d24fbcb01f544d4344810354b4c4",
+    "tests/test_benchmark_audit.py": "4dcee6cf474cd5327c8f5f7f0f69ea3e382bb9d0060de5dcef28d1a75b635e54",
+    "tests/test_candidate_edits.py": "58e1787191d5942d3c8431da1bf76fe1c1aaee7d915c0f67797acc90b3857db5",
+    "tests/test_durable_worker.py": "e9a9c09a0ae205f97f60216bcf85aa79d6424d15ef2c41ae42da34ab52c7c374",
+    "tests/test_engine.py": "3dbdf96e08eeb291f8f6ea5b15d39a8323ebc918366510a383a9709c41516ffc",
+    "tests/test_evaluation.py": "0a04a37d49dd1784d5fadd5a3cc8fd56da44156bd47b3c02399584301e571908",
+    "tests/test_gnn.py": "7a02be72eb07b2655515f11de051d8e6fa19c607c5229ee13d2a271afd4f0735",
+    "tests/test_integrations.py": "5a13138f257ea553a02e7cb08a7eaf2dfcad7b22a19be6b5f7bcec0c37fbec9c",
+    "tests/test_investigation_lifecycle.py": "049e907ba526268e8ad7b05824145f182cc2a49d349309c2d725d5e2a5998178",
+    "tests/test_mcp.py": "de54a600f96de43b5d93eb640f5f113da4593c4df0f62e090621f42a16310f5d",
+    "tests/test_platform.py": "ae541c742b2c90ba195388d5308d7225caf871345062ea881ae37ff678f7e714",
+    "tests/test_postgres.py": "ac2760c33a3fbb07a41a867cc9bccf3dd7693cf5f27e83a8f7204b20d26f2eee",
+    "tests/test_process_limits.py": "228c2d2203329f85fb098a0efb4bc0c0fbb5e5f03d0da767566a1d2df46fb308",
+    "tests/test_production_configuration.py": "be0126e814274e814e76e6fa0f292b75442b7c77830cd2b7da5ef000a8e5bf1f",
+    "tests/test_redis_runtime.py": "a674f0bce788b54c4a9c7a2cc0727692bbcc0bcff2a0c878ac16cef110e07e28",
+    "tests/test_release_grounding.py": "7b7a92921f3a66c4330c2f730782f21ea3f30bd6630b10d74ead853546fc706a",
+    "tests/test_resolution.py": "3bbd1c41f2724cb04104ec5f99a05258e3a1d4d94938d120c8af0356cb9bff39",
+    "tests/test_runtime_integrations.py": "4b562dbebdccaab82c06e3e3814b4063d607cc5bd56925c78ebcf5d8f6cdf094",
+    "tests/test_sandbox.py": "389c8ae5638901204d8abff439727ccd40781ae0d460646f54e50acaa4893787",
+    "tests/test_semantic_runtime.py": "d6532a4487a0d0e97e9b9e8ea4e48277741cef247478005363b094f70193352f",
+    "tests/test_vector_store.py": "3ef86446522d43617c39445c7c8157d7829737d7bf97454244c4fd15d007e9f6",
+    "tests/test_worker_sql_contracts.py": "e5cbbff4917439176124ef68f06504b1b7dc9d6193f398a1e1bdb156894bf22f",
+    "tests/test_workflow_controls.py": "072dce08e1ddaff9a88f7efb831d7187485b32e561b4b1c483dcca86fb09579a"
+  },
+  "modules": [
+    {
+      "file": "codepulse/api.py",
+      "lines": 258,
+      "bytes": 10672,
+      "definitions": [
+        {
+          "name": "lifespan",
+          "line": 41,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "RequestBudget",
+          "line": 68,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "protections",
+          "line": 102,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "fixture_model",
+          "line": 129,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "health",
+          "line": 138,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "ready",
+          "line": 145,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "demo",
+          "line": 162,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "verify",
+          "line": 169,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "body",
+          "line": 177,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "upload",
+          "line": 185,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "Analysis",
+          "line": 196,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "analysis",
+          "line": 203,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "GitHubImport",
+          "line": 217,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "github_import",
+          "line": 223,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "github_refs",
+          "line": 233,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "Question",
+          "line": 241,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "explain_source",
+          "line": 247,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        "import json",
+        "import logging",
+        "import os",
+        "import threading",
+        "import time",
+        "import uuid",
+        "import zipfile",
+        "from contextlib import asynccontextmanager",
+        "from pathlib import Path",
+        "from fastapi import FastAPI, HTTPException, Request",
+        "from fastapi.responses import JSONResponse",
+        "from fastapi.staticfiles import StaticFiles",
+        "from starlette.concurrency import run_in_threadpool",
+        "from pydantic import BaseModel, Field",
+        "from sqlalchemy import select, text",
+        "from sqlalchemy.exc import SQLAlchemyError",
+        "from codepulse.validation import unpack, validate, LIMIT",
+        "from codepulse.jobs import explain",
+        "from codepulse.security import production, production_origins, current_user, rate_limit",
+        "from codepulse.routes import router",
+        "from codepulse.storage import migrate, session, Job",
+        "from codepulse_core.engine import analyze",
+        "from codepulse.parsing import index",
+        "from codepulse_core.demo import BASE, outcomes, demo_result",
+        "from codepulse_core.model import train, load_csv",
+        "from codepulse.integrations import github_archive, assistant",
+        "from codepulse.retrieval import initialize_semantic"
+      ]
+    },
+    {
+      "file": "codepulse/embeddings.py",
+      "lines": 58,
+      "bytes": 3052,
+      "definitions": [
+        {
+          "name": "fingerprint",
+          "line": 8,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "CodeEncoder",
+          "line": 22,
+          "kind": "ClassDef"
+        }
+      ],
+      "imports": [
+        "import hashlib",
+        "import json",
+        "from pathlib import Path",
+        "import numpy as np"
+      ]
+    },
+    {
+      "file": "codepulse/graph_model.py",
+      "lines": 11,
+      "bytes": 713,
+      "definitions": [
+        {
+          "name": "ImpactGNN",
+          "line": 4,
+          "kind": "ClassDef"
+        }
+      ],
+      "imports": [
+        "import torch",
+        "from torch import nn"
+      ]
+    },
+    {
+      "file": "codepulse/inference.py",
+      "lines": 102,
+      "bytes": 4980,
+      "definitions": [
+        {
+          "name": "ModelUnavailable",
+          "line": 13,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "generate",
+          "line": 17,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        "import json",
+        "import os",
+        "import time",
+        "import http.client",
+        "import socket",
+        "import threading",
+        "import logging"
+      ]
+    },
+    {
+      "file": "codepulse/integrations.py",
+      "lines": 128,
+      "bytes": 8156,
+      "definitions": [
+        {
+          "name": "NoRedirect",
+          "line": 7,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "fetch",
+          "line": 11,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "github_archive",
+          "line": 18,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "repository_refs",
+          "line": 30,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "retrieve",
+          "line": 44,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "grounded_passages",
+          "line": 48,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "validate_quotations",
+          "line": 69,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "assistant",
+          "line": 83,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        "import os, re, json, urllib.request, urllib.parse",
+        "from collections import Counter",
+        "from sklearn.feature_extraction.text import TfidfVectorizer",
+        "from sklearn.metrics.pairwise import cosine_similarity"
+      ]
+    },
+    {
+      "file": "codepulse/investigations.py",
+      "lines": 130,
+      "bytes": 5724,
+      "definitions": [
+        {
+          "name": "InvestigationTask",
+          "line": 19,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "start",
+          "line": 46,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "DurableInvestigation",
+          "line": 65,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "start_durable",
+          "line": 74,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "execute",
+          "line": 81,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "get",
+          "line": 112,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "cancel",
+          "line": 121,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        "import logging",
+        "import threading",
+        "import time",
+        "import uuid",
+        "from concurrent.futures import ThreadPoolExecutor",
+        "from codepulse.investigation_control import InvestigationControl, InvestigationStopped"
+      ]
+    },
+    {
+      "file": "codepulse/investigation_control.py",
+      "lines": 31,
+      "bytes": 1134,
+      "definitions": [
+        {
+          "name": "InvestigationStopped",
+          "line": 6,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "InvestigationControl",
+          "line": 12,
+          "kind": "ClassDef"
+        }
+      ],
+      "imports": [
+        "import threading",
+        "import time"
+      ]
+    },
+    {
+      "file": "codepulse/jobs.py",
+      "lines": 61,
+      "bytes": 2741,
+      "definitions": [
+        {
+          "name": "explain",
+          "line": 15,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "advance",
+          "line": 25,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "execute",
+          "line": 35,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "submit",
+          "line": 60,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        "import json",
+        "import logging",
+        "import threading",
+        "from concurrent.futures import ThreadPoolExecutor",
+        "from codepulse.storage import Job, Snapshot, session",
+        "from sqlalchemy import update",
+        "from codepulse_core.engine import analyze"
+      ]
+    },
+    {
+      "file": "codepulse/local_model.py",
+      "lines": 120,
+      "bytes": 7226,
+      "definitions": [
+        {
+          "name": "Candidate",
+          "line": 12,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "Edit",
+          "line": 17,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "EditProposal",
+          "line": 23,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "apply_edits",
+          "line": 29,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "validate_candidate_contract",
+          "line": 37,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "candidate",
+          "line": 59,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        "import ast",
+        "import json",
+        "import os",
+        "import urllib.request",
+        "import re",
+        "from collections import Counter",
+        "from pydantic import BaseModel, Field, ConfigDict",
+        "from codepulse.integrations import NoRedirect, retrieve"
+      ]
+    },
+    {
+      "file": "codepulse/local_runtime.py",
+      "lines": 58,
+      "bytes": 2812,
+      "definitions": [
+        {
+          "name": "services",
+          "line": 10,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "configure",
+          "line": 35,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        "import json",
+        "import os",
+        "import subprocess",
+        "from contextlib import contextmanager",
+        "from pathlib import Path"
+      ]
+    },
+    {
+      "file": "codepulse/mcp_server.py",
+      "lines": 80,
+      "bytes": 3235,
+      "definitions": [
+        {
+          "name": "impact",
+          "line": 8,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "source_evidence",
+          "line": 13,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "repository_index",
+          "line": 25,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "compare_snapshots",
+          "line": 35,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "dependency_paths",
+          "line": 43,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "recommend_tests",
+          "line": 51,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "verification_policy",
+          "line": 58,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "resolution_report",
+          "line": 72,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        "from mcp.server.fastmcp import FastMCP",
+        "from codepulse_core.engine import analyze",
+        "from codepulse.validation import validate",
+        "from codepulse.integrations import retrieve"
+      ]
+    },
+    {
+      "file": "codepulse/parsing.py",
+      "lines": 53,
+      "bytes": 2286,
+      "definitions": [
+        {
+          "name": "index",
+          "line": 11,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        "import json",
+        "import os",
+        "import subprocess",
+        "import sys",
+        "import threading"
+      ]
+    },
+    {
+      "file": "codepulse/process_limits.py",
+      "lines": 43,
+      "bytes": 2187,
+      "definitions": [
+        {
+          "name": "Basic",
+          "line": 6,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "IO",
+          "line": 12,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "Extended",
+          "line": 16,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "contain",
+          "line": 21,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "release",
+          "line": 39,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        "import ctypes",
+        "from ctypes import wintypes"
+      ]
+    },
+    {
+      "file": "codepulse/repair.py",
+      "lines": 50,
+      "bytes": 3051,
+      "definitions": [
+        {
+          "name": "bounded_repair",
+          "line": 12,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        "import json",
+        "import time",
+        "from codepulse.local_model import candidate",
+        "from codepulse.verification import verify_candidate"
+      ]
+    },
+    {
+      "file": "codepulse/retrieval.py",
+      "lines": 176,
+      "bytes": 8794,
+      "definitions": [
+        {
+          "name": "semantic_window",
+          "line": 20,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "chunks",
+          "line": 28,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "encoder",
+          "line": 52,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "initialize_semantic",
+          "line": 64,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "vector_store",
+          "line": 83,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "semantic_scores",
+          "line": 88,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "search",
+          "line": 129,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        "import hashlib",
+        "import os",
+        "import threading",
+        "import logging",
+        "import time",
+        "import re",
+        "from collections import OrderedDict",
+        "from functools import lru_cache",
+        "import numpy as np",
+        "from sklearn.feature_extraction.text import TfidfVectorizer",
+        "from sklearn.metrics.pairwise import cosine_similarity",
+        "from codepulse_core.engine import index"
+      ]
+    },
+    {
+      "file": "codepulse/routes.py",
+      "lines": 569,
+      "bytes": 26193,
+      "definitions": [
+        {
+          "name": "capabilities",
+          "line": 26,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "Credentials",
+          "line": 38,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "register",
+          "line": 44,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "login",
+          "line": 66,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "me",
+          "line": 80,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "logout",
+          "line": 85,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "Preferences",
+          "line": 93,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "preferences",
+          "line": 99,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "owned",
+          "line": 107,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "snapshot_for",
+          "line": 114,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "ProjectInput",
+          "line": 121,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "create_project",
+          "line": 126,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "projects",
+          "line": 137,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "project_detail",
+          "line": 144,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "delete_project",
+          "line": 156,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "SnapshotInput",
+          "line": 167,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "store_snapshot",
+          "line": 173,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "get_snapshot",
+          "line": 199,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "JobInput",
+          "line": 208,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "job_view",
+          "line": 214,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "start_analysis",
+          "line": 228,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "get_job",
+          "line": 263,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "cancel",
+          "line": 273,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "events",
+          "line": 289,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "PatchInput",
+          "line": 306,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "InvestigationInput",
+          "line": 313,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "investigate",
+          "line": 322,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "start_investigation",
+          "line": 341,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "owned_investigation",
+          "line": 361,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "get_investigation",
+          "line": 372,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "cancel_investigation",
+          "line": 377,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "investigation_events",
+          "line": 383,
+          "kind": "AsyncFunctionDef"
+        },
+        {
+          "name": "patch_view",
+          "line": 399,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "GeneratePatchInput",
+          "line": 407,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "generate_patch",
+          "line": 414,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "RepairInput",
+          "line": 436,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "repair",
+          "line": 444,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "repair_status",
+          "line": 472,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "propose_patch",
+          "line": 477,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "Decision",
+          "line": 500,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "decide",
+          "line": 505,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "VerificationInput",
+          "line": 516,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "verify_patch",
+          "line": 522,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        "import asyncio",
+        "import difflib",
+        "import json",
+        "import re",
+        "import time",
+        "import threading",
+        "import subprocess",
+        "import zipfile",
+        "from fastapi import APIRouter, Depends, HTTPException, Request, Response",
+        "from fastapi.responses import StreamingResponse",
+        "from pydantic import BaseModel, Field",
+        "from sqlalchemy import select, delete, func",
+        "from sqlalchemy.exc import IntegrityError",
+        "from codepulse.storage import User, LoginSession, Project, Snapshot, Job, Patch, session",
+        "from codepulse.security import current_user, password_hash, verify_password, create_login, rate_limit, token_digest, COOKIE, DUMMY_PASSWORD",
+        "from codepulse.validation import validate, unpack",
+        "from codepulse.parsing import index",
+        "from codepulse import jobs"
+      ]
+    },
+    {
+      "file": "codepulse/sandbox.py",
+      "lines": 200,
+      "bytes": 10591,
+      "definitions": [
+        {
+          "name": "docker_command",
+          "line": 21,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "wsl_mount_path",
+          "line": 34,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "policy_hash",
+          "line": 41,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "daemon_info",
+          "line": 45,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "require_validation",
+          "line": 51,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "parse_report",
+          "line": 69,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "create_arguments",
+          "line": 97,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "run",
+          "line": 123,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_execute",
+          "line": 128,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        "import base64",
+        "import hashlib",
+        "import json",
+        "import os",
+        "import re",
+        "import subprocess",
+        "import tempfile",
+        "import uuid",
+        "import threading",
+        "import time",
+        "import math",
+        "from pathlib import Path, PureWindowsPath",
+        "from codepulse.validation import safe_path, validate"
+      ]
+    },
+    {
+      "file": "codepulse/security.py",
+      "lines": 102,
+      "bytes": 3924,
+      "definitions": [
+        {
+          "name": "production",
+          "line": 18,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "production_origins",
+          "line": 22,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "password_hash",
+          "line": 40,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "verify_password",
+          "line": 46,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "token_digest",
+          "line": 50,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "current_user",
+          "line": 57,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "rate_limit",
+          "line": 71,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "create_login",
+          "line": 98,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        "import hashlib",
+        "import hmac",
+        "import os",
+        "import secrets",
+        "import threading",
+        "import time",
+        "from collections import OrderedDict",
+        "from urllib.parse import urlsplit",
+        "from fastapi import HTTPException, Request",
+        "from codepulse.storage import LoginSession, User, session"
+      ]
+    },
+    {
+      "file": "codepulse/storage.py",
+      "lines": 129,
+      "bytes": 5143,
+      "definitions": [
+        {
+          "name": "identifier",
+          "line": 12,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "SchemaVersion",
+          "line": 16,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "User",
+          "line": 21,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "LoginSession",
+          "line": 29,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "Project",
+          "line": 36,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "Snapshot",
+          "line": 44,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "Job",
+          "line": 53,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "Patch",
+          "line": 65,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "WorkItem",
+          "line": 79,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "database",
+          "line": 102,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "migrate",
+          "line": 114,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "session",
+          "line": 124,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        "import os",
+        "import time",
+        "import uuid",
+        "from functools import lru_cache",
+        "from sqlalchemy import create_engine, Column, String, Text, Float, ForeignKey, Integer, event",
+        "from sqlalchemy.orm import declarative_base, sessionmaker"
+      ]
+    },
+    {
+      "file": "codepulse/validation.py",
+      "lines": 67,
+      "bytes": 2808,
+      "definitions": [
+        {
+          "name": "safe_path",
+          "line": 13,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "validate",
+          "line": 25,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "unpack",
+          "line": 37,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        "import io",
+        "import re",
+        "import stat",
+        "import zipfile",
+        "from pathlib import PurePosixPath"
+      ]
+    },
+    {
+      "file": "codepulse/vector_store.py",
+      "lines": 59,
+      "bytes": 2794,
+      "definitions": [
+        {
+          "name": "VectorStore",
+          "line": 10,
+          "kind": "ClassDef"
+        }
+      ],
+      "imports": [
+        "import sqlite3",
+        "import threading",
+        "import time",
+        "from pathlib import Path",
+        "from contextlib import contextmanager",
+        "import numpy as np"
+      ]
+    },
+    {
+      "file": "codepulse/verification.py",
+      "lines": 47,
+      "bytes": 2915,
+      "definitions": [
+        {
+          "name": "compare_runs",
+          "line": 6,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "verify_candidate",
+          "line": 26,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        "from codepulse.validation import validate",
+        "from pathlib import PurePosixPath"
+      ]
+    },
+    {
+      "file": "codepulse/worker.py",
+      "lines": 304,
+      "bytes": 13589,
+      "definitions": [
+        {
+          "name": "enabled",
+          "line": 23,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "client",
+          "line": 27,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "redis_client",
+          "line": 32,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "prefix",
+          "line": 38,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "enqueue",
+          "line": 44,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "view",
+          "line": 63,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "cancel",
+          "line": 74,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "reconcile",
+          "line": 83,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "claim",
+          "line": 102,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "publish",
+          "line": 116,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "run_item",
+          "line": 125,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "sync_analysis",
+          "line": 200,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "child_loop",
+          "line": 210,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "serve",
+          "line": 220,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "healthy",
+          "line": 295,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        "import json",
+        "import logging",
+        "import multiprocessing",
+        "import os",
+        "import signal",
+        "import threading",
+        "import time",
+        "import uuid",
+        "from functools import lru_cache",
+        "from sqlalchemy import select, update, delete, func",
+        "from codepulse.storage import WorkItem, Project, Snapshot, Job, session"
+      ]
+    },
+    {
+      "file": "codepulse/workflow.py",
+      "lines": 132,
+      "bytes": 8706,
+      "definitions": [
+        {
+          "name": "InvestigationStep",
+          "line": 14,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "InvestigationPlan",
+          "line": 21,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "agent_steps",
+          "line": 26,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "investigate",
+          "line": 70,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        "import time",
+        "import json",
+        "import logging",
+        "from typing import Literal",
+        "from pydantic import BaseModel, Field, ConfigDict",
+        "from codepulse_core.engine import analyze",
+        "from codepulse.integrations import assistant",
+        "from codepulse.retrieval import search"
+      ]
+    },
+    {
+      "file": "codepulse/__init__.py",
+      "lines": 0,
+      "bytes": 0,
+      "definitions": [],
+      "imports": []
+    },
+    {
+      "file": "codepulse_core/benchmark.py",
+      "lines": 5,
+      "bytes": 156,
+      "definitions": [],
+      "imports": [
+        "import json",
+        "from .demo import dataset",
+        "from .model import train"
+      ]
+    },
+    {
+      "file": "codepulse_core/compare_models.py",
+      "lines": 48,
+      "bytes": 2789,
+      "definitions": [
+        {
+          "name": "compare",
+          "line": 14,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        "import argparse",
+        "import csv",
+        "import hashlib",
+        "import json",
+        "from pathlib import Path",
+        "from codepulse_core.evaluation import evaluate, split_rows"
+      ]
+    },
+    {
+      "file": "codepulse_core/demo.py",
+      "lines": 68,
+      "bytes": 2614,
+      "definitions": [
+        {
+          "name": "demo_result",
+          "line": 52,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "outcomes",
+          "line": 55,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "dataset",
+          "line": 61,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        "import subprocess, sys, json, tempfile",
+        "from pathlib import Path",
+        "from .engine import analyze",
+        "from .model import FEATURES"
+      ]
+    },
+    {
+      "file": "codepulse_core/diagnose_ranker.py",
+      "lines": 66,
+      "bytes": 4498,
+      "definitions": [
+        {
+          "name": "diagnose",
+          "line": 13,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        "import argparse",
+        "import hashlib",
+        "import json",
+        "from collections import defaultdict",
+        "from pathlib import Path",
+        "import numpy as np",
+        "from sklearn.metrics import average_precision_score",
+        "from sklearn.model_selection import GroupShuffleSplit",
+        "from codepulse_core.model import FEATURES, load_csv, train"
+      ]
+    },
+    {
+      "file": "codepulse_core/engine.py",
+      "lines": 204,
+      "bytes": 12949,
+      "definitions": [
+        {
+          "name": "git",
+          "line": 15,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "module",
+          "line": 18,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "sources",
+          "line": 22,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "dotted",
+          "line": 47,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "Index",
+          "line": 54,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "_build_index_report",
+          "line": 92,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_cached_index_report",
+          "line": 115,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "index_report",
+          "line": 119,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "index",
+          "line": 125,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "compare",
+          "line": 129,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "analyze",
+          "line": 145,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "analyze_repo",
+          "line": 195,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        "import ast",
+        "import difflib",
+        "import os",
+        "import subprocess",
+        "import networkx as nx",
+        "import copy",
+        "from functools import lru_cache",
+        "from collections import defaultdict, deque",
+        "from pathlib import Path"
+      ]
+    },
+    {
+      "file": "codepulse_core/evaluation.py",
+      "lines": 138,
+      "bytes": 7989,
+      "definitions": [
+        {
+          "name": "split_rows",
+          "line": 19,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "metrics",
+          "line": 48,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "evaluate",
+          "line": 74,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "main",
+          "line": 122,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        "import argparse",
+        "import csv",
+        "import hashlib",
+        "import json",
+        "import time",
+        "import tracemalloc",
+        "from datetime import datetime",
+        "from pathlib import Path",
+        "import numpy as np",
+        "from sklearn.ensemble import HistGradientBoostingClassifier",
+        "from sklearn.linear_model import LogisticRegression",
+        "from sklearn.metrics import average_precision_score, precision_recall_fscore_support, brier_score_loss",
+        "from sklearn.pipeline import make_pipeline",
+        "from sklearn.preprocessing import StandardScaler",
+        "from codepulse_core.model import FEATURES"
+      ]
+    },
+    {
+      "file": "codepulse_core/gnn.py",
+      "lines": 140,
+      "bytes": 7742,
+      "definitions": [
+        {
+          "name": "ImpactNetwork",
+          "line": 17,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "load_graph",
+          "line": 32,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "train",
+          "line": 52,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        "import argparse",
+        "import csv",
+        "import json",
+        "import hashlib",
+        "import time",
+        "from pathlib import Path",
+        "import numpy as np",
+        "import torch",
+        "from torch import nn",
+        "from torch_geometric.nn import SAGEConv, GATConv, GCNConv",
+        "from sklearn.metrics import average_precision_score",
+        "from codepulse_core.evaluation import split_rows, metrics",
+        "from codepulse_core.model import FEATURES"
+      ]
+    },
+    {
+      "file": "codepulse_core/javascript.py",
+      "lines": 114,
+      "bytes": 5893,
+      "definitions": [
+        {
+          "name": "text",
+          "line": 12,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "extract",
+          "line": 16,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "index_javascript",
+          "line": 74,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        "import posixpath",
+        "from pathlib import PurePosixPath",
+        "from tree_sitter import Language, Parser",
+        "import tree_sitter_javascript",
+        "import tree_sitter_typescript"
+      ]
+    },
+    {
+      "file": "codepulse_core/model.py",
+      "lines": 29,
+      "bytes": 2285,
+      "definitions": [
+        {
+          "name": "train",
+          "line": 10,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "load_csv",
+          "line": 25,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        "import csv",
+        "from collections import defaultdict",
+        "from sklearn.ensemble import HistGradientBoostingClassifier",
+        "from sklearn.metrics import average_precision_score",
+        "from sklearn.model_selection import GroupShuffleSplit",
+        "import numpy as np"
+      ]
+    },
+    {
+      "file": "codepulse_core/prepare_dataset.py",
+      "lines": 88,
+      "bytes": 5031,
+      "definitions": [
+        {
+          "name": "prepare",
+          "line": 17,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        "import argparse",
+        "import csv",
+        "import hashlib",
+        "import json",
+        "from pathlib import Path",
+        "import numpy as np",
+        "from codepulse.validation import validate",
+        "from codepulse_core.engine import analyze, index",
+        "from codepulse_core.model import FEATURES"
+      ]
+    },
+    {
+      "file": "codepulse_core/python_resolution.py",
+      "lines": 386,
+      "bytes": 17660,
+      "definitions": [
+        {
+          "name": "dotted",
+          "line": 11,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "module_name",
+          "line": 20,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "Collector",
+          "line": 29,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "Resolver",
+          "line": 170,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "resolve_python",
+          "line": 385,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        "import ast",
+        "import builtins",
+        "from collections import Counter, defaultdict",
+        "from pathlib import PurePosixPath"
+      ]
+    },
+    {
+      "file": "codepulse_core/repository_benchmark.py",
+      "lines": 54,
+      "bytes": 3302,
+      "definitions": [
+        {
+          "name": "benchmark",
+          "line": 13,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        "import argparse",
+        "import hashlib",
+        "import json",
+        "import time",
+        "import tracemalloc",
+        "from pathlib import Path",
+        "from codepulse.integrations import fetch, github_archive",
+        "from codepulse.validation import unpack",
+        "from codepulse_core.engine import index_report, analyze"
+      ]
+    },
+    {
+      "file": "codepulse_core/__init__.py",
+      "lines": 1,
+      "bytes": 28,
+      "definitions": [],
+      "imports": []
+    },
+    {
+      "file": "analyzer/analyze.py",
+      "lines": 271,
+      "bytes": 5834,
+      "definitions": [
+        {
+          "name": "count_dependents",
+          "line": 40,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "analyze_change",
+          "line": 88,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        "from pathlib import Path",
+        "import sys",
+        "from analysis.function_analyzer import analyze_functions",
+        "from analysis.function_impact import find_function_impact",
+        "from analysis.risk_scorer import calculate_risk"
+      ]
+    },
+    {
+      "file": "analyzer/analysis/function_analyzer.py",
+      "lines": 370,
+      "bytes": 8179,
+      "definitions": [
+        {
+          "name": "parse_imports",
+          "line": 42,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "get_module_name",
+          "line": 125,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "analyze_functions",
+          "line": 171,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        "from pathlib import Path",
+        "import sys",
+        "import re",
+        "from repository.repository_scanner import scan_repository",
+        "from parser.python_dependency_extractor import extract_dependencies",
+        "from graph.function_graph import FunctionGraph"
+      ]
+    },
+    {
+      "file": "analyzer/analysis/function_impact.py",
+      "lines": 118,
+      "bytes": 2313,
+      "definitions": [
+        {
+          "name": "find_function_impact",
+          "line": 8,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        "from collections import deque"
+      ]
+    },
+    {
+      "file": "analyzer/analysis/impact_analyzer.py",
+      "lines": 58,
+      "bytes": 1003,
+      "definitions": [
+        {
+          "name": "find_impact",
+          "line": 4,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        "from collections import deque"
+      ]
+    },
+    {
+      "file": "analyzer/analysis/import_resolver.py",
+      "lines": 50,
+      "bytes": 1128,
+      "definitions": [
+        {
+          "name": "build_module_map",
+          "line": 4,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "resolve_import",
+          "line": 29,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        "from pathlib import Path"
+      ]
+    },
+    {
+      "file": "analyzer/analysis/real_impact_test.py",
+      "lines": 308,
+      "bytes": 6459,
+      "definitions": [
+        {
+          "name": "build_repository_graph",
+          "line": 20,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "calculate_distances",
+          "line": 71,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "find_affected_files",
+          "line": 103,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "find_impact_paths",
+          "line": 153,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        "from pathlib import Path",
+        "import sys",
+        "from collections import deque",
+        "from repository.repository_scanner import scan_repository",
+        "from parser.python_dependency_extractor import extract_dependencies",
+        "from graph.dependency_graph import DependencyGraph",
+        "from analysis.import_resolver import build_module_map, resolve_import",
+        "from analysis.risk_scorer import calculate_risk"
+      ]
+    },
+    {
+      "file": "analyzer/analysis/repository_analyzer.py",
+      "lines": 73,
+      "bytes": 1627,
+      "definitions": [
+        {
+          "name": "analyze_repository",
+          "line": 12,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        "from pathlib import Path",
+        "import sys",
+        "from repository.repository_scanner import scan_repository",
+        "from parser.python_dependency_extractor import extract_dependencies",
+        "from graph.dependency_graph import DependencyGraph",
+        "from analysis.import_resolver import build_module_map, resolve_import"
+      ]
+    },
+    {
+      "file": "analyzer/analysis/risk_scorer.py",
+      "lines": 44,
+      "bytes": 740,
+      "definitions": [
+        {
+          "name": "calculate_risk",
+          "line": 1,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": []
+    },
+    {
+      "file": "analyzer/analysis/test_resolver.py",
+      "lines": 20,
+      "bytes": 406,
+      "definitions": [],
+      "imports": [
+        "from import_resolver import build_module_map, resolve_import"
+      ]
+    },
+    {
+      "file": "analyzer/git/changed_functions.py",
+      "lines": 707,
+      "bytes": 15241,
+      "definitions": [
+        {
+          "name": "run_git_command",
+          "line": 25,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "commit_exists",
+          "line": 59,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "has_parent",
+          "line": 79,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "get_file_from_commit",
+          "line": 110,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "get_git_diff",
+          "line": 157,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "get_changed_lines",
+          "line": 214,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "create_parser",
+          "line": 337,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "get_function_boundaries",
+          "line": 350,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "get_module_name",
+          "line": 427,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "detect_changed_functions",
+          "line": 454,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        "import os",
+        "import subprocess",
+        "from pathlib import Path",
+        "from tree_sitter import Language, Parser",
+        "import tree_sitter_python"
+      ]
+    },
+    {
+      "file": "analyzer/git/git_changes.py",
+      "lines": 86,
+      "bytes": 1505,
+      "definitions": [
+        {
+          "name": "get_changed_files",
+          "line": 14,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        "from pathlib import Path",
+        "import subprocess"
+      ]
+    },
+    {
+      "file": "analyzer/graph/dependency_graph.py",
+      "lines": 43,
+      "bytes": 975,
+      "definitions": [
+        {
+          "name": "DependencyGraph",
+          "line": 1,
+          "kind": "ClassDef"
+        }
+      ],
+      "imports": []
+    },
+    {
+      "file": "analyzer/graph/function_graph.py",
+      "lines": 44,
+      "bytes": 902,
+      "definitions": [
+        {
+          "name": "FunctionGraph",
+          "line": 1,
+          "kind": "ClassDef"
+        }
+      ],
+      "imports": []
+    },
+    {
+      "file": "analyzer/parser/dependency_extractor.py",
+      "lines": 62,
+      "bytes": 1551,
+      "definitions": [
+        {
+          "name": "extract_dependencies",
+          "line": 9,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        "from tree_sitter import Language, Parser",
+        "import tree_sitter_javascript as tsjavascript"
+      ]
+    },
+    {
+      "file": "analyzer/parser/javascript_parser.py",
+      "lines": 34,
+      "bytes": 662,
+      "definitions": [
+        {
+          "name": "parse_code",
+          "line": 10,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "print_tree",
+          "line": 15,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        "from tree_sitter import Language, Parser",
+        "import tree_sitter_javascript as tsjavascript"
+      ]
+    },
+    {
+      "file": "analyzer/parser/python_dependency_extractor.py",
+      "lines": 110,
+      "bytes": 2288,
+      "definitions": [
+        {
+          "name": "extract_dependencies",
+          "line": 9,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        "from tree_sitter import Language, Parser",
+        "import tree_sitter_python as tspython"
+      ]
+    },
+    {
+      "file": "analyzer/repository/repository_scanner.py",
+      "lines": 34,
+      "bytes": 530,
+      "definitions": [
+        {
+          "name": "scan_repository",
+          "line": 13,
+          "kind": "FunctionDef"
+        }
+      ],
+      "imports": [
+        "from pathlib import Path"
+      ]
+    }
+  ]
+}

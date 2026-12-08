@@ -1,0 +1,17 @@
+{
+  "rows": 90,
+  "train_changes": 10,
+  "held_out_changes": 5,
+  "average_precision": 0.5222,
+  "baseline_average_precision": 0.6063,
+  "model_half_budget": {
+    "failure_recall": 1.0,
+    "tests_selected": 15,
+    "tests_total": 30
+  },
+  "baseline_half_budget": {
+    "failure_recall": 1.0,
+    "tests_selected": 15,
+    "tests_total": 30
+  }
+}

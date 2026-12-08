@@ -1,0 +1,7 @@
+{
+  "path": ".codepulse\\assistant-cold-d72f96b4b74b450a9de2dae48c5bac85.db",
+  "existed_before": false,
+  "started_at": "2026-12-02T23:16:49.6349970+05:30",
+  "vectors_after": 12,
+  "cold_browser_report": "requests-cold-browser.json"
+}

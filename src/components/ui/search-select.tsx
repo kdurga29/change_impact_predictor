@@ -1,0 +1,7 @@
+'use client';
+import {useMemo,useState} from 'react';
+type Option={value:string;label:string};
+export function SearchSelect({label,value,options,onChange,placeholder='Choose an option',disabled=false,emptyMessage='No options available'}:{label:string;value:string;options:Option[];onChange:(value:string)=>void;placeholder?:string;disabled?:boolean;emptyMessage?:string}){
+ const [query,setQuery]=useState('');const filtered=useMemo(()=>options.filter(o=>o.label.toLowerCase().includes(query.toLowerCase())),[options,query]);
+ return <div className="search-select"><label>{label}<input role="combobox" aria-label={label} aria-controls={`${label.replace(/\W+/g,'-')}-options`} aria-expanded={!!query} value={options.find(o=>o.value===value)?.label||query} disabled={disabled||!options.length} placeholder={options.length?placeholder:emptyMessage} onChange={e=>{setQuery(e.target.value);const match=options.find(o=>o.label.toLowerCase()===e.target.value.toLowerCase());if(match)onChange(match.value);}} onFocus={()=>setQuery('')}/></label>{query&&<div id={`${label.replace(/\W+/g,'-')}-options`} className="search-options" role="listbox">{filtered.map(o=><button type="button" role="option" aria-selected={o.value===value} key={o.value} onMouseDown={e=>e.preventDefault()} onClick={()=>{onChange(o.value);setQuery('')}}>{o.label}</button>)}{!filtered.length&&<span className="muted">No matches</span>}</div>}</div>;
+}

@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="4" time="83.144" timestamp="2026-12-02T20:48:08.198488+05:30" hostname="Durga"><testcase classname="tests.test_runtime_integrations" name="test_actual_agentic_inference_uses_tools_and_citations" time="17.634"><failure message="AssertionError: {'trace': [{'action': 'analyze', 'kind': 'observed fact', 'detail': {'symbol': 'core.total', 'resolved_edges': 2, 'unr...ails': [], 'unresolved_details_truncated': False, 'changes': {'core.total': {'kind': 'manual', 'churn': 1}}, ...}, ...}&#10;assert 'unavailable ...ions executed' == 'completed'&#10;  &#10;  - completed&#10;  + unavailable or invalid plan; no unsupported actions executed">def test_actual_agentic_inference_uses_tools_and_citations():
+        from codepulse.workflow import investigate
+        result=investigate(FILES,'core.total','Trace the total function and recommend its regression tests. Cite source.',agentic=True)
+&gt;       assert result['agent_status']=='completed',result
+E       AssertionError: {'trace': [{'action': 'analyze', 'kind': 'observed fact', 'detail': {'symbol': 'core.total', 'resolved_edges': 2, 'unr...ails': [], 'unresolved_details_truncated': False, 'changes': {'core.total': {'kind': 'manual', 'churn': 1}}, ...}, ...}
+E       assert 'unavailable ...ions executed' == 'completed'
+E         
+E         - completed
+E         + unavailable or invalid plan; no unsupported actions executed
+
+tests\test_runtime_integrations.py:19: AssertionError</failure></testcase><testcase classname="tests.test_runtime_integrations" name="test_actual_isolated_differential_verification" time="22.728" /><testcase classname="tests.test_runtime_integrations" name="test_actual_authenticated_generated_patch_approval_and_tests" time="35.420"><failure message="AssertionError: {&quot;detail&quot;:&quot;Local model unavailable or candidate invalid. Configure Ollama and a local coding model, or prepare a candidate manually.&quot;}&#10;assert 503 == 201&#10; +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code">tmp_path = WindowsPath('C:/Users/dmbbs/AppData/Local/Temp/vscode-agent-codex-sandbox-dB1CLb/pytest-of-dmbbs/pytest-0/test_actual_authenticated_gene0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x0000023C7BA5B100&gt;
+
+    def test_actual_authenticated_generated_patch_approval_and_tests(tmp_path,monkeypatch):
+        from fastapi.testclient import TestClient
+        from codepulse.api import app
+        from codepulse import storage,security
+        monkeypatch.setenv('CODEPULSE_DATABASE_URL','sqlite:///'+str(tmp_path/'runtime.db'))
+        monkeypatch.setenv('CODEPULSE_ENV','development')
+        monkeypatch.delenv('CODEPULSE_REDIS_URL',raising=False)
+        storage.database.cache_clear()
+        security._buckets.clear()
+        def archive(files):
+            buffer=io.BytesIO()
+            with zipfile.ZipFile(buffer,'w') as zipped:
+                for name,source in files.items(): zipped.writestr(name,source)
+            return buffer.getvalue()
+        with TestClient(app) as client:
+            assert client.post('/api/auth/register',json={'email':uuid.uuid4().hex+'@validation.test','password':'local runtime test password'}).status_code==201
+            assert client.get('/api/capabilities').json()['sandbox_available']
+            project=client.post('/api/projects',json={'name':'Actual AI runtime validation'}).json()
+            root='/api/projects/'+project['id']
+            snapshots=[]
+            for label,files in [('baseline',FILES),('changed',dict(FILES,**{'core.py':FILES['core.py'].replace('a + b','a - b')}))]:
+                response=client.post(root+'/snapshots',json={'label':label,'files':files})
+                assert response.status_code==201,response.text
+                snapshots.append(response.json())
+            response=client.post(root+'/patches/generate',json={'snapshot_id':snapshots[1]['id'],'path':'core.py',
+                                 'instruction':'Fix total: test_total expects total(2,3)==5 but it returns -1. Preserve test_zero. Cite core.py:1.'})
+&gt;           assert response.status_code==201,response.text
+E           AssertionError: {"detail":"Local model unavailable or candidate invalid. Configure Ollama and a local coding model, or prepare a candidate manually."}
+E           assert 503 == 201
+E            +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code
+
+tests\test_runtime_integrations.py:63: AssertionError</failure></testcase><testcase classname="tests.test_redis_runtime" name="test_actual_redis_shared_rate_limit_and_ttl" time="2.763"><failure message="redis.exceptions.TimeoutError: Timeout connecting to server">self = &lt;redis.connection.Connection(host=127.0.0.1,port=6379,db=15)&gt;
+check_health = True, retry_socket_connect = True
+
+    def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self._sock:
+            return
+        try:
+            if retry_socket_connect:
+&gt;               sock = self.retry.call_with_retry(
+                    lambda: self._connect(), lambda error: self.disconnect(error)
+                )
+
+.venv\Lib\site-packages\redis\connection.py:389: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\redis\retry.py:110: in call_with_retry
+    raise error
+.venv\Lib\site-packages\redis\retry.py:105: in call_with_retry
+    return do()
+           ^^^^
+.venv\Lib\site-packages\redis\connection.py:390: in &lt;lambda&gt;
+    lambda: self._connect(), lambda error: self.disconnect(error)
+            ^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\redis\connection.py:803: in _connect
+    raise err
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;redis.connection.Connection(host=127.0.0.1,port=6379,db=15)&gt;
+
+    def _connect(self):
+        "Create a TCP socket connection"
+        # we want to mimic what socket.create_connection does to support
+        # ipv4/ipv6, but we want to set options prior to calling
+        # socket.connect()
+        err = None
+        for res in socket.getaddrinfo(
+            self.host, self.port, self.socket_type, socket.SOCK_STREAM
+        ):
+            family, socktype, proto, canonname, socket_address = res
+            sock = None
+            try:
+                sock = socket.socket(family, socktype, proto)
+                # TCP_NODELAY
+                sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+    
+                # TCP_KEEPALIVE
+                if self.socket_keepalive:
+                    sock.setsockopt(socket.SOL_SOCKET, socket.SO_KEEPALIVE, 1)
+                    for k, v in self.socket_keepalive_options.items():
+                        sock.setsockopt(socket.IPPROTO_TCP, k, v)
+    
+                # set the socket_connect_timeout before we connect
+                sock.settimeout(self.socket_connect_timeout)
+    
+                # connect
+&gt;               sock.connect(socket_address)
+E               TimeoutError: timed out
+
+.venv\Lib\site-packages\redis\connection.py:787: TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x0000023C2F3FA060&gt;
+
+    def test_actual_redis_shared_rate_limit_and_ttl(monkeypatch):
+        import redis
+        from codepulse.security import rate_limit, token_digest
+        url = os.environ['CODEPULSE_TEST_REDIS_URL']
+        monkeypatch.setenv('CODEPULSE_REDIS_URL', url)
+        client = redis.Redis.from_url(url, socket_timeout=2)
+&gt;       assert client.ping()
+               ^^^^^^^^^^^^^
+
+tests\test_redis_runtime.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\redis\commands\core.py:1219: in ping
+    return self.execute_command("PING", **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\redis\client.py:621: in execute_command
+    return self._execute_command(*args, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\redis\client.py:627: in _execute_command
+    conn = self.connection or pool.get_connection()
+                              ^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\redis\utils.py:195: in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\redis\connection.py:1533: in get_connection
+    connection.connect()
+.venv\Lib\site-packages\redis\connection.py:380: in connect
+    self.connect_check_health(check_health=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;redis.connection.Connection(host=127.0.0.1,port=6379,db=15)&gt;
+check_health = True, retry_socket_connect = True
+
+    def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self._sock:
+            return
+        try:
+            if retry_socket_connect:
+                sock = self.retry.call_with_retry(
+                    lambda: self._connect(), lambda error: self.disconnect(error)
+                )
+            else:
+                sock = self._connect()
+        except socket.timeout:
+&gt;           raise TimeoutError("Timeout connecting to server")
+E           redis.exceptions.TimeoutError: Timeout connecting to server
+
+.venv\Lib\site-packages\redis\connection.py:395: TimeoutError</failure></testcase></testsuite></testsuites>

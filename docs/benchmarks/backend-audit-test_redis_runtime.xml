@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="5.314" timestamp="2026-12-06T11:08:17.069661+05:30" hostname="Durga"><testcase classname="tests.test_redis_runtime" name="test_actual_redis_shared_rate_limit_and_ttl" time="3.066" /></testsuite></testsuites>

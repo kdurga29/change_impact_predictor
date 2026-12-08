@@ -1,0 +1,31 @@
+{
+  "checked_at": "2026-12-06",
+  "memory_before_service_start": {
+    "free_physical_mib": 958,
+    "free_commit_mib": 4735,
+    "threshold_free_physical_mib": 1024,
+    "threshold_free_commit_mib": 3072,
+    "passed": false
+  },
+  "postgre_sql": {
+    "state": "not_started",
+    "disposable_database": false,
+    "pending_four_tests": "blocked_by_memory_guard"
+  },
+  "redis": {
+    "state": "not_started"
+  },
+  "docker": {
+    "state": "not_started"
+  },
+  "ollama": {
+    "state": "not_started"
+  },
+  "restart_recovery": "not_started",
+  "live_ai": "not_verified",
+  "remaining_integration_tests": "not_run",
+  "source_snapshots_retained": true,
+  "frontend_modified": false,
+  "published": false,
+  "deployed": false
+}

@@ -1,0 +1,313 @@
+{
+  "endpoint_catalog": [
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "function": "health",
+      "file": "codepulse/api.py",
+      "line": 138,
+      "auth_dependency": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/ready",
+      "function": "ready",
+      "file": "codepulse/api.py",
+      "line": 145,
+      "auth_dependency": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/demo",
+      "function": "demo",
+      "file": "codepulse/api.py",
+      "line": 162,
+      "auth_dependency": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/demo/verify",
+      "function": "verify",
+      "file": "codepulse/api.py",
+      "line": 169,
+      "auth_dependency": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/import",
+      "function": "upload",
+      "file": "codepulse/api.py",
+      "line": 185,
+      "auth_dependency": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/analyze",
+      "function": "analysis",
+      "file": "codepulse/api.py",
+      "line": 203,
+      "auth_dependency": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/github",
+      "function": "github_import",
+      "file": "codepulse/api.py",
+      "line": 223,
+      "auth_dependency": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/github/refs",
+      "function": "github_refs",
+      "file": "codepulse/api.py",
+      "line": 233,
+      "auth_dependency": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/explain",
+      "function": "explain_source",
+      "file": "codepulse/api.py",
+      "line": 247,
+      "auth_dependency": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/capabilities",
+      "function": "capabilities",
+      "file": "codepulse/routes.py",
+      "line": 26,
+      "auth_dependency": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/register",
+      "function": "register",
+      "file": "codepulse/routes.py",
+      "line": 44,
+      "auth_dependency": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "function": "login",
+      "file": "codepulse/routes.py",
+      "line": 66,
+      "auth_dependency": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "function": "me",
+      "file": "codepulse/routes.py",
+      "line": 80,
+      "auth_dependency": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "function": "logout",
+      "file": "codepulse/routes.py",
+      "line": 85,
+      "auth_dependency": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/settings",
+      "function": "preferences",
+      "file": "codepulse/routes.py",
+      "line": 99,
+      "auth_dependency": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/projects",
+      "function": "create_project",
+      "file": "codepulse/routes.py",
+      "line": 126,
+      "auth_dependency": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects",
+      "function": "projects",
+      "file": "codepulse/routes.py",
+      "line": 137,
+      "auth_dependency": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects/{project_id}",
+      "function": "project_detail",
+      "file": "codepulse/routes.py",
+      "line": 144,
+      "auth_dependency": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/projects/{project_id}",
+      "function": "delete_project",
+      "file": "codepulse/routes.py",
+      "line": 156,
+      "auth_dependency": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/projects/{project_id}/snapshots",
+      "function": "store_snapshot",
+      "file": "codepulse/routes.py",
+      "line": 173,
+      "auth_dependency": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects/{project_id}/snapshots/{snapshot_id}",
+      "function": "get_snapshot",
+      "file": "codepulse/routes.py",
+      "line": 199,
+      "auth_dependency": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/projects/{project_id}/jobs",
+      "function": "start_analysis",
+      "file": "codepulse/routes.py",
+      "line": 228,
+      "auth_dependency": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects/{project_id}/jobs/{job_id}",
+      "function": "get_job",
+      "file": "codepulse/routes.py",
+      "line": 263,
+      "auth_dependency": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/projects/{project_id}/jobs/{job_id}/cancel",
+      "function": "cancel",
+      "file": "codepulse/routes.py",
+      "line": 273,
+      "auth_dependency": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects/{project_id}/jobs/{job_id}/events",
+      "function": "events",
+      "file": "codepulse/routes.py",
+      "line": 289,
+      "auth_dependency": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/projects/{project_id}/investigate",
+      "function": "investigate",
+      "file": "codepulse/routes.py",
+      "line": 322,
+      "auth_dependency": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/projects/{project_id}/investigations",
+      "function": "start_investigation",
+      "file": "codepulse/routes.py",
+      "line": 341,
+      "auth_dependency": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects/{project_id}/investigations/{investigation_id}",
+      "function": "get_investigation",
+      "file": "codepulse/routes.py",
+      "line": 372,
+      "auth_dependency": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/projects/{project_id}/investigations/{investigation_id}/cancel",
+      "function": "cancel_investigation",
+      "file": "codepulse/routes.py",
+      "line": 377,
+      "auth_dependency": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects/{project_id}/investigations/{investigation_id}/events",
+      "function": "investigation_events",
+      "file": "codepulse/routes.py",
+      "line": 383,
+      "auth_dependency": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/projects/{project_id}/patches/generate",
+      "function": "generate_patch",
+      "file": "codepulse/routes.py",
+      "line": 414,
+      "auth_dependency": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/projects/{project_id}/repairs",
+      "function": "repair",
+      "file": "codepulse/routes.py",
+      "line": 444,
+      "auth_dependency": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects/{project_id}/repairs/{repair_id}",
+      "function": "repair_status",
+      "file": "codepulse/routes.py",
+      "line": 472,
+      "auth_dependency": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/projects/{project_id}/patches",
+      "function": "propose_patch",
+      "file": "codepulse/routes.py",
+      "line": 477,
+      "auth_dependency": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/projects/{project_id}/patches/{patch_id}/decision",
+      "function": "decide",
+      "file": "codepulse/routes.py",
+      "line": 505,
+      "auth_dependency": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/projects/{project_id}/patches/{patch_id}/verify",
+      "function": "verify_patch",
+      "file": "codepulse/routes.py",
+      "line": 522,
+      "auth_dependency": true
+    }
+  ],
+  "unexpected_exception": {
+    "controlled_fault": true,
+    "status": 500,
+    "content_type": "text/plain; charset=utf-8",
+    "body": "Internal Server Error",
+    "request_id": null,
+    "nosniff": null
+  },
+  "delete_active_local_investigation": {
+    "delete_status": 200,
+    "state_after_delete": "running",
+    "cancel_flag_after_delete": false,
+    "eventual_state": "completed"
+  },
+  "analysis_sse_timed_out": {
+    "terminal_returned": false,
+    "sleep_attempted_after_timed_out": true,
+    "chunks": [
+      "data: {\"state\": \"timed_out\"}\n\n"
+    ]
+  }
+}

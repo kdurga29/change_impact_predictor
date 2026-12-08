@@ -1,0 +1,288 @@
+{
+  "trace": [
+    {
+      "action": "analyze",
+      "kind": "observed fact",
+      "detail": {
+        "symbol": "core.f",
+        "resolved_edges": 2,
+        "unresolved_calls": 0
+      }
+    },
+    {
+      "action": "retrieve",
+      "kind": "observed fact",
+      "detail": {
+        "sources": [
+          {
+            "file": "core.py",
+            "line": 1
+          },
+          {
+            "file": "core.py",
+            "line": 2
+          },
+          {
+            "file": "test_core.py",
+            "line": 2
+          },
+          {
+            "file": "test_core.py",
+            "line": 1
+          }
+        ],
+        "retrieval": {
+          "mode": "keyword baseline",
+          "semantic_available": false
+        }
+      }
+    },
+    {
+      "action": "recommend_tests",
+      "kind": "static prediction",
+      "detail": {
+        "tests": [
+          "test_core.test_caller"
+        ],
+        "limitation": "Reachability does not establish a regression."
+      }
+    },
+    {
+      "action": "source",
+      "kind": "observed fact",
+      "status": "completed",
+      "detail": {
+        "file": "core.py",
+        "line": 2,
+        "text": "def caller(): return f()"
+      },
+      "selected_by": "local model, validated allowlist"
+    },
+    {
+      "action": "dependencies",
+      "kind": "observed fact",
+      "status": "completed",
+      "detail": {
+        "function": "core.caller",
+        "calls": [
+          "core.f"
+        ]
+      },
+      "selected_by": "local model, validated allowlist"
+    },
+    {
+      "action": "tests",
+      "kind": "static prediction",
+      "status": "completed",
+      "detail": {
+        "tests": [
+          "test_core.test_caller"
+        ]
+      },
+      "selected_by": "local model, validated allowlist"
+    },
+    {
+      "action": "explain",
+      "kind": "unverified hypothesis",
+      "status": "completed",
+      "detail": {
+        "answer": "The question asks for recommendations for testing the `caller` function in the `core` module, specifically focusing on its ability to return the value `1`. The source code snippet provided includes several lines of code related to the `caller` function, including the definition of the function and the call to it. The observations indicate that the `caller` function is not reachable from the `core` module, which means it is not a core part of the system. The source code also mentions that the `caller` function is not validated against a list of allowed functions, which suggests that it is not a reliable or reliable implementation. The recommendation is to analyze the code to identify any potential issues or areas for improvement, such as ensuring that the `caller` function is correctly implemented and that it is not being called from an unexpected location.",
+        "mode": "local model, unverified explanation",
+        "citations_in_answer": []
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "file": "core.py",
+      "line": 1,
+      "end": 1,
+      "symbol": "core.f",
+      "text": "def f(): return 1",
+      "score": 0.21825
+    },
+    {
+      "file": "core.py",
+      "line": 2,
+      "end": 2,
+      "symbol": "core.caller",
+      "text": "def caller(): return f()",
+      "score": 0.15611
+    },
+    {
+      "file": "test_core.py",
+      "line": 2,
+      "end": 2,
+      "symbol": "test_core.test_caller",
+      "text": "def test_caller(): assert caller()==1",
+      "score": 0.05
+    },
+    {
+      "file": "test_core.py",
+      "line": 1,
+      "end": 2,
+      "symbol": null,
+      "text": "from core import caller\ndef test_caller(): assert caller()==1",
+      "score": 0.03323
+    }
+  ],
+  "tests": [
+    {
+      "id": "test_core.test_caller",
+      "file": "test_core.py",
+      "line": 2,
+      "test": true,
+      "distance": 2,
+      "path": [
+        "core.f",
+        "core.caller",
+        "test_core.test_caller"
+      ],
+      "features": [
+        2,
+        0,
+        1,
+        1,
+        0
+      ],
+      "baseline": 0.3333333333333333,
+      "score": 0.3333333333333333
+    }
+  ],
+  "analysis": {
+    "resolution_summary": {
+      "total_calls": 2,
+      "resolved_calls": 2,
+      "unresolved_calls": 0,
+      "categories": {},
+      "source_roots": [],
+      "limitation": "Static call edges; unknown receiver types and ambiguous bindings stay unresolved."
+    },
+    "unresolved_details": [],
+    "unresolved_details_truncated": false,
+    "changes": {
+      "core.f": {
+        "kind": "manual",
+        "churn": 1
+      }
+    },
+    "file_changes": [],
+    "cycles": [],
+    "affected": [
+      {
+        "id": "core.f",
+        "file": "core.py",
+        "line": 1,
+        "test": false,
+        "distance": 0,
+        "path": [
+          "core.f"
+        ],
+        "features": [
+          0,
+          1,
+          1,
+          1,
+          0
+        ],
+        "baseline": 1.0,
+        "score": 1.0
+      },
+      {
+        "id": "core.caller",
+        "file": "core.py",
+        "line": 2,
+        "test": false,
+        "distance": 1,
+        "path": [
+          "core.f",
+          "core.caller"
+        ],
+        "features": [
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "baseline": 0.5,
+        "score": 0.5
+      },
+      {
+        "id": "test_core.test_caller",
+        "file": "test_core.py",
+        "line": 2,
+        "test": true,
+        "distance": 2,
+        "path": [
+          "core.f",
+          "core.caller",
+          "test_core.test_caller"
+        ],
+        "features": [
+          2,
+          0,
+          1,
+          1,
+          0
+        ],
+        "baseline": 0.3333333333333333,
+        "score": 0.3333333333333333
+      }
+    ],
+    "tests": [
+      {
+        "id": "test_core.test_caller",
+        "file": "test_core.py",
+        "line": 2,
+        "test": true,
+        "distance": 2,
+        "path": [
+          "core.f",
+          "core.caller",
+          "test_core.test_caller"
+        ],
+        "features": [
+          2,
+          0,
+          1,
+          1,
+          0
+        ],
+        "baseline": 0.3333333333333333,
+        "score": 0.3333333333333333
+      }
+    ],
+    "symbols": 3,
+    "edges": 2,
+    "unresolved_calls": 0,
+    "warnings": [],
+    "model": "static distance baseline",
+    "graph_edges": [
+      [
+        "core.caller",
+        "core.f"
+      ],
+      [
+        "test_core.test_caller",
+        "core.caller"
+      ]
+    ]
+  },
+  "elapsed_seconds": 42.323,
+  "actions": 7,
+  "approval_required": [
+    "candidate acceptance",
+    "isolated verification"
+  ],
+  "repository_modified": false,
+  "agent_status": "completed",
+  "planning_generation": {
+    "model": "qwen2.5-coder:0.5b-instruct-q4_K_M",
+    "provider": "ollama",
+    "elapsed_seconds": 19.161,
+    "verified": false,
+    "generated_tokens": 117,
+    "completion": "complete"
+  }
+}

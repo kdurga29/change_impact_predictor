@@ -1,0 +1,7 @@
+{
+  "scope": "Earlier successful live validation in this continuation, before the WSL outage. These are not the latest complete-suite results.",
+  "actual_runtime_pytest": {"passed": 3, "elapsed_seconds": 167.41},
+  "redis_pytest": {"passed": 1, "elapsed_seconds": 3.48},
+  "evidence": ["application-ai-workflow.json", "llm-investigation.json", "sandbox-runtime.json", "sandbox-modern-runtime.json"],
+  "current_status": "WSL unavailable: the final complete suite records Redis and three runtime integration failures, with zero skips."
+}

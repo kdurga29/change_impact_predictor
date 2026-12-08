@@ -1,0 +1,64 @@
+{
+  "checked_at": 1796533470.1899207,
+  "windows_memory": {
+    "total_physical_mib": 5989,
+    "free_physical_mib": 6,
+    "total_commit_mib": 22607,
+    "free_commit_mib": 2549
+  },
+  "checks": {
+    "wsl_services": {
+      "passed": true,
+      "result": "               total        used        free      shared  buff/cache   available\nMem:            2830         509         858           4        1545        2321\nSwap:           1024           3        1020\nsome avg10=0.00 avg60=0.00 avg300=0.00 total=2056502\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=2050642\nactive\nactive\nactive\nMemoryCurrent=770727936\nMemoryMax=2306867200\nMemorySwapMax=536870912\nFilename\t\t\t\tType\t\tSize\t\tUsed\t\tPriority\n/dev/sdc                                partition\t1048576\t\t3260\t\t-2\n"
+    },
+    "redis": {
+      "passed": true,
+      "result": {
+        "ping": true,
+        "version": "7.0.15",
+        "appendonly": "no"
+      }
+    },
+    "docker": {
+      "passed": true,
+      "result": {
+        "ID": "53c68359-dadd-462d-bada-e6e1314bee29",
+        "KernelVersion": "6.18.58.1-microsoft-standard-WSL2",
+        "OSType": "linux",
+        "ServerVersion": "29.1.3",
+        "SecurityOptions": [
+          "name=seccomp,profile=builtin",
+          "name=userns",
+          "name=cgroupns"
+        ]
+      }
+    },
+    "sandbox_attestation": {
+      "passed": true,
+      "result": true
+    },
+    "ollama_loaded_models": {
+      "passed": true,
+      "result": {
+        "models": []
+      }
+    },
+    "postgresql_runtime_role": {
+      "passed": true,
+      "result": {
+        "superuser": false,
+        "create_database": false,
+        "create_role": false,
+        "create_schema": false,
+        "snapshot_count": 13,
+        "durability": {
+          "fsync": "on",
+          "synchronous_commit": "on",
+          "full_page_writes": "on"
+        }
+      }
+    }
+  },
+  "frontend_unchanged": true,
+  "limits": "No publication/deployment, no frontend changes, no model training. Runtime tests were sequential. API/frontend were left stopped to avoid concurrent memory pressure."
+}

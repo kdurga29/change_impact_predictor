@@ -1,0 +1,36 @@
+{
+  "scope": "One local Chromium sample. Animation-frame cadence is not a GPU renderer benchmark or a latency guarantee.",
+  "pages": [
+    {
+      "route": "/",
+      "dom_content_loaded_ms": 746,
+      "load_ms": 747,
+      "animation_frame_p95_ms": 66.80000000000018,
+      "sample_frames": 37,
+      "canvas": {
+        "width": 640,
+        "height": 508
+      },
+      "body_font": "\"Segoe UI Variable\", \"Segoe UI\", Arial, sans-serif",
+      "footer_font": "\"Segoe UI Variable\", \"Segoe UI\", Arial, sans-serif"
+    },
+    {
+      "route": "/demo",
+      "dom_content_loaded_ms": 176,
+      "load_ms": 195,
+      "animation_frame_p95_ms": 33.40000000000009,
+      "sample_frames": 71,
+      "canvas": {
+        "width": 1176,
+        "height": 508
+      },
+      "body_font": "\"Segoe UI Variable\", \"Segoe UI\", Arial, sans-serif",
+      "footer_font": "\"Segoe UI Variable\", \"Segoe UI\", Arial, sans-serif"
+    }
+  ],
+  "dark_theme_hover": {
+    "color": "rgb(16, 23, 25)",
+    "icon_color": "rgb(16, 23, 25)",
+    "background": "rgb(24, 34, 36)"
+  }
+}

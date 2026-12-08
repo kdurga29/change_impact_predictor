@@ -1,0 +1,10 @@
+<testsuites id="" name="" tests="3" failures="0" skipped="0" errors="0" time="81.73737200000001">
+<testsuite name="platform.spec.ts" timestamp="2026-12-03T04:49:53.040Z" hostname="chromium" tests="3" failures="0" skipped="0" time="31.58" errors="0">
+<testcase name="marketing navigation, responsive layouts, themes and accessibility" classname="platform.spec.ts" time="16.318">
+</testcase>
+<testcase name="demo displays actual graph and measured verification" classname="platform.spec.ts" time="5.583">
+</testcase>
+<testcase name="account, ZIP snapshots, comparison, source, history, candidate approval and settings" classname="platform.spec.ts" time="9.679">
+</testcase>
+</testsuite>
+</testsuites>

@@ -1,0 +1,12 @@
+{
+  "fingerprinted_files": 163,
+  "changed_or_missing": [],
+  "broken_report_file_links": [],
+  "git_metadata_exists": false,
+  "suite_totals": {
+    "tests": 117,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

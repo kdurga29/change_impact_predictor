@@ -1,0 +1,6 @@
+{
+    "output":  "docker: unknown command: docker compose\nSystem.Management.Automation.RemoteException\nRun \u0027docker --help\u0027 for more information",
+    "deployment_performed":  false,
+    "checked_at":  "2026-12-02T21:14:43.0015417+05:30",
+    "exit_code":  1
+}

@@ -1,0 +1,1854 @@
+{
+  "started_at": 1796531691.4677088,
+  "samples": [
+    {
+      "stage": "before WSL boot",
+      "time": 1796531691.4677308,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 531,
+      "total_commit_mib": 17681,
+      "free_commit_mib": 3264
+    },
+    {
+      "stage": "WSL guest started",
+      "time": 1796531719.3685899,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 69,
+      "total_commit_mib": 17681,
+      "free_commit_mib": 671
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796531729.4141939,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 785,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 959
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796531739.4978092,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 2,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 957
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796531749.5471425,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 644,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 895
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796531759.5666277,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 510,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 986
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796531769.6025388,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 458,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 905
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796531779.6048715,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 476,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 880
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796531789.6091821,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 406,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 853
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796531799.612264,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 610,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 960
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796531809.6150987,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 542,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 1009
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796531819.6200252,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 467,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 917
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796531829.624597,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 481,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 691
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796531839.6293683,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 558,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 761
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796531849.6323054,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 329,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 1291
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796531859.6415417,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 273,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 1135
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796531869.6496756,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 632,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 786
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796531879.6554863,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 631,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 1006
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796531889.6592336,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 720,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 1057
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796531899.664213,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 668,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 1325
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796531909.6688383,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 559,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 1064
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796531919.6828566,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 554,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 1007
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796531929.6932719,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 377,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 1034
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796531939.703033,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 716,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 1036
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796531949.7113168,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 394,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 823
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796531959.7212474,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 639,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 1279
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796531969.7241743,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 536,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 985
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796531979.728677,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 273,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 1002
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796531989.769909,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 318,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 857
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796531999.832027,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 13,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 931
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532009.8963423,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 15,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 884
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532019.9606745,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 112,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 986
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532030.0309486,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 316,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 1067
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532040.0467021,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 362,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 843
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532050.0524464,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 425,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 529
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532060.0646203,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 603,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 645
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532070.0955472,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 511,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 693
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532080.099303,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 571,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 935
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532090.1042943,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 500,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 785
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532100.1143258,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 570,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 602
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532110.1185036,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 590,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 720
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532120.1206975,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 446,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 897
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532130.1247547,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 626,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 943
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532140.1331472,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 661,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 724
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532150.13695,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 900,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 693
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532160.1436994,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 843,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 883
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532170.1464677,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 759,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 1002
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532180.1485672,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 662,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 884
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532190.15605,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 657,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 893
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532200.1595564,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 624,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 790
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532210.1623967,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 730,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 811
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532220.1660495,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 662,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 993
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532230.1679816,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 631,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 970
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532240.1702259,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 664,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 986
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532250.1730485,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 669,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 994
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532260.179854,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 665,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 1010
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532270.1825175,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 658,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 1021
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532280.185119,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 621,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 1027
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532290.1885147,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 529,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 1303
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532300.2017648,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 542,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 590
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532310.2147963,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 810,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 1159
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532320.2223542,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 544,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 1195
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532330.226066,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 886,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 1074
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532340.2330399,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 514,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 1101
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532350.2347763,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 493,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 1125
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532360.2411306,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 610,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 1044
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532370.249636,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 653,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 983
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532380.2541845,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 731,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 1154
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532390.2582695,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 682,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 1038
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532400.2614157,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 611,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 468
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532410.2650764,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 571,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 965
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532420.2691264,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 653,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 904
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532430.2727208,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 678,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 910
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532440.2744222,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 675,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 916
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532450.2777753,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 569,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 831
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532460.2876844,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 536,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 761
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532470.2918043,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 620,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 558
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532480.297502,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 444,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 605
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532490.30295,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 349,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 662
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532500.3216476,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 40,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 674
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532510.3601646,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 139,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 730
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532520.404194,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 586,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 661
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532530.46569,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 445,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 749
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532540.478677,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 444,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 574
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532550.4820752,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 214,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 819
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532560.4867392,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 434,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 719
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532570.4941125,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 573,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 525
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532580.4997382,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 407,
+      "total_commit_mib": 19743,
+      "free_commit_mib": 1305
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532590.5044117,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 360,
+      "total_commit_mib": 19743,
+      "free_commit_mib": 558
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532600.508583,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 383,
+      "total_commit_mib": 20537,
+      "free_commit_mib": 2468
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532610.5157032,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 527,
+      "total_commit_mib": 20537,
+      "free_commit_mib": 2496
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532620.5231998,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 621,
+      "total_commit_mib": 20537,
+      "free_commit_mib": 2338
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532630.5348947,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 591,
+      "total_commit_mib": 20537,
+      "free_commit_mib": 2551
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532640.5441632,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 626,
+      "total_commit_mib": 20537,
+      "free_commit_mib": 2575
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532650.547035,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 648,
+      "total_commit_mib": 20537,
+      "free_commit_mib": 2516
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532660.550939,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 678,
+      "total_commit_mib": 20537,
+      "free_commit_mib": 2849
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532670.5570416,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 642,
+      "total_commit_mib": 20537,
+      "free_commit_mib": 2789
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532680.5606298,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 642,
+      "total_commit_mib": 20537,
+      "free_commit_mib": 2576
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532690.565816,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 794,
+      "total_commit_mib": 20537,
+      "free_commit_mib": 3342
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532700.5715318,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 545,
+      "total_commit_mib": 20537,
+      "free_commit_mib": 2761
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532710.5793192,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 374,
+      "total_commit_mib": 20537,
+      "free_commit_mib": 2554
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532720.590932,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 332,
+      "total_commit_mib": 20537,
+      "free_commit_mib": 3007
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532730.6186318,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 677,
+      "total_commit_mib": 20537,
+      "free_commit_mib": 3209
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532740.6217113,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 410,
+      "total_commit_mib": 20537,
+      "free_commit_mib": 3181
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532750.6262112,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 607,
+      "total_commit_mib": 20537,
+      "free_commit_mib": 3100
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532760.635162,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 615,
+      "total_commit_mib": 20537,
+      "free_commit_mib": 3069
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532770.648732,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 104,
+      "total_commit_mib": 20537,
+      "free_commit_mib": 3016
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532780.6671832,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 56,
+      "total_commit_mib": 20537,
+      "free_commit_mib": 2745
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532790.7763813,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 47,
+      "total_commit_mib": 20537,
+      "free_commit_mib": 2168
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532800.8473444,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 53,
+      "total_commit_mib": 20537,
+      "free_commit_mib": 1955
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532810.9566133,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 294,
+      "total_commit_mib": 20537,
+      "free_commit_mib": 1463
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532820.9948945,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 42,
+      "total_commit_mib": 20537,
+      "free_commit_mib": 1196
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532831.0251548,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 49,
+      "total_commit_mib": 20537,
+      "free_commit_mib": 443
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532841.048655,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 10,
+      "total_commit_mib": 21567,
+      "free_commit_mib": 1178
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532851.0687108,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 385,
+      "total_commit_mib": 21567,
+      "free_commit_mib": 2101
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532861.089151,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 430,
+      "total_commit_mib": 21567,
+      "free_commit_mib": 2090
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532871.0999663,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 7,
+      "total_commit_mib": 21567,
+      "free_commit_mib": 2246
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532881.116068,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 347,
+      "total_commit_mib": 21567,
+      "free_commit_mib": 2494
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532891.1327193,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 663,
+      "total_commit_mib": 21567,
+      "free_commit_mib": 2695
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532901.1501613,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 26,
+      "total_commit_mib": 21567,
+      "free_commit_mib": 2486
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532911.179598,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 112,
+      "total_commit_mib": 21567,
+      "free_commit_mib": 1892
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532921.2127323,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 35,
+      "total_commit_mib": 21567,
+      "free_commit_mib": 1587
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532931.379862,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 322,
+      "total_commit_mib": 21567,
+      "free_commit_mib": 2084
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532941.4067464,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 518,
+      "total_commit_mib": 21567,
+      "free_commit_mib": 2001
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532951.4194205,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 215,
+      "total_commit_mib": 21567,
+      "free_commit_mib": 2019
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532961.4316015,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 205,
+      "total_commit_mib": 21567,
+      "free_commit_mib": 1635
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532971.4627707,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 279,
+      "total_commit_mib": 21567,
+      "free_commit_mib": 1840
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532981.5315864,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 224,
+      "total_commit_mib": 21567,
+      "free_commit_mib": 1572
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796532991.6133304,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 665,
+      "total_commit_mib": 21567,
+      "free_commit_mib": 1883
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533001.6254797,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 447,
+      "total_commit_mib": 21567,
+      "free_commit_mib": 1512
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533011.637177,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 121,
+      "total_commit_mib": 21567,
+      "free_commit_mib": 1587
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533021.6718779,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 369,
+      "total_commit_mib": 21567,
+      "free_commit_mib": 1889
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533031.706223,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 74,
+      "total_commit_mib": 21567,
+      "free_commit_mib": 1718
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533041.7468047,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 622,
+      "total_commit_mib": 21567,
+      "free_commit_mib": 2035
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533051.7625945,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 1065,
+      "total_commit_mib": 21567,
+      "free_commit_mib": 2241
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533061.769128,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 587,
+      "total_commit_mib": 21567,
+      "free_commit_mib": 1799
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533071.9391413,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 4,
+      "total_commit_mib": 21567,
+      "free_commit_mib": 1670
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533082.126841,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 5,
+      "total_commit_mib": 21567,
+      "free_commit_mib": 1769
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533092.142863,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 877,
+      "total_commit_mib": 21567,
+      "free_commit_mib": 2131
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533102.1512554,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 524,
+      "total_commit_mib": 21567,
+      "free_commit_mib": 1774
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533112.1634436,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 815,
+      "total_commit_mib": 21567,
+      "free_commit_mib": 2066
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533122.1784806,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 539,
+      "total_commit_mib": 21567,
+      "free_commit_mib": 1887
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533132.1858394,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 547,
+      "total_commit_mib": 21567,
+      "free_commit_mib": 1821
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533142.2081945,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 108,
+      "total_commit_mib": 21567,
+      "free_commit_mib": 1672
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533152.2172713,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 509,
+      "total_commit_mib": 21567,
+      "free_commit_mib": 1676
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533162.2304542,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 143,
+      "total_commit_mib": 21567,
+      "free_commit_mib": 1542
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533172.2550216,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 14,
+      "total_commit_mib": 21567,
+      "free_commit_mib": 892
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533182.2838254,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 240,
+      "total_commit_mib": 21567,
+      "free_commit_mib": 1251
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533192.3272374,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 318,
+      "total_commit_mib": 21567,
+      "free_commit_mib": 1583
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533202.36031,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 149,
+      "total_commit_mib": 21567,
+      "free_commit_mib": 1278
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533212.388569,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 566,
+      "total_commit_mib": 21567,
+      "free_commit_mib": 1813
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533222.4170315,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 389,
+      "total_commit_mib": 21567,
+      "free_commit_mib": 1856
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533232.4278734,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 934,
+      "total_commit_mib": 21567,
+      "free_commit_mib": 1874
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533242.4409566,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 457,
+      "total_commit_mib": 21567,
+      "free_commit_mib": 1250
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533252.4490128,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 277,
+      "total_commit_mib": 21567,
+      "free_commit_mib": 1662
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533262.4676769,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 150,
+      "total_commit_mib": 21567,
+      "free_commit_mib": 1570
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533272.5138717,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 5,
+      "total_commit_mib": 21567,
+      "free_commit_mib": 1143
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533282.5978546,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 3,
+      "total_commit_mib": 21567,
+      "free_commit_mib": 553
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533292.6828976,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 696,
+      "total_commit_mib": 21567,
+      "free_commit_mib": 914
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533302.7806005,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 117,
+      "total_commit_mib": 21567,
+      "free_commit_mib": 397
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533312.864981,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 379,
+      "total_commit_mib": 22607,
+      "free_commit_mib": 1328
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533322.9377055,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 401,
+      "total_commit_mib": 22607,
+      "free_commit_mib": 2488
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533332.9581215,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 408,
+      "total_commit_mib": 22607,
+      "free_commit_mib": 1779
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533342.999338,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 526,
+      "total_commit_mib": 22607,
+      "free_commit_mib": 1950
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533353.0493147,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 141,
+      "total_commit_mib": 22607,
+      "free_commit_mib": 1220
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533363.0922325,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 88,
+      "total_commit_mib": 22607,
+      "free_commit_mib": 1545
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533373.1414871,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 927,
+      "total_commit_mib": 22607,
+      "free_commit_mib": 2092
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533383.160795,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 378,
+      "total_commit_mib": 22607,
+      "free_commit_mib": 2425
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533393.1820872,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 481,
+      "total_commit_mib": 22607,
+      "free_commit_mib": 2467
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533403.229967,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 853,
+      "total_commit_mib": 22607,
+      "free_commit_mib": 2695
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533413.2525544,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 11,
+      "total_commit_mib": 22607,
+      "free_commit_mib": 2281
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533423.4099462,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 791,
+      "total_commit_mib": 22607,
+      "free_commit_mib": 2434
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533433.450559,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 650,
+      "total_commit_mib": 22607,
+      "free_commit_mib": 2666
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533443.4624908,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 362,
+      "total_commit_mib": 22607,
+      "free_commit_mib": 2282
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533453.4784634,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 148,
+      "total_commit_mib": 22607,
+      "free_commit_mib": 2432
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533463.5365958,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 182,
+      "total_commit_mib": 22607,
+      "free_commit_mib": 2474
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533473.5949569,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 214,
+      "total_commit_mib": 22607,
+      "free_commit_mib": 3661
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533483.6433623,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 237,
+      "total_commit_mib": 22607,
+      "free_commit_mib": 3636
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533493.6985784,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 472,
+      "total_commit_mib": 22607,
+      "free_commit_mib": 3716
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533503.7356215,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 518,
+      "total_commit_mib": 22607,
+      "free_commit_mib": 3606
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533513.7381675,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 537,
+      "total_commit_mib": 22607,
+      "free_commit_mib": 3622
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533523.7426858,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 537,
+      "total_commit_mib": 22607,
+      "free_commit_mib": 3582
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533533.7458496,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 607,
+      "total_commit_mib": 22607,
+      "free_commit_mib": 3506
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533543.750497,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 619,
+      "total_commit_mib": 22607,
+      "free_commit_mib": 3473
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533553.7667143,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 284,
+      "total_commit_mib": 22607,
+      "free_commit_mib": 3472
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533563.8102918,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 507,
+      "total_commit_mib": 22607,
+      "free_commit_mib": 3015
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533573.8226397,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 453,
+      "total_commit_mib": 22607,
+      "free_commit_mib": 2623
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533583.856068,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 329,
+      "total_commit_mib": 22607,
+      "free_commit_mib": 2592
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533593.869229,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 731,
+      "total_commit_mib": 22607,
+      "free_commit_mib": 2449
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533603.8732526,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 625,
+      "total_commit_mib": 22607,
+      "free_commit_mib": 2570
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533613.8793268,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 961,
+      "total_commit_mib": 22607,
+      "free_commit_mib": 2519
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533623.8841789,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 650,
+      "total_commit_mib": 22607,
+      "free_commit_mib": 3370
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533633.8919618,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 623,
+      "total_commit_mib": 22607,
+      "free_commit_mib": 3349
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533643.8951066,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 625,
+      "total_commit_mib": 22607,
+      "free_commit_mib": 3332
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533653.9021094,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 632,
+      "total_commit_mib": 22607,
+      "free_commit_mib": 4834
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533663.9067593,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 910,
+      "total_commit_mib": 22606,
+      "free_commit_mib": 4926
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533673.9149458,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 740,
+      "total_commit_mib": 22606,
+      "free_commit_mib": 4925
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533683.921533,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 628,
+      "total_commit_mib": 22606,
+      "free_commit_mib": 4590
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533693.9466496,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 620,
+      "total_commit_mib": 22606,
+      "free_commit_mib": 4897
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533703.9511445,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 632,
+      "total_commit_mib": 22606,
+      "free_commit_mib": 5010
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533713.9551992,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 632,
+      "total_commit_mib": 22606,
+      "free_commit_mib": 5118
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533723.9608104,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 641,
+      "total_commit_mib": 22606,
+      "free_commit_mib": 4615
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533733.9660869,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 665,
+      "total_commit_mib": 22606,
+      "free_commit_mib": 4947
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533743.9730098,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 813,
+      "total_commit_mib": 22606,
+      "free_commit_mib": 5431
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533753.976951,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 657,
+      "total_commit_mib": 22606,
+      "free_commit_mib": 5495
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533763.9809964,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 654,
+      "total_commit_mib": 22606,
+      "free_commit_mib": 5558
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533773.9864304,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 631,
+      "total_commit_mib": 22606,
+      "free_commit_mib": 5610
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533783.990179,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 616,
+      "total_commit_mib": 22606,
+      "free_commit_mib": 5481
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533793.992411,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 624,
+      "total_commit_mib": 22606,
+      "free_commit_mib": 4878
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533803.9948912,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 655,
+      "total_commit_mib": 22606,
+      "free_commit_mib": 4331
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533814.0019832,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 1220,
+      "total_commit_mib": 22606,
+      "free_commit_mib": 4915
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533824.0061615,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 781,
+      "total_commit_mib": 22606,
+      "free_commit_mib": 4544
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533834.0104735,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 966,
+      "total_commit_mib": 22606,
+      "free_commit_mib": 4549
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533844.018334,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 632,
+      "total_commit_mib": 22606,
+      "free_commit_mib": 4424
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533854.02779,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 609,
+      "total_commit_mib": 22606,
+      "free_commit_mib": 4007
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533864.0363917,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 1052,
+      "total_commit_mib": 22606,
+      "free_commit_mib": 4839
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533874.0471342,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 379,
+      "total_commit_mib": 22606,
+      "free_commit_mib": 4132
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533884.0769186,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 43,
+      "total_commit_mib": 22606,
+      "free_commit_mib": 4124
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533894.1209052,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 483,
+      "total_commit_mib": 22606,
+      "free_commit_mib": 3737
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533904.1461205,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 449,
+      "total_commit_mib": 22606,
+      "free_commit_mib": 3599
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533914.204195,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 4,
+      "total_commit_mib": 22606,
+      "free_commit_mib": 3156
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533924.2981637,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 262,
+      "total_commit_mib": 22606,
+      "free_commit_mib": 3753
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533934.3473833,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 747,
+      "total_commit_mib": 22606,
+      "free_commit_mib": 4754
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533944.359106,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 347,
+      "total_commit_mib": 22606,
+      "free_commit_mib": 4443
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533954.3721323,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 432,
+      "total_commit_mib": 22606,
+      "free_commit_mib": 4303
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533964.384988,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 720,
+      "total_commit_mib": 22606,
+      "free_commit_mib": 5476
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533974.3897476,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 496,
+      "total_commit_mib": 22606,
+      "free_commit_mib": 5364
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533984.3932297,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 515,
+      "total_commit_mib": 22606,
+      "free_commit_mib": 4748
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796533994.3993742,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 611,
+      "total_commit_mib": 22606,
+      "free_commit_mib": 4727
+    },
+    {
+      "stage": "runtime validation",
+      "time": 1796534004.421002,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 253,
+      "total_commit_mib": 22606,
+      "free_commit_mib": 4571
+    },
+    {
+      "stage": "helper closed",
+      "time": 1796534004.8114307,
+      "total_physical_mib": 5989,
+      "free_physical_mib": 104,
+      "total_commit_mib": 22606,
+      "free_commit_mib": 4434
+    }
+  ],
+  "guest_exit_code": 0
+}

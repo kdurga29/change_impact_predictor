@@ -1,0 +1,57 @@
+{
+  "counts": {
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "passed": 6,
+  "model": "qwen2.5-coder:1.5b-instruct-q4_K_M",
+  "scope": "Six formerly skipped live tests, separate sequential processes, actual Redis/Ollama/pinned Docker. Not a full-suite rerun or an accuracy benchmark.",
+  "batches": [
+    {
+      "file": "final-live-redis.xml",
+      "counts": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "final-live-docker.xml",
+      "counts": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "final-live-agent-default.xml",
+      "counts": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "final-live-patch-default.xml",
+      "counts": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    }
+  ],
+  "test_cases": [
+    "tests.test_redis_runtime::test_actual_redis_shared_rate_limit_and_ttl",
+    "tests.test_durable_worker::test_expired_lease_is_recovered_and_old_result_is_fenced",
+    "tests.test_durable_worker::test_real_worker_recovers_lost_dispatch_and_persists_result",
+    "tests.test_runtime_integrations::test_actual_isolated_differential_verification",
+    "tests.test_runtime_integrations::test_actual_agentic_inference_uses_tools_and_citations",
+    "tests.test_runtime_integrations::test_actual_authenticated_generated_patch_approval_and_tests"
+  ]
+}

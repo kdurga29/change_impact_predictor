@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="8" time="90.381" timestamp="2026-12-06T12:06:56.788486+05:30" hostname="Durga"><testcase classname="tests.test_postgres" name="test_postgresql_migration_and_project_workflow" time="2.830" /><testcase classname="tests.test_postgres" name="test_postgresql_migration_is_idempotent" time="0.648" /><testcase classname="tests.test_postgres_security" name="test_real_role_separation_migrations_and_scram_authentication" time="2.153" /><testcase classname="tests.test_postgres_security" name="test_runtime_account_login_persistence_and_restore" time="3.325" /><testcase classname="tests.test_postgres_security" name="test_actual_restricted_production_startup_and_secure_auth" time="4.165" /><testcase classname="tests.test_postgres_workers" name="test_two_actual_postgres_supervisors_coordinate_without_duplicate_execution" time="13.399" /><testcase classname="tests.test_postgres_workers" name="test_real_supervisor_hard_deadline_fences_a_blocked_child" time="8.089" /><testcase classname="tests.test_postgres_workers" name="test_isolated_redis_daemon_restart_recovers_postgres_outbox_and_cancellation" time="39.579"><failure message="redis.exceptions.TimeoutError: Timeout connecting to server">self = &lt;redis.connection.Connection(host=127.0.0.1,port=51149,db=0)&gt;
+check_health = False, retry_socket_connect = True
+
+    def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self._sock:
+            return
+        try:
+            if retry_socket_connect:
+&gt;               sock = self.retry.call_with_retry(
+                    lambda: self._connect(), lambda error: self.disconnect(error)
+                )
+
+.venv\Lib\site-packages\redis\connection.py:389: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\redis\retry.py:110: in call_with_retry
+    raise error
+.venv\Lib\site-packages\redis\retry.py:105: in call_with_retry
+    return do()
+           ^^^^
+.venv\Lib\site-packages\redis\connection.py:390: in &lt;lambda&gt;
+    lambda: self._connect(), lambda error: self.disconnect(error)
+            ^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\redis\connection.py:803: in _connect
+    raise err
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;redis.connection.Connection(host=127.0.0.1,port=51149,db=0)&gt;
+
+    def _connect(self):
+        "Create a TCP socket connection"
+        # we want to mimic what socket.create_connection does to support
+        # ipv4/ipv6, but we want to set options prior to calling
+        # socket.connect()
+        err = None
+        for res in socket.getaddrinfo(
+            self.host, self.port, self.socket_type, socket.SOCK_STREAM
+        ):
+            family, socktype, proto, canonname, socket_address = res
+            sock = None
+            try:
+                sock = socket.socket(family, socktype, proto)
+                # TCP_NODELAY
+                sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+    
+                # TCP_KEEPALIVE
+                if self.socket_keepalive:
+                    sock.setsockopt(socket.SOL_SOCKET, socket.SO_KEEPALIVE, 1)
+                    for k, v in self.socket_keepalive_options.items():
+                        sock.setsockopt(socket.IPPROTO_TCP, k, v)
+    
+                # set the socket_connect_timeout before we connect
+                sock.settimeout(self.socket_connect_timeout)
+    
+                # connect
+&gt;               sock.connect(socket_address)
+E               TimeoutError: timed out
+
+.venv\Lib\site-packages\redis\connection.py:787: TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+postgres_client = &lt;starlette.testclient.TestClient object at 0x0000022188D0F570&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x0000022188DA2120&gt;
+tmp_path = WindowsPath('C:/Users/dmbbs/AppData/Local/Temp/vscode-agent-codex-sandbox-wAS69D/pytest-of-dmbbs/pytest-52/test_isolated_redis_daemon_res0')
+
+    def test_isolated_redis_daemon_restart_recovers_postgres_outbox_and_cancellation(postgres_client,monkeypatch,tmp_path):
+        if os.getenv('CODEPULSE_TEST_REDIS_RESTART')!='1':pytest.skip('Explicit isolated daemon restart acceptance is not enabled.')
+        import redis
+        directory=Path(tempfile.mkdtemp(prefix='redis-restart-',dir=Path.cwd()/'.codepulse'))
+        with socket.socket() as s:s.bind(('127.0.0.1',0));port=s.getsockname()[1]
+        if os.name=='nt':
+            from codepulse.sandbox import wsl_mount_path
+            arguments=['wsl.exe','-d','Ubuntu','--','redis-server','--dir',wsl_mount_path(directory)]
+        else:arguments=['redis-server','--dir',str(directory)]
+        arguments+=['--bind','127.0.0.1','--port',str(port),'--appendonly','yes','--appendfsync','always','--maxmemory','32mb','--maxmemory-policy','noeviction','--save','']
+        client=redis.Redis(host='127.0.0.1',port=port,socket_timeout=2,socket_connect_timeout=2,decode_responses=True)
+        enable(monkeypatch,f'redis://127.0.0.1:{port}/0')
+        process=None
+        def start():
+            p=subprocess.Popen(arguments,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+            deadline=time.monotonic()+25
+            while time.monotonic()&lt;deadline:
+                try:
+                    if client.ping():return p
+                except redis.RedisError:pass
+                if p.poll() is not None:raise AssertionError('Owned Redis daemon could not start')
+                time.sleep(.15)
+            p.terminate();p.wait(timeout=5);raise AssertionError('Owned Redis daemon startup timed out')
+        def stop(p):
+            # Only this random port and exact project-owned directory are eligible.
+            actual=client.config_get('dir')['dir']
+            assert actual.endswith(directory.name)
+            client.shutdown(save=True);p.wait(timeout=10)
+        try:
+            process=start();client.set('audit-aof-proof','preserved',ex=90)
+            owner,project,snapshot=source_job()
+            key=worker.enqueue(owner.id,project.id,'investigation',{'snapshot_id':snapshot.id,'question':'f'},60)
+            client.zrem(worker.prefix()+'ready',key)
+&gt;           stop(process);process=None;process=start()
+            ^^^^^^^^^^^^^
+
+tests\test_postgres_workers.py:122: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_postgres_workers.py:116: in stop
+    client.shutdown(save=True);p.wait(timeout=10)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\redis\commands\core.py:1287: in shutdown
+    self.execute_command(*args, **kwargs)
+.venv\Lib\site-packages\redis\client.py:621: in execute_command
+    return self._execute_command(*args, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\redis\client.py:632: in _execute_command
+    return conn.retry.call_with_retry(
+.venv\Lib\site-packages\redis\retry.py:110: in call_with_retry
+    raise error
+.venv\Lib\site-packages\redis\retry.py:105: in call_with_retry
+    return do()
+           ^^^^
+.venv\Lib\site-packages\redis\client.py:633: in &lt;lambda&gt;
+    lambda: self._send_command_parse_response(
+.venv\Lib\site-packages\redis\client.py:603: in _send_command_parse_response
+    conn.send_command(*args, **options)
+.venv\Lib\site-packages\redis\connection.py:614: in send_command
+    self.send_packed_command(
+.venv\Lib\site-packages\redis\connection.py:584: in send_packed_command
+    self.connect_check_health(check_health=False)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;redis.connection.Connection(host=127.0.0.1,port=51149,db=0)&gt;
+check_health = False, retry_socket_connect = True
+
+    def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self._sock:
+            return
+        try:
+            if retry_socket_connect:
+                sock = self.retry.call_with_retry(
+                    lambda: self._connect(), lambda error: self.disconnect(error)
+                )
+            else:
+                sock = self._connect()
+        except socket.timeout:
+&gt;           raise TimeoutError("Timeout connecting to server")
+E           redis.exceptions.TimeoutError: Timeout connecting to server
+
+.venv\Lib\site-packages\redis\connection.py:395: TimeoutError</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,309 @@
+{
+  "started_at": 1796529016.7267087,
+  "batches": [
+    {
+      "file": "tests/test_api.py",
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 570,
+        "total_commit_mib": 15995,
+        "free_commit_mib": 2360
+      },
+      "status": "passed",
+      "exit_code": 0,
+      "duration_seconds": 35.13,
+      "output": ".....                                                                    [100%]\n5 passed in 32.76s\n"
+    },
+    {
+      "file": "tests/test_benchmark_audit.py",
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 686,
+        "total_commit_mib": 15995,
+        "free_commit_mib": 2026
+      },
+      "status": "passed",
+      "exit_code": 0,
+      "duration_seconds": 7.83,
+      "output": ".                                                                        [100%]\n1 passed in 6.27s\n"
+    },
+    {
+      "file": "tests/test_candidate_edits.py",
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 724,
+        "total_commit_mib": 15995,
+        "free_commit_mib": 2172
+      },
+      "status": "passed",
+      "exit_code": 0,
+      "duration_seconds": 10.64,
+      "output": "...                                                                      [100%]\n3 passed in 8.68s\n"
+    },
+    {
+      "file": "tests/test_durable_worker.py",
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 672,
+        "total_commit_mib": 15995,
+        "free_commit_mib": 1981
+      },
+      "status": "passed",
+      "exit_code": 0,
+      "duration_seconds": 3.38,
+      "output": "ss                                                                       [100%]\n2 skipped in 1.35s\n"
+    },
+    {
+      "file": "tests/test_engine.py",
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 668,
+        "total_commit_mib": 15995,
+        "free_commit_mib": 2035
+      },
+      "status": "passed",
+      "exit_code": 0,
+      "duration_seconds": 20.97,
+      "output": ".........                                                                [100%]\n9 passed in 18.39s\n"
+    },
+    {
+      "file": "tests/test_evaluation.py",
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 656,
+        "total_commit_mib": 15995,
+        "free_commit_mib": 1900
+      },
+      "status": "passed",
+      "exit_code": 0,
+      "duration_seconds": 20.86,
+      "output": "........                                                                 [100%]\n8 passed in 17.66s\n"
+    },
+    {
+      "file": "tests/test_gnn.py",
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 797,
+        "total_commit_mib": 15995,
+        "free_commit_mib": 1827
+      },
+      "status": "blocked",
+      "reason": "Less than 2048 MiB system commit headroom for native ML."
+    },
+    {
+      "file": "tests/test_integrations.py",
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 797,
+        "total_commit_mib": 15995,
+        "free_commit_mib": 1826
+      },
+      "status": "passed",
+      "exit_code": 0,
+      "duration_seconds": 13.33,
+      "output": "...                                                                      [100%]\n3 passed in 10.55s\n"
+    },
+    {
+      "file": "tests/test_investigation_lifecycle.py",
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 789,
+        "total_commit_mib": 15995,
+        "free_commit_mib": 1560
+      },
+      "status": "passed",
+      "exit_code": 0,
+      "duration_seconds": 11.73,
+      "output": "....                                                                     [100%]\n4 passed in 9.42s\n"
+    },
+    {
+      "file": "tests/test_mcp.py",
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 715,
+        "total_commit_mib": 15995,
+        "free_commit_mib": 1404
+      },
+      "status": "passed",
+      "exit_code": 0,
+      "duration_seconds": 15.88,
+      "output": ".                                                                        [100%]\n1 passed in 14.13s\n"
+    },
+    {
+      "file": "tests/test_platform.py",
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 635,
+        "total_commit_mib": 15995,
+        "free_commit_mib": 1367
+      },
+      "status": "passed",
+      "exit_code": 0,
+      "duration_seconds": 16.6,
+      "output": "...........................                                              [100%]\n27 passed in 13.97s\n"
+    },
+    {
+      "file": "tests/test_postgres.py",
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 724,
+        "total_commit_mib": 15995,
+        "free_commit_mib": 1871
+      },
+      "status": "passed",
+      "exit_code": 0,
+      "duration_seconds": 8.11,
+      "output": "ss                                                                       [100%]\n2 skipped in 6.23s\n"
+    },
+    {
+      "file": "tests/test_process_limits.py",
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 749,
+        "total_commit_mib": 15995,
+        "free_commit_mib": 1988
+      },
+      "status": "passed",
+      "exit_code": 0,
+      "duration_seconds": 2.95,
+      "output": "..                                                                       [100%]\n2 passed in 2.03s\n"
+    },
+    {
+      "file": "tests/test_production_configuration.py",
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 408,
+        "total_commit_mib": 15995,
+        "free_commit_mib": 1997
+      },
+      "status": "passed",
+      "exit_code": 0,
+      "duration_seconds": 18.44,
+      "output": "..........                                                               [100%]\n10 passed in 14.63s\n"
+    },
+    {
+      "file": "tests/test_redis_runtime.py",
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 723,
+        "total_commit_mib": 15995,
+        "free_commit_mib": 1466
+      },
+      "status": "passed",
+      "exit_code": 0,
+      "duration_seconds": 2.14,
+      "output": "s                                                                        [100%]\n1 skipped in 0.84s\n"
+    },
+    {
+      "file": "tests/test_release_grounding.py",
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 626,
+        "total_commit_mib": 15995,
+        "free_commit_mib": 1489
+      },
+      "status": "passed",
+      "exit_code": 0,
+      "duration_seconds": 6.58,
+      "output": ".......                                                                  [100%]\n7 passed in 4.81s\n"
+    },
+    {
+      "file": "tests/test_resolution.py",
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 928,
+        "total_commit_mib": 15995,
+        "free_commit_mib": 1693
+      },
+      "status": "passed",
+      "exit_code": 0,
+      "duration_seconds": 3.63,
+      "output": "........                                                                 [100%]\n8 passed in 2.64s\n"
+    },
+    {
+      "file": "tests/test_runtime_integrations.py",
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 849,
+        "total_commit_mib": 15995,
+        "free_commit_mib": 1693
+      },
+      "status": "passed",
+      "exit_code": 0,
+      "duration_seconds": 3.43,
+      "output": "sss                                                                      [100%]\n3 skipped in 2.26s\n"
+    },
+    {
+      "file": "tests/test_sandbox.py",
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 556,
+        "total_commit_mib": 15995,
+        "free_commit_mib": 1580
+      },
+      "status": "passed",
+      "exit_code": 0,
+      "duration_seconds": 4.64,
+      "output": "......                                                                   [100%]\n6 passed in 0.87s\n"
+    },
+    {
+      "file": "tests/test_semantic_runtime.py",
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 489,
+        "total_commit_mib": 15995,
+        "free_commit_mib": 1564
+      },
+      "status": "blocked",
+      "reason": "Less than 2048 MiB system commit headroom for native ML."
+    },
+    {
+      "file": "tests/test_vector_store.py",
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 489,
+        "total_commit_mib": 15995,
+        "free_commit_mib": 1565
+      },
+      "status": "passed",
+      "exit_code": 0,
+      "duration_seconds": 5.37,
+      "output": "..                                                                       [100%]\n2 passed in 1.26s\n"
+    },
+    {
+      "file": "tests/test_worker_sql_contracts.py",
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 740,
+        "total_commit_mib": 15995,
+        "free_commit_mib": 1893
+      },
+      "status": "passed",
+      "exit_code": 0,
+      "duration_seconds": 10.5,
+      "output": "..                                                                       [100%]\n2 passed in 8.35s\n"
+    },
+    {
+      "file": "tests/test_workflow_controls.py",
+      "memory_before": {
+        "total_physical_mib": 5989,
+        "free_physical_mib": 787,
+        "total_commit_mib": 15995,
+        "free_commit_mib": 2135
+      },
+      "status": "passed",
+      "exit_code": 0,
+      "duration_seconds": 5.6,
+      "output": ".....                                                                    [100%]\n5 passed in 4.21s\n"
+    }
+  ],
+  "counts": {
+    "tests": 111,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 8
+  },
+  "scope": "Every tests/test_*.py file, one process at a time; existing opt-in guards preserved.",
+  "finished_at": 1796529245.454456,
+  "complete": false
+}

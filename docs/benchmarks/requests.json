@@ -1,0 +1,20 @@
+{
+  "repository": "https://github.com/psf/requests",
+  "revision": "v2.32.3",
+  "archive_sha256": "ce709c9c71109afc6d0308b3975dab231c03fb414ac572bcbd55e40909f0a2b3",
+  "scope": "Actual static-analysis measurement; no regression ground truth or test execution",
+  "source_files": 36,
+  "source_bytes": 376403,
+  "functions": 667,
+  "resolved_edges": 209,
+  "unresolved_calls": 2181,
+  "selected_function": "tests.testserver.server.consume_socket_content",
+  "affected_functions": 15,
+  "discovered_tests": 333,
+  "linked_tests": 0,
+  "elapsed_seconds": 4.516600100003416,
+  "python_peak_bytes": 13032616,
+  "warnings": [],
+  "accuracy_metrics": null,
+  "limitation": "No observed regressions; precision, recall, F1 and savings cannot be inferred. Python allocation peak excludes native allocations."
+}

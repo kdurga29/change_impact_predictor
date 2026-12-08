@@ -1,0 +1,22 @@
+{
+  "accepted": true,
+  "candidate": {
+    "corrected": "def total(a, b):\n    return a + b\n",
+    "explanation": "The original function `total` subtracts two numbers, but the test expects addition. The change from subtraction to addition preserves the expected outcome.",
+    "generation": {
+      "model": "qwen2.5-coder:1.5b-instruct-q4_K_M",
+      "provider": "ollama",
+      "elapsed_seconds": 66.364,
+      "verified": false,
+      "generated_tokens": 71,
+      "prompt_tokens": 431,
+      "load_seconds": 31.063460714,
+      "generation_seconds": 16.016571,
+      "prompt_seconds": 14.450289,
+      "first_token_seconds": 49.112,
+      "completion": "complete"
+    },
+    "experimental": true,
+    "verified": false
+  }
+}

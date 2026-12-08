@@ -1,0 +1,604 @@
+{
+  "dataset_sha256": "040c0e8a176c50053cfc7c6e0a019b2cf0ef2a1fde0c568bae84de5d97ebb02a",
+  "conventional": {
+    "seed": 42,
+    "split": "repository",
+    "rows": 191,
+    "repositories": 3,
+    "partition_rows": {
+      "train": 116,
+      "validation": 60,
+      "test": 15
+    },
+    "partitions": {
+      "train": [
+        "tqdm/tqdm:127af5caf19e7d29c346f5ca8a9c7ef3004b664b..bef86db56654d271838b145ad77f7040a73a7b4d",
+        "tqdm/tqdm:73962a47026dd980ac0758820efc9c41cbf938e0..c2599e3cd6087429f48bae34347ec5d2473c8392",
+        "tqdm/tqdm:c0dcf39b046d1b4ff6de14ac99ad9a1b10487512..8cc777fe8401a05d07f2c97e65d15e4460feab88"
+      ],
+      "validation": [
+        "cool-RR/PySnooper:56f22f8ffe1c6b2be4d2cf3ad1987fdb66113da2..e21a31162f4c54be693d8ca8260e42393b39abd3",
+        "cool-RR/PySnooper:814abc34a098c1b98cb327105ac396f985d2413e..e21a31162f4c54be693d8ca8260e42393b39abd3"
+      ],
+      "test": [
+        "cookiecutter/cookiecutter:7129d474206761a6156925db78eee4b62a0e3944..5c282f020a8db7e5e7c4e7b51b010556ca31fb7f",
+        "cookiecutter/cookiecutter:7f6804c4953a18386809f11faf4d86898570debc..c15633745df6abdb24e02746b82aadb20b8cdf8c",
+        "cookiecutter/cookiecutter:90434ff4ea4477941444f1e83313beb414838535..d7e7b28811e474e14d1bed747115e47dcdd15ba3"
+      ]
+    },
+    "models": {
+      "static_distance": {
+        "precision": 0.09090909090909091,
+        "recall": 1.0,
+        "f1": 0.16666666666666666,
+        "average_precision": 0.09090909090909091,
+        "mean_failing_change_average_precision": 0.16666666666666666,
+        "false_negatives": 0,
+        "brier_score": 0.18333333333333332,
+        "decision_threshold": 0.5,
+        "half_budget_failure_recall": 1.0,
+        "half_budget_selected": 8,
+        "tests_total": 15,
+        "observed_duration_savings": 0.4696969696969697
+      },
+      "logistic": {
+        "precision": 0.09090909090909091,
+        "recall": 1.0,
+        "f1": 0.16666666666666666,
+        "average_precision": 0.16666666666666666,
+        "mean_failing_change_average_precision": 0.16666666666666666,
+        "false_negatives": 0,
+        "brier_score": 0.2625366824025379,
+        "decision_threshold": 0.05,
+        "half_budget_failure_recall": 1.0,
+        "half_budget_selected": 8,
+        "tests_total": 15,
+        "observed_duration_savings": 0.4696969696969697
+      },
+      "gradient_boosting": {
+        "precision": 0.09090909090909091,
+        "recall": 1.0,
+        "f1": 0.16666666666666666,
+        "average_precision": 0.09090909090909091,
+        "mean_failing_change_average_precision": 0.16666666666666666,
+        "false_negatives": 0,
+        "brier_score": 0.20618910300674947,
+        "decision_threshold": 0.05,
+        "half_budget_failure_recall": 1.0,
+        "half_budget_selected": 8,
+        "tests_total": 15,
+        "observed_duration_savings": 0.4696969696969697
+      },
+      "xgboost": {
+        "precision": 0.09090909090909091,
+        "recall": 1.0,
+        "f1": 0.16666666666666666,
+        "average_precision": 0.16666666666666666,
+        "mean_failing_change_average_precision": 0.16666666666666666,
+        "false_negatives": 0,
+        "brier_score": 0.16616939008235931,
+        "decision_threshold": 0.39999999999999997,
+        "half_budget_failure_recall": 1.0,
+        "half_budget_selected": 8,
+        "tests_total": 15,
+        "observed_duration_savings": 0.4696969696969697
+      }
+    },
+    "elapsed_seconds": 2.2391224000020884,
+    "python_peak_bytes": 1779320,
+    "limitations": [
+      "Python allocation peak excludes native ML allocations.",
+      "Scores are not calibrated probabilities; Brier score is diagnostic only.",
+      "Test execution savings use supplied measured durations; shared setup cost is not modeled."
+    ]
+  },
+  "gnn": {
+    "sage": {
+      "architecture": "sage",
+      "seed": 42,
+      "epochs": 80,
+      "validation_ap": 0.45276292335115864,
+      "test_average_precision": 0.25,
+      "test_labels": 15,
+      "split": "repository",
+      "metrics": {
+        "precision": 0.09090909090909091,
+        "recall": 1.0,
+        "f1": 0.16666666666666666,
+        "average_precision": 0.25,
+        "mean_failing_change_average_precision": 0.25,
+        "false_negatives": 0,
+        "brier_score": 0.3210313395644114,
+        "decision_threshold": 0.35,
+        "half_budget_failure_recall": 1.0,
+        "half_budget_selected": 8,
+        "tests_total": 15,
+        "observed_duration_savings": 0.5530303030303031
+      },
+      "partitions": {
+        "train": [
+          "tqdm/tqdm:127af5caf19e7d29c346f5ca8a9c7ef3004b664b..bef86db56654d271838b145ad77f7040a73a7b4d",
+          "tqdm/tqdm:73962a47026dd980ac0758820efc9c41cbf938e0..c2599e3cd6087429f48bae34347ec5d2473c8392",
+          "tqdm/tqdm:c0dcf39b046d1b4ff6de14ac99ad9a1b10487512..8cc777fe8401a05d07f2c97e65d15e4460feab88"
+        ],
+        "validation": [
+          "cool-RR/PySnooper:56f22f8ffe1c6b2be4d2cf3ad1987fdb66113da2..e21a31162f4c54be693d8ca8260e42393b39abd3",
+          "cool-RR/PySnooper:814abc34a098c1b98cb327105ac396f985d2413e..e21a31162f4c54be693d8ca8260e42393b39abd3"
+        ],
+        "test": [
+          "cookiecutter/cookiecutter:7129d474206761a6156925db78eee4b62a0e3944..5c282f020a8db7e5e7c4e7b51b010556ca31fb7f",
+          "cookiecutter/cookiecutter:7f6804c4953a18386809f11faf4d86898570debc..c15633745df6abdb24e02746b82aadb20b8cdf8c",
+          "cookiecutter/cookiecutter:90434ff4ea4477941444f1e83313beb414838535..d7e7b28811e474e14d1bed747115e47dcdd15ba3"
+        ]
+      },
+      "manifest_sha256": "720377ffe64312821315a0f72a606af08aca9175e15566e1c2f73e6105544eb7",
+      "dataset_sha256": "040c0e8a176c50053cfc7c6e0a019b2cf0ef2a1fde0c568bae84de5d97ebb02a",
+      "checkpoint_sha256": "66a66b35aef3254d866d369705a2010e328e829578f53aaf89118fefcde5f418",
+      "torch_version": "2.15.0+cpu",
+      "elapsed_seconds": 1.6093243000213988,
+      "predictions": [
+        {
+          "repository": "cookiecutter/cookiecutter",
+          "change_id": "7f6804c4953a18386809f11faf4d86898570debc..c15633745df6abdb24e02746b82aadb20b8cdf8c",
+          "test_id": "tests.test_generate_context.test_apply_overwrites_does_include_unused_variables",
+          "duration_seconds": 0.002,
+          "failed": 0,
+          "score": 0.029223574325442314
+        },
+        {
+          "repository": "cookiecutter/cookiecutter",
+          "change_id": "7f6804c4953a18386809f11faf4d86898570debc..c15633745df6abdb24e02746b82aadb20b8cdf8c",
+          "test_id": "tests.test_generate_context.test_apply_overwrites_does_not_modify_choices_for_invalid_overwrite",
+          "duration_seconds": 0.002,
+          "failed": 0,
+          "score": 0.029223574325442314
+        },
+        {
+          "repository": "cookiecutter/cookiecutter",
+          "change_id": "7f6804c4953a18386809f11faf4d86898570debc..c15633745df6abdb24e02746b82aadb20b8cdf8c",
+          "test_id": "tests.test_generate_context.test_apply_overwrites_sets_default_for_choice_variable",
+          "duration_seconds": 0.001,
+          "failed": 0,
+          "score": 0.029223574325442314
+        },
+        {
+          "repository": "cookiecutter/cookiecutter",
+          "change_id": "7f6804c4953a18386809f11faf4d86898570debc..c15633745df6abdb24e02746b82aadb20b8cdf8c",
+          "test_id": "tests.test_generate_context.test_apply_overwrites_sets_non_list_value",
+          "duration_seconds": 0.002,
+          "failed": 0,
+          "score": 0.029223574325442314
+        },
+        {
+          "repository": "cookiecutter/cookiecutter",
+          "change_id": "7f6804c4953a18386809f11faf4d86898570debc..c15633745df6abdb24e02746b82aadb20b8cdf8c",
+          "test_id": "tests.test_generate_context.test_default_context_replacement_in_generate_context",
+          "duration_seconds": 0.003,
+          "failed": 0,
+          "score": 0.6209080219268799
+        },
+        {
+          "repository": "cookiecutter/cookiecutter",
+          "change_id": "7f6804c4953a18386809f11faf4d86898570debc..c15633745df6abdb24e02746b82aadb20b8cdf8c",
+          "test_id": "tests.test_generate_context.test_generate_context",
+          "duration_seconds": 0.019,
+          "failed": 0,
+          "score": 0.6209080219268799
+        },
+        {
+          "repository": "cookiecutter/cookiecutter",
+          "change_id": "7f6804c4953a18386809f11faf4d86898570debc..c15633745df6abdb24e02746b82aadb20b8cdf8c",
+          "test_id": "tests.test_generate_context.test_generate_context_decodes_non_ascii_chars",
+          "duration_seconds": 0.003,
+          "failed": 0,
+          "score": 0.6209080219268799
+        },
+        {
+          "repository": "cookiecutter/cookiecutter",
+          "change_id": "7f6804c4953a18386809f11faf4d86898570debc..c15633745df6abdb24e02746b82aadb20b8cdf8c",
+          "test_id": "tests.test_generate_context.test_generate_context_with_json_decoding_error",
+          "duration_seconds": 0.005,
+          "failed": 0,
+          "score": 0.6209080219268799
+        },
+        {
+          "repository": "cookiecutter/cookiecutter",
+          "change_id": "90434ff4ea4477941444f1e83313beb414838535..d7e7b28811e474e14d1bed747115e47dcdd15ba3",
+          "test_id": "tests.test_hooks.TestExternalHooks.test_run_failing_hook",
+          "duration_seconds": 0.013,
+          "failed": 0,
+          "score": 0.7539780735969543
+        },
+        {
+          "repository": "cookiecutter/cookiecutter",
+          "change_id": "90434ff4ea4477941444f1e83313beb414838535..d7e7b28811e474e14d1bed747115e47dcdd15ba3",
+          "test_id": "tests.test_hooks.TestFindHooks.test_find_hook",
+          "duration_seconds": 0.025,
+          "failed": 1,
+          "score": 0.7634482383728027
+        },
+        {
+          "repository": "cookiecutter/cookiecutter",
+          "change_id": "90434ff4ea4477941444f1e83313beb414838535..d7e7b28811e474e14d1bed747115e47dcdd15ba3",
+          "test_id": "tests.test_hooks.TestFindHooks.test_hook_not_found",
+          "duration_seconds": 0.001,
+          "failed": 0,
+          "score": 0.7634482383728027
+        },
+        {
+          "repository": "cookiecutter/cookiecutter",
+          "change_id": "90434ff4ea4477941444f1e83313beb414838535..d7e7b28811e474e14d1bed747115e47dcdd15ba3",
+          "test_id": "tests.test_hooks.TestFindHooks.test_no_hooks",
+          "duration_seconds": 0.002,
+          "failed": 0,
+          "score": 0.7634482383728027
+        },
+        {
+          "repository": "cookiecutter/cookiecutter",
+          "change_id": "90434ff4ea4477941444f1e83313beb414838535..d7e7b28811e474e14d1bed747115e47dcdd15ba3",
+          "test_id": "tests.test_hooks.TestFindHooks.test_unknown_hooks_dir",
+          "duration_seconds": 0.001,
+          "failed": 0,
+          "score": 0.7634482383728027
+        },
+        {
+          "repository": "cookiecutter/cookiecutter",
+          "change_id": "90434ff4ea4477941444f1e83313beb414838535..d7e7b28811e474e14d1bed747115e47dcdd15ba3",
+          "test_id": "tests.test_hooks.test_ignore_hook_backup_files",
+          "duration_seconds": 0.052,
+          "failed": 0,
+          "score": 0.7091031670570374
+        },
+        {
+          "repository": "cookiecutter/cookiecutter",
+          "change_id": "7129d474206761a6156925db78eee4b62a0e3944..5c282f020a8db7e5e7c4e7b51b010556ca31fb7f",
+          "test_id": "tests.test_read_user_choice.test_raise_if_options_is_not_a_non_empty_list",
+          "duration_seconds": 0.001,
+          "failed": 0,
+          "score": 0.6277900338172913
+        }
+      ],
+      "production_enabled": false,
+      "limitation": "Experimental uncalibrated scores; compare identical test partitions to static and conventional ML baselines."
+    },
+    "gat": {
+      "architecture": "gat",
+      "seed": 42,
+      "epochs": 80,
+      "validation_ap": 0.4935897435897436,
+      "test_average_precision": 0.1,
+      "test_labels": 15,
+      "split": "repository",
+      "metrics": {
+        "precision": 0.09090909090909091,
+        "recall": 1.0,
+        "f1": 0.16666666666666666,
+        "average_precision": 0.1,
+        "mean_failing_change_average_precision": 0.2,
+        "false_negatives": 0,
+        "brier_score": 0.18580680129500635,
+        "decision_threshold": 0.3,
+        "half_budget_failure_recall": 1.0,
+        "half_budget_selected": 8,
+        "tests_total": 15,
+        "observed_duration_savings": 0.1742424242424243
+      },
+      "partitions": {
+        "train": [
+          "tqdm/tqdm:127af5caf19e7d29c346f5ca8a9c7ef3004b664b..bef86db56654d271838b145ad77f7040a73a7b4d",
+          "tqdm/tqdm:73962a47026dd980ac0758820efc9c41cbf938e0..c2599e3cd6087429f48bae34347ec5d2473c8392",
+          "tqdm/tqdm:c0dcf39b046d1b4ff6de14ac99ad9a1b10487512..8cc777fe8401a05d07f2c97e65d15e4460feab88"
+        ],
+        "validation": [
+          "cool-RR/PySnooper:56f22f8ffe1c6b2be4d2cf3ad1987fdb66113da2..e21a31162f4c54be693d8ca8260e42393b39abd3",
+          "cool-RR/PySnooper:814abc34a098c1b98cb327105ac396f985d2413e..e21a31162f4c54be693d8ca8260e42393b39abd3"
+        ],
+        "test": [
+          "cookiecutter/cookiecutter:7129d474206761a6156925db78eee4b62a0e3944..5c282f020a8db7e5e7c4e7b51b010556ca31fb7f",
+          "cookiecutter/cookiecutter:7f6804c4953a18386809f11faf4d86898570debc..c15633745df6abdb24e02746b82aadb20b8cdf8c",
+          "cookiecutter/cookiecutter:90434ff4ea4477941444f1e83313beb414838535..d7e7b28811e474e14d1bed747115e47dcdd15ba3"
+        ]
+      },
+      "manifest_sha256": "720377ffe64312821315a0f72a606af08aca9175e15566e1c2f73e6105544eb7",
+      "dataset_sha256": "040c0e8a176c50053cfc7c6e0a019b2cf0ef2a1fde0c568bae84de5d97ebb02a",
+      "checkpoint_sha256": "fbca076d4004ca69c196f82e4b2b00fe5c2dfcb3ee6f39c382ef270d3c2980cc",
+      "torch_version": "2.15.0+cpu",
+      "elapsed_seconds": 2.7536646999942604,
+      "predictions": [
+        {
+          "repository": "cookiecutter/cookiecutter",
+          "change_id": "7f6804c4953a18386809f11faf4d86898570debc..c15633745df6abdb24e02746b82aadb20b8cdf8c",
+          "test_id": "tests.test_generate_context.test_apply_overwrites_does_include_unused_variables",
+          "duration_seconds": 0.002,
+          "failed": 0,
+          "score": 0.15040454268455505
+        },
+        {
+          "repository": "cookiecutter/cookiecutter",
+          "change_id": "7f6804c4953a18386809f11faf4d86898570debc..c15633745df6abdb24e02746b82aadb20b8cdf8c",
+          "test_id": "tests.test_generate_context.test_apply_overwrites_does_not_modify_choices_for_invalid_overwrite",
+          "duration_seconds": 0.002,
+          "failed": 0,
+          "score": 0.15040454268455505
+        },
+        {
+          "repository": "cookiecutter/cookiecutter",
+          "change_id": "7f6804c4953a18386809f11faf4d86898570debc..c15633745df6abdb24e02746b82aadb20b8cdf8c",
+          "test_id": "tests.test_generate_context.test_apply_overwrites_sets_default_for_choice_variable",
+          "duration_seconds": 0.001,
+          "failed": 0,
+          "score": 0.15040454268455505
+        },
+        {
+          "repository": "cookiecutter/cookiecutter",
+          "change_id": "7f6804c4953a18386809f11faf4d86898570debc..c15633745df6abdb24e02746b82aadb20b8cdf8c",
+          "test_id": "tests.test_generate_context.test_apply_overwrites_sets_non_list_value",
+          "duration_seconds": 0.002,
+          "failed": 0,
+          "score": 0.15040454268455505
+        },
+        {
+          "repository": "cookiecutter/cookiecutter",
+          "change_id": "7f6804c4953a18386809f11faf4d86898570debc..c15633745df6abdb24e02746b82aadb20b8cdf8c",
+          "test_id": "tests.test_generate_context.test_default_context_replacement_in_generate_context",
+          "duration_seconds": 0.003,
+          "failed": 0,
+          "score": 0.49840816855430603
+        },
+        {
+          "repository": "cookiecutter/cookiecutter",
+          "change_id": "7f6804c4953a18386809f11faf4d86898570debc..c15633745df6abdb24e02746b82aadb20b8cdf8c",
+          "test_id": "tests.test_generate_context.test_generate_context",
+          "duration_seconds": 0.019,
+          "failed": 0,
+          "score": 0.49840816855430603
+        },
+        {
+          "repository": "cookiecutter/cookiecutter",
+          "change_id": "7f6804c4953a18386809f11faf4d86898570debc..c15633745df6abdb24e02746b82aadb20b8cdf8c",
+          "test_id": "tests.test_generate_context.test_generate_context_decodes_non_ascii_chars",
+          "duration_seconds": 0.003,
+          "failed": 0,
+          "score": 0.49840816855430603
+        },
+        {
+          "repository": "cookiecutter/cookiecutter",
+          "change_id": "7f6804c4953a18386809f11faf4d86898570debc..c15633745df6abdb24e02746b82aadb20b8cdf8c",
+          "test_id": "tests.test_generate_context.test_generate_context_with_json_decoding_error",
+          "duration_seconds": 0.005,
+          "failed": 0,
+          "score": 0.49840816855430603
+        },
+        {
+          "repository": "cookiecutter/cookiecutter",
+          "change_id": "90434ff4ea4477941444f1e83313beb414838535..d7e7b28811e474e14d1bed747115e47dcdd15ba3",
+          "test_id": "tests.test_hooks.TestExternalHooks.test_run_failing_hook",
+          "duration_seconds": 0.013,
+          "failed": 0,
+          "score": 0.4732040762901306
+        },
+        {
+          "repository": "cookiecutter/cookiecutter",
+          "change_id": "90434ff4ea4477941444f1e83313beb414838535..d7e7b28811e474e14d1bed747115e47dcdd15ba3",
+          "test_id": "tests.test_hooks.TestFindHooks.test_find_hook",
+          "duration_seconds": 0.025,
+          "failed": 1,
+          "score": 0.47510167956352234
+        },
+        {
+          "repository": "cookiecutter/cookiecutter",
+          "change_id": "90434ff4ea4477941444f1e83313beb414838535..d7e7b28811e474e14d1bed747115e47dcdd15ba3",
+          "test_id": "tests.test_hooks.TestFindHooks.test_hook_not_found",
+          "duration_seconds": 0.001,
+          "failed": 0,
+          "score": 0.47510167956352234
+        },
+        {
+          "repository": "cookiecutter/cookiecutter",
+          "change_id": "90434ff4ea4477941444f1e83313beb414838535..d7e7b28811e474e14d1bed747115e47dcdd15ba3",
+          "test_id": "tests.test_hooks.TestFindHooks.test_no_hooks",
+          "duration_seconds": 0.002,
+          "failed": 0,
+          "score": 0.47510167956352234
+        },
+        {
+          "repository": "cookiecutter/cookiecutter",
+          "change_id": "90434ff4ea4477941444f1e83313beb414838535..d7e7b28811e474e14d1bed747115e47dcdd15ba3",
+          "test_id": "tests.test_hooks.TestFindHooks.test_unknown_hooks_dir",
+          "duration_seconds": 0.001,
+          "failed": 0,
+          "score": 0.47510167956352234
+        },
+        {
+          "repository": "cookiecutter/cookiecutter",
+          "change_id": "90434ff4ea4477941444f1e83313beb414838535..d7e7b28811e474e14d1bed747115e47dcdd15ba3",
+          "test_id": "tests.test_hooks.test_ignore_hook_backup_files",
+          "duration_seconds": 0.052,
+          "failed": 0,
+          "score": 0.5141222476959229
+        },
+        {
+          "repository": "cookiecutter/cookiecutter",
+          "change_id": "7129d474206761a6156925db78eee4b62a0e3944..5c282f020a8db7e5e7c4e7b51b010556ca31fb7f",
+          "test_id": "tests.test_read_user_choice.test_raise_if_options_is_not_a_non_empty_list",
+          "duration_seconds": 0.001,
+          "failed": 0,
+          "score": 0.5119045376777649
+        }
+      ],
+      "production_enabled": false,
+      "limitation": "Experimental uncalibrated scores; compare identical test partitions to static and conventional ML baselines."
+    },
+    "gcn": {
+      "architecture": "gcn",
+      "seed": 42,
+      "epochs": 80,
+      "validation_ap": 0.44771241830065356,
+      "test_average_precision": 0.25,
+      "test_labels": 15,
+      "split": "repository",
+      "metrics": {
+        "precision": 0.09090909090909091,
+        "recall": 1.0,
+        "f1": 0.16666666666666666,
+        "average_precision": 0.25,
+        "mean_failing_change_average_precision": 0.25,
+        "false_negatives": 0,
+        "brier_score": 0.2737748892283698,
+        "decision_threshold": 0.2,
+        "half_budget_failure_recall": 1.0,
+        "half_budget_selected": 8,
+        "tests_total": 15,
+        "observed_duration_savings": 0.5530303030303031
+      },
+      "partitions": {
+        "train": [
+          "tqdm/tqdm:127af5caf19e7d29c346f5ca8a9c7ef3004b664b..bef86db56654d271838b145ad77f7040a73a7b4d",
+          "tqdm/tqdm:73962a47026dd980ac0758820efc9c41cbf938e0..c2599e3cd6087429f48bae34347ec5d2473c8392",
+          "tqdm/tqdm:c0dcf39b046d1b4ff6de14ac99ad9a1b10487512..8cc777fe8401a05d07f2c97e65d15e4460feab88"
+        ],
+        "validation": [
+          "cool-RR/PySnooper:56f22f8ffe1c6b2be4d2cf3ad1987fdb66113da2..e21a31162f4c54be693d8ca8260e42393b39abd3",
+          "cool-RR/PySnooper:814abc34a098c1b98cb327105ac396f985d2413e..e21a31162f4c54be693d8ca8260e42393b39abd3"
+        ],
+        "test": [
+          "cookiecutter/cookiecutter:7129d474206761a6156925db78eee4b62a0e3944..5c282f020a8db7e5e7c4e7b51b010556ca31fb7f",
+          "cookiecutter/cookiecutter:7f6804c4953a18386809f11faf4d86898570debc..c15633745df6abdb24e02746b82aadb20b8cdf8c",
+          "cookiecutter/cookiecutter:90434ff4ea4477941444f1e83313beb414838535..d7e7b28811e474e14d1bed747115e47dcdd15ba3"
+        ]
+      },
+      "manifest_sha256": "720377ffe64312821315a0f72a606af08aca9175e15566e1c2f73e6105544eb7",
+      "dataset_sha256": "040c0e8a176c50053cfc7c6e0a019b2cf0ef2a1fde0c568bae84de5d97ebb02a",
+      "checkpoint_sha256": "a18b48ebfa8054c1b76b27016cfe63f0f52f8ea71acc1b8f015da61ca6ac8227",
+      "torch_version": "2.15.0+cpu",
+      "elapsed_seconds": 1.8199534000013955,
+      "predictions": [
+        {
+          "repository": "cookiecutter/cookiecutter",
+          "change_id": "7f6804c4953a18386809f11faf4d86898570debc..c15633745df6abdb24e02746b82aadb20b8cdf8c",
+          "test_id": "tests.test_generate_context.test_apply_overwrites_does_include_unused_variables",
+          "duration_seconds": 0.002,
+          "failed": 0,
+          "score": 0.034561123698949814
+        },
+        {
+          "repository": "cookiecutter/cookiecutter",
+          "change_id": "7f6804c4953a18386809f11faf4d86898570debc..c15633745df6abdb24e02746b82aadb20b8cdf8c",
+          "test_id": "tests.test_generate_context.test_apply_overwrites_does_not_modify_choices_for_invalid_overwrite",
+          "duration_seconds": 0.002,
+          "failed": 0,
+          "score": 0.034561123698949814
+        },
+        {
+          "repository": "cookiecutter/cookiecutter",
+          "change_id": "7f6804c4953a18386809f11faf4d86898570debc..c15633745df6abdb24e02746b82aadb20b8cdf8c",
+          "test_id": "tests.test_generate_context.test_apply_overwrites_sets_default_for_choice_variable",
+          "duration_seconds": 0.001,
+          "failed": 0,
+          "score": 0.034561123698949814
+        },
+        {
+          "repository": "cookiecutter/cookiecutter",
+          "change_id": "7f6804c4953a18386809f11faf4d86898570debc..c15633745df6abdb24e02746b82aadb20b8cdf8c",
+          "test_id": "tests.test_generate_context.test_apply_overwrites_sets_non_list_value",
+          "duration_seconds": 0.002,
+          "failed": 0,
+          "score": 0.034561123698949814
+        },
+        {
+          "repository": "cookiecutter/cookiecutter",
+          "change_id": "7f6804c4953a18386809f11faf4d86898570debc..c15633745df6abdb24e02746b82aadb20b8cdf8c",
+          "test_id": "tests.test_generate_context.test_default_context_replacement_in_generate_context",
+          "duration_seconds": 0.003,
+          "failed": 0,
+          "score": 0.5976830720901489
+        },
+        {
+          "repository": "cookiecutter/cookiecutter",
+          "change_id": "7f6804c4953a18386809f11faf4d86898570debc..c15633745df6abdb24e02746b82aadb20b8cdf8c",
+          "test_id": "tests.test_generate_context.test_generate_context",
+          "duration_seconds": 0.019,
+          "failed": 0,
+          "score": 0.5976830720901489
+        },
+        {
+          "repository": "cookiecutter/cookiecutter",
+          "change_id": "7f6804c4953a18386809f11faf4d86898570debc..c15633745df6abdb24e02746b82aadb20b8cdf8c",
+          "test_id": "tests.test_generate_context.test_generate_context_decodes_non_ascii_chars",
+          "duration_seconds": 0.003,
+          "failed": 0,
+          "score": 0.5976830720901489
+        },
+        {
+          "repository": "cookiecutter/cookiecutter",
+          "change_id": "7f6804c4953a18386809f11faf4d86898570debc..c15633745df6abdb24e02746b82aadb20b8cdf8c",
+          "test_id": "tests.test_generate_context.test_generate_context_with_json_decoding_error",
+          "duration_seconds": 0.005,
+          "failed": 0,
+          "score": 0.5976830720901489
+        },
+        {
+          "repository": "cookiecutter/cookiecutter",
+          "change_id": "90434ff4ea4477941444f1e83313beb414838535..d7e7b28811e474e14d1bed747115e47dcdd15ba3",
+          "test_id": "tests.test_hooks.TestExternalHooks.test_run_failing_hook",
+          "duration_seconds": 0.013,
+          "failed": 0,
+          "score": 0.6584063768386841
+        },
+        {
+          "repository": "cookiecutter/cookiecutter",
+          "change_id": "90434ff4ea4477941444f1e83313beb414838535..d7e7b28811e474e14d1bed747115e47dcdd15ba3",
+          "test_id": "tests.test_hooks.TestFindHooks.test_find_hook",
+          "duration_seconds": 0.025,
+          "failed": 1,
+          "score": 0.6688402891159058
+        },
+        {
+          "repository": "cookiecutter/cookiecutter",
+          "change_id": "90434ff4ea4477941444f1e83313beb414838535..d7e7b28811e474e14d1bed747115e47dcdd15ba3",
+          "test_id": "tests.test_hooks.TestFindHooks.test_hook_not_found",
+          "duration_seconds": 0.001,
+          "failed": 0,
+          "score": 0.6688402891159058
+        },
+        {
+          "repository": "cookiecutter/cookiecutter",
+          "change_id": "90434ff4ea4477941444f1e83313beb414838535..d7e7b28811e474e14d1bed747115e47dcdd15ba3",
+          "test_id": "tests.test_hooks.TestFindHooks.test_no_hooks",
+          "duration_seconds": 0.002,
+          "failed": 0,
+          "score": 0.6688402891159058
+        },
+        {
+          "repository": "cookiecutter/cookiecutter",
+          "change_id": "90434ff4ea4477941444f1e83313beb414838535..d7e7b28811e474e14d1bed747115e47dcdd15ba3",
+          "test_id": "tests.test_hooks.TestFindHooks.test_unknown_hooks_dir",
+          "duration_seconds": 0.001,
+          "failed": 0,
+          "score": 0.6688402891159058
+        },
+        {
+          "repository": "cookiecutter/cookiecutter",
+          "change_id": "90434ff4ea4477941444f1e83313beb414838535..d7e7b28811e474e14d1bed747115e47dcdd15ba3",
+          "test_id": "tests.test_hooks.test_ignore_hook_backup_files",
+          "duration_seconds": 0.052,
+          "failed": 0,
+          "score": 0.6528369784355164
+        },
+        {
+          "repository": "cookiecutter/cookiecutter",
+          "change_id": "7129d474206761a6156925db78eee4b62a0e3944..5c282f020a8db7e5e7c4e7b51b010556ca31fb7f",
+          "test_id": "tests.test_read_user_choice.test_raise_if_options_is_not_a_non_empty_list",
+          "duration_seconds": 0.001,
+          "failed": 0,
+          "score": 0.6012831330299377
+        }
+      ],
+      "production_enabled": false,
+      "limitation": "Experimental uncalibrated scores; compare identical test partitions to static and conventional ML baselines."
+    }
+  },
+  "comparison_verified": "Identical held-out test identities, labels and repository partitions.",
+  "production_enabled": false,
+  "limitation": "Dataset provenance and observed outcomes remain essential. Architecture results are all reported without held-out selection or promotion."
+}

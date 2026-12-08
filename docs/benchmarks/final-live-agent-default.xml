@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="35.761" timestamp="2026-12-06T10:19:42.879566+05:30" hostname="Durga"><testcase classname="tests.test_runtime_integrations" name="test_actual_agentic_inference_uses_tools_and_citations" time="35.649" /></testsuite></testsuites>

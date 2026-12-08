@@ -1,0 +1,13 @@
+{
+  "typescript": "passed",
+  "production_build": "passed",
+  "production_browser_suite": {
+    "passed": 3,
+    "failed": 0,
+    "reported_elapsed": "1.1 minutes including rebuild and startup",
+    "scenario_seconds": [8.4, 6.7, 7.6],
+    "scope": "Existing marketing/accessibility, actual trusted fixture results, authenticated account/import/comparison/source/history/candidate/settings workflows. Optional local AI runtime is disabled in this suite."
+  },
+  "runtime_browser_suite": "not passed; see runtime-browser-attempts.json",
+  "harness_fix": "Production E2E builds now compile with the isolated port-8010 API rewrite. The initial port-8000 build correctly rejected the test origin. Per-run databases avoid cross-run state."
+}

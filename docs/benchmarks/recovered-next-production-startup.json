@@ -1,0 +1,27 @@
+{
+    "api_via_frontend":  {
+                             "status":  "ok",
+                             "execution":  "disabled",
+                             "ranker":  "static distance baseline",
+                             "semantic_model":  "unavailable",
+                             "local_model":  "unavailable"
+                         },
+    "checked_at":  "2026-12-02T21:27:19.4912344+05:30",
+    "page_status":  200,
+    "rewrites":  {
+                     "beforeFiles":  [
+
+                                     ],
+                     "afterFiles":  [
+                                        {
+                                            "source":  "/api/:path*",
+                                            "destination":  "http://127.0.0.1:8000/api/:path*",
+                                            "regex":  "^/api(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$"
+                                        }
+                                    ],
+                     "fallback":  [
+
+                                  ]
+                 },
+    "command":  "npm.cmd run start -- --port 3020"
+}

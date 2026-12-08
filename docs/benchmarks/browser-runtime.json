@@ -1,0 +1,469 @@
+{
+  "scope": "Controlled browser integration fixture; real local model, Redis and Docker.",
+  "candidate": {
+    "id": "54fc035b3e654c379f3b9588d2a73645",
+    "snapshot_id": "e184361861d04da68e46ff97c59be369",
+    "path": "core.py",
+    "original": "def total(a, b):\n    return a - b\n",
+    "corrected": "def total(a, b):\n    return a + b\n",
+    "explanation": "The original function `total` subtracts two numbers, but the test expects addition. The change from subtraction to addition preserves the expected outcome while maintaining the original indentation.",
+    "diff": "--- a/core.py\n+++ b/core.py\n@@ -1,2 +1,2 @@\n def total(a, b):\n-    return a - b\n+    return a + b\n",
+    "state": "approved",
+    "verification": {
+      "verified": true,
+      "same_test_inventory": true,
+      "regressions": [
+        [
+          "test_core",
+          "test_total"
+        ]
+      ],
+      "recovered": [
+        [
+          "test_core",
+          "test_total"
+        ]
+      ],
+      "reason": "Reproduced regressions pass after the candidate.",
+      "runs": {
+        "baseline": {
+          "exit_code": 0,
+          "tests": [
+            {
+              "name": "test_total",
+              "class": "test_core",
+              "duration_seconds": 0.001,
+              "state": "passed",
+              "traceback": "",
+              "phases": [
+                "call"
+              ]
+            },
+            {
+              "name": "test_zero",
+              "class": "test_core",
+              "duration_seconds": 0,
+              "state": "passed",
+              "traceback": "",
+              "phases": [
+                "call"
+              ]
+            }
+          ],
+          "runner_image": "sha256:65051a60627046a8af05453554cfb6df6538aec1c8e593ea904a95acaedcf17d",
+          "source_sha256": "5db3c9b5265f068e44e9c43330219c0a1f5c945be55a5b83ea51fdfa8d4f8da3",
+          "assets_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "report_sha256": "c0e6dbed8e1f66456ead30cfa1d0a0a070e938a3d1bb34c5354d5fb603b2bbb6",
+          "verified": true
+        },
+        "changed": {
+          "exit_code": 1,
+          "tests": [
+            {
+              "name": "test_total",
+              "class": "test_core",
+              "duration_seconds": 0.002,
+              "state": "failed",
+              "traceback": ">   def test_total(): assert total(2,3)==5\n                      ^^^^^^^^^^^^^^^^^^^^\nE   assert -1 == 5\nE    +  where -1 = total(2, 3)\n\ntest_core.py:2: AssertionError",
+              "phases": [
+                "call"
+              ]
+            },
+            {
+              "name": "test_zero",
+              "class": "test_core",
+              "duration_seconds": 0,
+              "state": "passed",
+              "traceback": "",
+              "phases": [
+                "call"
+              ]
+            }
+          ],
+          "runner_image": "sha256:65051a60627046a8af05453554cfb6df6538aec1c8e593ea904a95acaedcf17d",
+          "source_sha256": "44633f18c1e83dc9262950cb758e0910097d77e19b18452067e1ec2e73d51285",
+          "assets_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "report_sha256": "e31944fa0b864cc9844abcaf24d8f0fc57f10accad513c7b779211496bfb51b8",
+          "verified": false
+        },
+        "corrected": {
+          "exit_code": 0,
+          "tests": [
+            {
+              "name": "test_total",
+              "class": "test_core",
+              "duration_seconds": 0,
+              "state": "passed",
+              "traceback": "",
+              "phases": [
+                "call"
+              ]
+            },
+            {
+              "name": "test_zero",
+              "class": "test_core",
+              "duration_seconds": 0,
+              "state": "passed",
+              "traceback": "",
+              "phases": [
+                "call"
+              ]
+            }
+          ],
+          "runner_image": "sha256:65051a60627046a8af05453554cfb6df6538aec1c8e593ea904a95acaedcf17d",
+          "source_sha256": "5db3c9b5265f068e44e9c43330219c0a1f5c945be55a5b83ea51fdfa8d4f8da3",
+          "assets_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "report_sha256": "daae439e4fafb2e023bc5bb0292d2cdc0aa9a5f5e309eb430a0fd7f1c85b03fe",
+          "verified": true
+        }
+      },
+      "baseline_snapshot_id": "b25ab33b015e473b93409d9f60323d88",
+      "changed_snapshot_id": "e184361861d04da68e46ff97c59be369",
+      "generation": {
+        "model": "qwen2.5-coder:1.5b-instruct-q4_K_M",
+        "provider": "ollama",
+        "elapsed_seconds": 121.161,
+        "verified": false,
+        "generated_tokens": 76,
+        "prompt_tokens": 347,
+        "load_seconds": 75.662969089,
+        "generation_seconds": 19.355647,
+        "completion": "complete"
+      }
+    },
+    "verified": true
+  },
+  "investigation": {
+    "trace": [
+      {
+        "action": "analyze",
+        "kind": "observed fact",
+        "detail": {
+          "symbol": "core.total",
+          "resolved_edges": 2,
+          "unresolved_calls": 0
+        }
+      },
+      {
+        "action": "retrieve",
+        "kind": "observed fact",
+        "detail": {
+          "sources": [
+            {
+              "file": "core.py",
+              "line": 1
+            },
+            {
+              "file": "test_core.py",
+              "line": 2
+            },
+            {
+              "file": "test_core.py",
+              "line": 3
+            },
+            {
+              "file": "test_core.py",
+              "line": 1
+            }
+          ],
+          "retrieval": {
+            "mode": "keyword baseline",
+            "semantic_available": false
+          }
+        }
+      },
+      {
+        "action": "recommend_tests",
+        "kind": "static prediction",
+        "detail": {
+          "tests": [
+            "test_core.test_total",
+            "test_core.test_zero"
+          ],
+          "limitation": "Reachability does not establish a regression."
+        }
+      },
+      {
+        "action": "source",
+        "kind": "observed fact",
+        "status": "completed",
+        "detail": {
+          "file": "core.py",
+          "line": 1,
+          "text": "def total(a, b):\n    return a - b"
+        },
+        "selected_by": "local model, validated allowlist"
+      },
+      {
+        "action": "dependencies",
+        "kind": "observed fact",
+        "status": "completed",
+        "detail": {
+          "function": "core.total",
+          "calls": []
+        },
+        "selected_by": "local model, validated allowlist"
+      },
+      {
+        "action": "tests",
+        "kind": "static prediction",
+        "status": "completed",
+        "detail": {
+          "tests": [
+            "test_core.test_total",
+            "test_core.test_zero"
+          ]
+        },
+        "selected_by": "local model, validated allowlist"
+      },
+      {
+        "action": "explain",
+        "kind": "unverified hypothesis",
+        "status": "completed",
+        "detail": {
+          "answer": "The total function in core.py subtracts two numbers, and the test_core.py file contains tests for this function. The recommended regression tests are test_core.test_total and test_core.test_zero. These tests ensure that the total function behaves as expected and can be used to detect regressions. The source code and test files are provided in the given data. The tests are static predictions based on the local model and validated allowlist. The function calls are empty, indicating that the total function does not have any dependencies. The tests are completed and validated, ensuring that they can be used to detect regressions. \nSources: core.py:1, test_core.py:2, test_core.py:3, test_core.py:1",
+          "mode": "local model, unverified explanation",
+          "citations_in_answer": [
+            "core.py:1",
+            "test_core.py:2",
+            "test_core.py:3",
+            "test_core.py:1"
+          ]
+        }
+      }
+    ],
+    "evidence": [
+      {
+        "file": "core.py",
+        "line": 1,
+        "end": 2,
+        "symbol": "core.total",
+        "text": "def total(a, b):\n    return a - b",
+        "score": 0.09801
+      },
+      {
+        "file": "test_core.py",
+        "line": 2,
+        "end": 2,
+        "symbol": "test_core.test_total",
+        "text": "def test_total(): assert total(2,3)==5",
+        "score": 0.08179
+      },
+      {
+        "file": "test_core.py",
+        "line": 3,
+        "end": 3,
+        "symbol": "test_core.test_zero",
+        "text": "def test_zero(): assert total(0,0)==0",
+        "score": 0.0749
+      },
+      {
+        "file": "test_core.py",
+        "line": 1,
+        "end": 3,
+        "symbol": null,
+        "text": "from core import total\ndef test_total(): assert total(2,3)==5\ndef test_zero(): assert total(0,0)==0",
+        "score": 0.05782
+      }
+    ],
+    "tests": [
+      {
+        "id": "test_core.test_total",
+        "file": "test_core.py",
+        "line": 2,
+        "test": true,
+        "distance": 1,
+        "path": [
+          "core.total",
+          "test_core.test_total"
+        ],
+        "features": [
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        "baseline": 0.5,
+        "score": 0.5
+      },
+      {
+        "id": "test_core.test_zero",
+        "file": "test_core.py",
+        "line": 3,
+        "test": true,
+        "distance": 1,
+        "path": [
+          "core.total",
+          "test_core.test_zero"
+        ],
+        "features": [
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        "baseline": 0.5,
+        "score": 0.5
+      }
+    ],
+    "analysis": {
+      "resolution_summary": {
+        "total_calls": 2,
+        "resolved_calls": 2,
+        "unresolved_calls": 0,
+        "categories": {},
+        "source_roots": [],
+        "limitation": "Static call edges; unknown receiver types and ambiguous bindings stay unresolved."
+      },
+      "unresolved_details": [],
+      "unresolved_details_truncated": false,
+      "changes": {
+        "core.total": {
+          "kind": "manual",
+          "churn": 1
+        }
+      },
+      "file_changes": [],
+      "cycles": [],
+      "affected": [
+        {
+          "id": "core.total",
+          "file": "core.py",
+          "line": 1,
+          "test": false,
+          "distance": 0,
+          "path": [
+            "core.total"
+          ],
+          "features": [
+            0,
+            2,
+            1,
+            1,
+            0
+          ],
+          "baseline": 1,
+          "score": 1
+        },
+        {
+          "id": "test_core.test_total",
+          "file": "test_core.py",
+          "line": 2,
+          "test": true,
+          "distance": 1,
+          "path": [
+            "core.total",
+            "test_core.test_total"
+          ],
+          "features": [
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "baseline": 0.5,
+          "score": 0.5
+        },
+        {
+          "id": "test_core.test_zero",
+          "file": "test_core.py",
+          "line": 3,
+          "test": true,
+          "distance": 1,
+          "path": [
+            "core.total",
+            "test_core.test_zero"
+          ],
+          "features": [
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "baseline": 0.5,
+          "score": 0.5
+        }
+      ],
+      "tests": [
+        {
+          "id": "test_core.test_total",
+          "file": "test_core.py",
+          "line": 2,
+          "test": true,
+          "distance": 1,
+          "path": [
+            "core.total",
+            "test_core.test_total"
+          ],
+          "features": [
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "baseline": 0.5,
+          "score": 0.5
+        },
+        {
+          "id": "test_core.test_zero",
+          "file": "test_core.py",
+          "line": 3,
+          "test": true,
+          "distance": 1,
+          "path": [
+            "core.total",
+            "test_core.test_zero"
+          ],
+          "features": [
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "baseline": 0.5,
+          "score": 0.5
+        }
+      ],
+      "symbols": 3,
+      "edges": 2,
+      "unresolved_calls": 0,
+      "warnings": [],
+      "model": "static distance baseline",
+      "graph_edges": [
+        [
+          "test_core.test_total",
+          "core.total"
+        ],
+        [
+          "test_core.test_zero",
+          "core.total"
+        ]
+      ]
+    },
+    "elapsed_seconds": 88.798,
+    "actions": 7,
+    "approval_required": [
+      "candidate acceptance",
+      "isolated verification"
+    ],
+    "repository_modified": false,
+    "agent_status": "completed",
+    "planning_generation": {
+      "model": "qwen2.5-coder:1.5b-instruct-q4_K_M",
+      "provider": "ollama",
+      "elapsed_seconds": 27.547,
+      "verified": false,
+      "generated_tokens": 95,
+      "prompt_tokens": 121,
+      "load_seconds": 0.070966219,
+      "generation_seconds": 15.46908,
+      "completion": "complete"
+    }
+  }
+}

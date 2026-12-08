@@ -1,0 +1,25 @@
+﻿{
+    "checked_at":  "2026-12-02T16:44:25.5417651+05:30",
+    "kernel_last_boot":  "2026-11-30T09:48:24.5663520+05:30",
+    "wsl":  "ERROR_SHARING_VIOLATION attaching the existing Ubuntu VHDX",
+    "retained_vm_process":  18316,
+    "retained_vmmem_process":  21876,
+    "docker":  "Not reachable through the failed WSL distribution",
+    "ollama":  "Not operational: loopback 11434 connection failed",
+    "redis":  "Not operational: loopback 6379 connection failed",
+    "postgresql":  "Running",
+    "automatic_windows_restart":  false,
+    "destructive_recovery":  false,
+    "tcp_checks":  [
+                       {
+                           "port":  11434,
+                           "connected":  false,
+                           "error":  "Exception calling \"Wait\" with \"1\" argument(s): \"One or more errors occurred.\""
+                       },
+                       {
+                           "port":  6379,
+                           "connected":  false,
+                           "error":  "Exception calling \"Wait\" with \"1\" argument(s): \"One or more errors occurred.\""
+                       }
+                   ]
+}

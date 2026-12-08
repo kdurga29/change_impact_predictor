@@ -1,0 +1,6 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="287.48062899999996">
+<testsuite name="runtime.spec.ts" timestamp="2026-12-02T15:36:14.329Z" hostname="chromium" tests="1" failures="0" skipped="0" time="243.132" errors="0">
+<testcase name="actual local agent, generated patch, approval and isolated regression results" classname="runtime.spec.ts" time="243.132">
+</testcase>
+</testsuite>
+</testsuites>

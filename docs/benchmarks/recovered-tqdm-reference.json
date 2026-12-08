@@ -1,0 +1,186 @@
+{
+  "scope": "Published reference return-statement fix; not model-generated repair or autonomous reasoning.",
+  "buggy": {
+    "signature_ast": "arguments(args=[arg(arg='iterable'), arg(arg='start'), arg(arg='total'), arg(arg='tqdm_class')], kwarg=arg(arg='tqdm_kwargs'), defaults=[Constant(value=0), Constant(value=None), Name(id='tqdm_auto', ctx=Load())])",
+    "return_source": "return enumerate(tqdm_class(iterable, start, **tqdm_kwargs))",
+    "enumerate_positional_arguments": 1,
+    "progress_positional_arguments": 2
+  },
+  "reference": {
+    "signature_ast": "arguments(args=[arg(arg='iterable'), arg(arg='start'), arg(arg='total'), arg(arg='tqdm_class')], kwarg=arg(arg='tqdm_kwargs'), defaults=[Constant(value=0), Constant(value=None), Name(id='tqdm_auto', ctx=Load())])",
+    "return_source": "return enumerate(tqdm_class(iterable, **tqdm_kwargs), start)",
+    "enumerate_positional_arguments": 2,
+    "progress_positional_arguments": 1
+  },
+  "signature_preserved": true,
+  "verification": {
+    "verified": true,
+    "same_test_inventory": true,
+    "regressions": [
+      [
+        "tqdm.tests.tests_contrib",
+        "test_enumerate"
+      ]
+    ],
+    "recovered": [
+      [
+        "tqdm.tests.tests_contrib",
+        "test_enumerate"
+      ]
+    ],
+    "reason": "Reproduced regressions pass after the candidate.",
+    "runs": {
+      "baseline": {
+        "exit_code": 0,
+        "tests": [
+          {
+            "name": "test_enumerate",
+            "class": "tqdm.tests.tests_contrib",
+            "duration_seconds": 0.37,
+            "state": "passed",
+            "traceback": "",
+            "phases": [
+              "call"
+            ]
+          },
+          {
+            "name": "test_enumerate_numpy",
+            "class": "tqdm.tests.tests_contrib",
+            "duration_seconds": 0.002,
+            "state": "passed",
+            "traceback": "",
+            "phases": [
+              "call"
+            ]
+          },
+          {
+            "name": "test_zip",
+            "class": "tqdm.tests.tests_contrib",
+            "duration_seconds": 0.002,
+            "state": "passed",
+            "traceback": "",
+            "phases": [
+              "call"
+            ]
+          },
+          {
+            "name": "test_map",
+            "class": "tqdm.tests.tests_contrib",
+            "duration_seconds": 0.001,
+            "state": "passed",
+            "traceback": "",
+            "phases": [
+              "call"
+            ]
+          }
+        ],
+        "runner_image": "sha256:336d774f071f66cd9c5456c896b5e0d80b8f8f09504af458e9986f8a554fe07d",
+        "source_sha256": "d3f8f3dcbc43ef2c6f4bb5b6ae4f155a066792e94355053ca18ebc30a70a19ea",
+        "assets_sha256": "afdd316a04d7d07a7c618d602e4feb3c7c0b7c31d844723273a165109a87089a",
+        "report_sha256": "30dd29071a79ae8c7369926db8dd275820060812ac1d8df6b8a257041ea3fe64",
+        "verified": true
+      },
+      "changed": {
+        "exit_code": 1,
+        "tests": [
+          {
+            "name": "test_enumerate",
+            "class": "tqdm.tests.tests_contrib",
+            "duration_seconds": 0.109,
+            "state": "failed",
+            "traceback": "@with_setup(pretest, posttest)\n    def test_enumerate():\n        \"\"\"Test contrib.tenumerate\"\"\"\n        with closing(StringIO()) as our_file:\n            a = range(9)\n            assert list(tenumerate(a, file=our_file)) == list(enumerate(a))\n>           assert list(tenumerate(a, 42, file=our_file)) == list(enumerate(a, 42))\n\ntqdm/tests/tests_contrib.py:21: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntqdm/contrib/__init__.py:41: in tenumerate\n    return enumerate(tqdm_class(iterable, start, **tqdm_kwargs))\ntqdm/std.py:1026: in __init__\n    self.refresh(lock_args=self.lock_args)\ntqdm/std.py:1311: in refresh\n    self.display()\ntqdm/std.py:1435: in display\n    self.sp(self.__repr__() if msg is None else msg)\ntqdm/std.py:1065: in __repr__\n    return self.format_meter(**self.format_dict)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nn = 0, total = 9, elapsed = 0, ncols = None, prefix = 42, ascii = True\nunit = 'it', unit_scale = False, rate = None, bar_format = None, postfix = ''\nunit_divisor = 1000, extra_kwargs = {}, elapsed_str = '00:00', inv_rate = None\nformat_sizeof = <function tqdm.format_sizeof at 0x721facf24700>\nrate_noinv_fmt = '?it/s', rate_inv_fmt = '?s/it', rate_fmt = '?it/s'\nn_fmt = '0'\n\n    @staticmethod\n    def format_meter(n, total, elapsed, ncols=None, prefix='', ascii=False,\n                     unit='it', unit_scale=False, rate=None, bar_format=None,\n                     postfix=None, unit_divisor=1000, **extra_kwargs):\n        \"\"\"\n        Return a string-based progress bar given some parameters\n    \n        Parameters\n        ----------\n        n  : int or float\n            Number of finished iterations.\n        total  : int or float\n            The expected total number of iterations. If meaningless (None),\n            only basic progress statistics are displayed (no ETA).\n        elapsed  : float\n            Number of seconds passed since start.\n        ncols  : int, optional\n            The width of the entire output message. If specified,\n            dynamically resizes `{bar}` to stay within this bound\n            [default: None]. If `0`, will not print any bar (only stats).\n            The fallback is `{bar:10}`.\n        prefix  : str, optional\n            Prefix message (included in total width) [default: ''].\n            Use as {desc} in bar_format string.\n        ascii  : bool, optional or str, optional\n            If not set, use unicode (smooth blocks) to fill the meter\n            [default: False]. The fallback is to use ASCII characters\n            \" 123456789#\".\n        unit  : str, optional\n            The iteration unit [default: 'it'].\n        unit_scale  : bool or int or float, optional\n            If 1 or True, the number of iterations will be printed with an\n            appropriate SI metric prefix (k = 10^3, M = 10^6, etc.)\n            [default: False]. If any other non-zero number, will scale\n            `total` and `n`.\n        rate  : float, optional\n            Manual override for iteration rate.\n            If [default: None], uses n/elapsed.\n        bar_format  : str, optional\n            Specify a custom bar string formatting. May impact performance.\n            [default: '{l_bar}{bar}{r_bar}'], where\n            l_bar='{desc}: {percentage:3.0f}%|' and\n            r_bar='| {n_fmt}/{total_fmt} [{elapsed}<{remaining}, '\n              '{rate_fmt}{postfix}]'\n            Possible vars: l_bar, bar, r_bar, n, n_fmt, total, total_fmt,\n              percentage, elapsed, elapsed_s, ncols, desc, unit,\n              rate, rate_fmt, rate_noinv, rate_noinv_fmt,\n              rate_inv, rate_inv_fmt, postfix, unit_divisor,\n              remaining, remaining_s.\n            Note that a trailing \": \" is automatically removed after {desc}\n            if the latter is empty.\n        postfix  : *, optional\n            Similar to `prefix`, but placed at the end\n            (e.g. for additional stats).\n            Note: postfix is usually a string (not a dict) for this method,\n            and will if possible be set to postfix = ', ' + postfix.\n            However other types are supported (#382).\n        unit_divisor  : float, optional\n            [default: 1000], ignored unless `unit_scale` is True.\n    \n        Returns\n        -------\n        out  : Formatted meter and stats, ready to display.\n        \"\"\"\n    \n        # sanity check: total\n        if total and n >= (total + 0.5):  # allow float imprecision (#849)\n            total = None\n    \n        # apply custom scale if necessary\n        if unit_scale and unit_scale not in (True, 1):\n            if total:\n                total *= unit_scale\n            n *= unit_scale\n            if rate:\n                rate *= unit_scale  # by default rate = 1 / self.avg_time\n            unit_scale = False\n    \n        elapsed_str = tqdm.format_interval(elapsed)\n    \n        # if unspecified, attempt to use rate = average speed\n        # (we allow manual override since predicting time is an arcane art)\n        if rate is None and elapsed:\n            rate = n / elapsed\n        inv_rate = 1 / rate if rate else None\n        format_sizeof = tqdm.format_sizeof\n        rate_noinv_fmt = ((format_sizeof(rate) if unit_scale else\n                           '{0:5.2f}'.format(rate))\n                          if rate else '?') + unit + '/s'\n        rate_inv_fmt = ((format_sizeof(inv_rate) if unit_scale else\n                         '{0:5.2f}'.format(inv_rate))\n                        if inv_rate else '?') + 's/' + unit\n        rate_fmt = rate_inv_fmt if inv_rate and inv_rate > 1 else rate_noinv_fmt\n    \n        if unit_scale:\n            n_fmt = format_sizeof(n, divisor=unit_divisor)\n            total_fmt = format_sizeof(total, divisor=unit_divisor) \\\n                if total is not None else '?'\n        else:\n            n_fmt = str(n)\n            total_fmt = str(total) if total is not None else '?'\n    \n        try:\n            postfix = ', ' + postfix if postfix else ''\n        except TypeError:\n            pass\n    \n        remaining = (total - n) / rate if rate and total else 0\n        remaining_str = tqdm.format_interval(remaining) if rate else '?'\n    \n        # format the stats displayed to the left and right sides of the bar\n        if prefix:\n            # old prefix setup work around\n>           bool_prefix_colon_already = (prefix[-2:] == \": \")\nE           TypeError: 'int' object is not subscriptable\n\ntqdm/std.py:423: TypeError\ndef posttest():\n        if getattr(tqdm, \"_instances\", False):\n            n = len(tqdm._instances)\n            if n:\n                tqdm._instances.clear()\n>               raise EnvironmentError(\n                    \"{0} `tqdm` instances still in existence POST-test\".format(n))\nE               OSError: 1 `tqdm` instances still in existence POST-test\n\ntqdm/tests/tests_tqdm.py:141: OSError",
+            "phases": [
+              "call",
+              "teardown"
+            ]
+          },
+          {
+            "name": "test_enumerate_numpy",
+            "class": "tqdm.tests.tests_contrib",
+            "duration_seconds": 0.001,
+            "state": "passed",
+            "traceback": "",
+            "phases": [
+              "call"
+            ]
+          },
+          {
+            "name": "test_zip",
+            "class": "tqdm.tests.tests_contrib",
+            "duration_seconds": 0.001,
+            "state": "passed",
+            "traceback": "",
+            "phases": [
+              "call"
+            ]
+          },
+          {
+            "name": "test_map",
+            "class": "tqdm.tests.tests_contrib",
+            "duration_seconds": 0.001,
+            "state": "passed",
+            "traceback": "",
+            "phases": [
+              "call"
+            ]
+          }
+        ],
+        "runner_image": "sha256:336d774f071f66cd9c5456c896b5e0d80b8f8f09504af458e9986f8a554fe07d",
+        "source_sha256": "2214e7e29722a6d2be4a35c3e0efdd04867bfb66a713ec12fe9f2044fc8ef6dc",
+        "assets_sha256": "afdd316a04d7d07a7c618d602e4feb3c7c0b7c31d844723273a165109a87089a",
+        "report_sha256": "0604ffbc4affcbb691a009f9a8c0003e5b5404e5ed4d298f0f0afc20900b2574",
+        "verified": false
+      },
+      "corrected": {
+        "exit_code": 0,
+        "tests": [
+          {
+            "name": "test_enumerate",
+            "class": "tqdm.tests.tests_contrib",
+            "duration_seconds": 0.13,
+            "state": "passed",
+            "traceback": "",
+            "phases": [
+              "call"
+            ]
+          },
+          {
+            "name": "test_enumerate_numpy",
+            "class": "tqdm.tests.tests_contrib",
+            "duration_seconds": 0.002,
+            "state": "passed",
+            "traceback": "",
+            "phases": [
+              "call"
+            ]
+          },
+          {
+            "name": "test_zip",
+            "class": "tqdm.tests.tests_contrib",
+            "duration_seconds": 0.002,
+            "state": "passed",
+            "traceback": "",
+            "phases": [
+              "call"
+            ]
+          },
+          {
+            "name": "test_map",
+            "class": "tqdm.tests.tests_contrib",
+            "duration_seconds": 0.002,
+            "state": "passed",
+            "traceback": "",
+            "phases": [
+              "call"
+            ]
+          }
+        ],
+        "runner_image": "sha256:336d774f071f66cd9c5456c896b5e0d80b8f8f09504af458e9986f8a554fe07d",
+        "source_sha256": "d3f8f3dcbc43ef2c6f4bb5b6ae4f155a066792e94355053ca18ebc30a70a19ea",
+        "assets_sha256": "afdd316a04d7d07a7c618d602e4feb3c7c0b7c31d844723273a165109a87089a",
+        "report_sha256": "db41e5879c1902ffc4fad372cab0b743728dbe31bb61fa2169b4328431f937ed",
+        "verified": true
+      }
+    }
+  }
+}

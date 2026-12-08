@@ -1,0 +1,42 @@
+{
+  "checked_at": 1796266449.947057,
+  "persistent": true,
+  "loopback_only": true,
+  "port": 55432,
+  "backend": "PostgreSQL",
+  "authentication": "SCRAM-SHA-256",
+  "runtime_superuser_createdb_createrole": [
+    false,
+    false,
+    false
+  ],
+  "runtime_ddl_denied": true,
+  "durability": {
+    "fsync": "on",
+    "synchronous_commit": "on",
+    "full_page_writes": "on",
+    "password_encryption": "scram-sha-256",
+    "listen_addresses": "127.0.0.1"
+  },
+  "copied_from_existing_sqlite": {
+    "schema_version": 1,
+    "users": 5,
+    "projects": 10,
+    "sessions": 9,
+    "snapshots": 13,
+    "jobs": 8,
+    "patches": 0
+  },
+  "counts": {
+    "schema_version": 1,
+    "users": 5,
+    "projects": 10,
+    "sessions": 9,
+    "snapshots": 13,
+    "work_items": 0,
+    "jobs": 8,
+    "patches": 0
+  },
+  "deployment": false,
+  "credentials_in_report": false
+}

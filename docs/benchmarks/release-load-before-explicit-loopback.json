@@ -1,0 +1,14 @@
+{
+  "scope": "Local HTTP API plus restricted-role PostgreSQL readiness. Redis/AI/container load is NOT validated by this probe.",
+  "requests": 120,
+  "concurrency": 8,
+  "elapsed_seconds": 4.369,
+  "passed": false,
+  "http_passed": true,
+  "latency_target_p95_ms": 1000,
+  "p50_ms": 73.61500000000001,
+  "p95_ms": 2363.42,
+  "maximum_ms": 3284.13,
+  "errors": [],
+  "sustained_capacity_or_production_certified": false
+}

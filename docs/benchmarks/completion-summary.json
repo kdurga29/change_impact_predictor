@@ -1,0 +1,245 @@
+{
+  "scope": "Every Python test file attempted sequentially, with deferred ML and PostgreSQL files replaced by their fresh isolated results; no duplicate test counts.",
+  "counts": {
+    "tests": 117,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 6,
+    "passed": 111
+  },
+  "batches": [
+    {
+      "file": "tests/test_api.py",
+      "evidence": ".codepulse/sequential-tests/test_api.xml",
+      "counts": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/test_benchmark_audit.py",
+      "evidence": ".codepulse/sequential-tests/test_benchmark_audit.xml",
+      "counts": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/test_candidate_edits.py",
+      "evidence": ".codepulse/sequential-tests/test_candidate_edits.xml",
+      "counts": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/test_durable_worker.py",
+      "evidence": ".codepulse/sequential-tests/test_durable_worker.xml",
+      "counts": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 2
+      }
+    },
+    {
+      "file": "tests/test_engine.py",
+      "evidence": ".codepulse/sequential-tests/test_engine.xml",
+      "counts": {
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/test_evaluation.py",
+      "evidence": ".codepulse/sequential-tests/test_evaluation.xml",
+      "counts": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/test_gnn.py",
+      "evidence": "docs/benchmarks/completion-ml-unit.xml",
+      "counts": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/test_integrations.py",
+      "evidence": ".codepulse/sequential-tests/test_integrations.xml",
+      "counts": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/test_investigation_lifecycle.py",
+      "evidence": ".codepulse/sequential-tests/test_investigation_lifecycle.xml",
+      "counts": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/test_mcp.py",
+      "evidence": "docs/benchmarks/completion-semantic-mcp.xml",
+      "counts": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/test_platform.py",
+      "evidence": ".codepulse/sequential-tests/test_platform.xml",
+      "counts": {
+        "tests": 27,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/test_postgres.py",
+      "evidence": "docs/benchmarks/completion-postgres.json",
+      "counts": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/test_process_limits.py",
+      "evidence": ".codepulse/sequential-tests/test_process_limits.xml",
+      "counts": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/test_production_configuration.py",
+      "evidence": ".codepulse/sequential-tests/test_production_configuration.xml",
+      "counts": {
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/test_redis_runtime.py",
+      "evidence": ".codepulse/sequential-tests/test_redis_runtime.xml",
+      "counts": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 1
+      }
+    },
+    {
+      "file": "tests/test_release_grounding.py",
+      "evidence": ".codepulse/sequential-tests/test_release_grounding.xml",
+      "counts": {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/test_resolution.py",
+      "evidence": ".codepulse/sequential-tests/test_resolution.xml",
+      "counts": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/test_runtime_integrations.py",
+      "evidence": ".codepulse/sequential-tests/test_runtime_integrations.xml",
+      "counts": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 3
+      }
+    },
+    {
+      "file": "tests/test_sandbox.py",
+      "evidence": ".codepulse/sequential-tests/test_sandbox.xml",
+      "counts": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/test_semantic_runtime.py",
+      "evidence": "docs/benchmarks/completion-semantic.xml",
+      "counts": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/test_vector_store.py",
+      "evidence": ".codepulse/sequential-tests/test_vector_store.xml",
+      "counts": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/test_worker_sql_contracts.py",
+      "evidence": ".codepulse/sequential-tests/test_worker_sql_contracts.xml",
+      "counts": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/test_workflow_controls.py",
+      "evidence": ".codepulse/sequential-tests/test_workflow_controls.xml",
+      "counts": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    }
+  ],
+  "all_optional_acceptance_passed": false,
+  "remaining_live_tests": "2 durable Redis worker tests, 1 Redis TTL/rate-limit test, 3 Ollama/Docker integration tests retain existing opt-in skips.",
+  "gnn_training_experiments_repeated": false
+}

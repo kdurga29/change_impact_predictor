@@ -1,0 +1,39 @@
+{
+  "default_model": {
+    "model": "qwen2.5-coder:1.5b-instruct-q4_K_M",
+    "status": "timed_out",
+    "deadline_seconds": 60,
+    "elapsed_seconds": 60.061,
+    "error": "ModelUnavailable: Local model timed out.",
+    "unload": true
+  },
+  "fallback": {
+    "before": {
+      "total_physical_mib": 5989,
+      "free_physical_mib": 528,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 776
+    },
+    "generation": {
+      "text": "{\n  \"status\": \"ready\"\n}",
+      "model": "qwen2.5-coder:0.5b-instruct-q4_K_M",
+      "provider": "ollama",
+      "elapsed_seconds": 12.075,
+      "verified": false,
+      "generated_tokens": 10,
+      "prompt_tokens": 43,
+      "load_seconds": 10.838961596,
+      "generation_seconds": 0.305298,
+      "prompt_seconds": 0.297038,
+      "first_token_seconds": 11.749,
+      "completion": "complete"
+    },
+    "passed": true,
+    "after": {
+      "total_physical_mib": 5989,
+      "free_physical_mib": 609,
+      "total_commit_mib": 18711,
+      "free_commit_mib": 592
+    }
+  }
+}

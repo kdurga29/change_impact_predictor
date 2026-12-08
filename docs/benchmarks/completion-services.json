@@ -1,0 +1,53 @@
+{
+  "checked_at": 1796547229.5929554,
+  "memory": {
+    "total_physical_mib": 5989,
+    "free_physical_mib": 1035,
+    "total_commit_mib": 14181,
+    "free_commit_mib": 4898
+  },
+  "checks": {
+    "redis_ping": {
+      "passed": false,
+      "error_type": "TimeoutError",
+      "seconds": 1.377
+    },
+    "ollama_models": {
+      "passed": false,
+      "error_type": "URLError",
+      "seconds": 2.148
+    },
+    "api_ready": {
+      "passed": false,
+      "error_type": "URLError",
+      "seconds": 2.107
+    },
+    "frontend_proxy": {
+      "passed": false,
+      "error_type": "URLError",
+      "seconds": 2.099
+    },
+    "configured_postgres": {
+      "passed": false,
+      "error_type": "ConnectionTimeout",
+      "seconds": 3.353
+    },
+    "wsl_status": {
+      "passed": true,
+      "result": "  NAME      STATE           VERSION\r\n* Ubuntu    Stopped         2\r\n",
+      "seconds": 0.08
+    },
+    "docker_execution": {
+      "passed": false,
+      "state": "not validated",
+      "reason": "Configured Docker execution uses WSL; this bounded probe does not start a guest or run containers."
+    },
+    "durable_worker_recovery": {
+      "passed": false,
+      "state": "not validated",
+      "reason": "Requires healthy Redis and a separately running durable supervisor; no recovery result is inferred from API readiness."
+    }
+  },
+  "live_inference_verified": false,
+  "limitation": "Service discovery is not inference, worker recovery or container execution acceptance. No WSL guest or AI model was started by this probe."
+}

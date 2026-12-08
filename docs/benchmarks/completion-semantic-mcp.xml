@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="27.186" timestamp="2026-12-06T09:28:10.099008+05:30" hostname="Durga"><testcase classname="tests.test_mcp" name="test_mcp_stdio_client" time="25.270" /></testsuite></testsuites>

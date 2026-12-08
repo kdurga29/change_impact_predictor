@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="25.815" timestamp="2026-12-06T09:27:12.679678+05:30" hostname="Durga"><testcase classname="tests.test_semantic_runtime" name="test_real_code_embeddings_and_persistent_vector_retrieval" time="25.523" /></testsuite></testsuites>
