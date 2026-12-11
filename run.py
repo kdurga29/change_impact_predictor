@@ -52,7 +52,8 @@ if __name__ == '__main__':
             worker = subprocess.Popen([sys.executable, '-m', 'codepulse.worker'],
                                       creationflags=subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0)
         try:
-            uvicorn.run('codepulse.api:app',host='127.0.0.1',port=args.port)
+            uvicorn.run('codepulse.api:app',host=os.getenv('CODEPULSE_WEB_HOST','127.0.0.1'),port=args.port,
+                        workers=1, log_level=os.getenv('CODEPULSE_LOG_LEVEL','info'))
         finally:
             if worker:
                 worker.terminate()

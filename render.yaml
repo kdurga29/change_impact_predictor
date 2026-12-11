@@ -1,0 +1,77 @@
+services:
+  - type: web
+    name: codepulse-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python scripts/verify_render_env.py && python scripts/render_migrate.py
+    startCommand: python run.py --profile standard --with-worker --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: CODEPULSE_ENV
+        value: production
+      - key: CODEPULSE_WEB_HOST
+        value: 0.0.0.0
+      - key: CODEPULSE_DATABASE_URL
+        sync: false
+      - key: CODEPULSE_MIGRATION_DATABASE_URL
+        sync: false
+      - key: CODEPULSE_REDIS_URL
+        fromService:
+          type: keyvalue
+          name: codepulse-redis
+          property: connectionString
+      - key: CODEPULSE_ALLOWED_ORIGINS
+        sync: false
+      - key: CODEPULSE_JOB_BACKEND
+        value: redis
+      - key: CODEPULSE_MAX_ACTIVE_WORKERS
+        value: "1"
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: MKL_NUM_THREADS
+        value: "1"
+      - key: CODEPULSE_RUNTIME_PROFILE
+        value: standard
+      - key: CODEPULSE_PUBLIC_REGISTRATION
+        value: "0"
+      - key: CODEPULSE_EMBEDDING_MODEL
+        value: ""
+      - key: CODEPULSE_OLLAMA_MODEL
+        value: ""
+      - key: CODEPULSE_SANDBOX_VALIDATED
+        value: "0"
+      - key: KINDE_CLIENT_ID
+        sync: false
+      - key: KINDE_CLIENT_SECRET
+        sync: false
+      - key: KINDE_ISSUER_URL
+        sync: false
+      - key: KINDE_SITE_URL
+        sync: false
+      - key: KINDE_POST_LOGIN_REDIRECT_URL
+        sync: false
+      - key: KINDE_POST_LOGOUT_REDIRECT_URL
+        sync: false
+      - key: KINDE_AUDIENCE
+        sync: false
+
+  - type: web
+    name: codepulse-frontend
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile.frontend
+    dockerContext: .
+    envVars:
+      - key: CODEPULSE_API_URL
+        sync: false
+      - key: NODE_OPTIONS
+        value: --max-old-space-size=384
+
+  - type: keyvalue
+    name: codepulse-redis
+    plan: free
+    ipAllowList: []
+    maxmemoryPolicy: noeviction
+    persistenceMode: off

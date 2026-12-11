@@ -44,6 +44,39 @@ To exercise the production frontend locally, build with `CODEPULSE_API_URL=http:
 
 ## Production preparation
 
+### Free Render + Neon deployment profile
+
+The repository includes [render.yaml](../render.yaml) for a no-paid-service
+portfolio deployment: a free Python API web service, a free Docker frontend web
+service, and a free Render Key Value instance for Redis-compatible dispatch.
+Neon PostgreSQL is external and must be provisioned separately. Render's free
+Key Value is in-memory, so Redis is only a wake-up/lease layer here; durable
+work items and results remain in Neon, and a Redis restart can delay queued
+work until reconciliation.
+
+Before creating the Blueprint, run [deploy/neon-init.sql](../deploy/neon-init.sql)
+as the Neon database owner with `CODEPULSE_MIGRATION_PASSWORD` and
+`CODEPULSE_RUNTIME_PASSWORD` supplied in the local process environment. Then
+enter the following values in Render as secret environment variables; do not
+commit them or place them in `NEXT_PUBLIC_*` variables:
+
+- `CODEPULSE_DATABASE_URL`: Neon URL for `codepulse_app` with `sslmode=require`.
+- `CODEPULSE_MIGRATION_DATABASE_URL`: Neon URL for `codepulse_migrate`.
+- `CODEPULSE_ALLOWED_ORIGINS`: the exact HTTPS frontend origin.
+- Frontend `CODEPULSE_API_URL`: the exact HTTPS API service URL.
+- `KINDE_CLIENT_ID`, `KINDE_CLIENT_SECRET`, `KINDE_ISSUER_URL`,
+  `KINDE_SITE_URL`, `KINDE_POST_LOGIN_REDIRECT_URL`,
+  `KINDE_POST_LOGOUT_REDIRECT_URL`, and `KINDE_AUDIENCE`.
+
+The free API build validates these variables without printing values, runs
+[scripts/verify_render_env.py](../scripts/verify_render_env.py), and initializes
+schema migrations through [scripts/render_migrate.py](../scripts/render_migrate.py)
+using only the migration-owner URL. The running API uses only the restricted
+runtime URL. `CODEPULSE_RUNTIME_PROFILE=standard`, one worker, one BLAS thread,
+and empty model/sandbox variables keep the 512 MB service free of AI weights,
+Ollama, Docker execution, and high-memory embedding imports. Configure separate
+AI hosting later before enabling any AI variables.
+
 Docker is healthy after WSL recovery. Ubuntu's Docker Compose 2.40.3 plugin was installed and `docker compose config --quiet` passes for the existing configuration with nonproduction fixture settings. No application stack was started or deployed. Do not equate configuration validation or a successful frontend build with deployment approval. Review [security gates](./security.md) first. An approved future deployment requires a strong hex-only `POSTGRES_PASSWORD` (avoids URL-encoding issues) and an HTTPS `CODEPULSE_ALLOWED_ORIGINS`. PostgreSQL/Redis are private services. The API migration job must finish before API startup; readiness checks verify database schema/connectivity and Redis.
 
 The frontend image builds its API proxy target as `http://api:8000`. A locally built frontend uses the `CODEPULSE_API_URL` present during `npm run build`; rebuild when changing that target. Only port 3000 is bound to loopback in Compose. The included Caddy example terminates HTTPS on a separately configured host. Keep imported execution disabled and never mount the Docker socket into the web/API services. Use one API worker until durable job coordination is implemented. No service is published and no infrastructure is provisioned by this upgrade.
