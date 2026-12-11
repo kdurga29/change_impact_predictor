@@ -9,12 +9,14 @@ from sqlalchemy.orm import declarative_base, sessionmaker
 
 Base = declarative_base()
 
-# Runtime access for tables whose needs differ from the normal application DML
-# grant established by the PostgreSQL bootstrap. Keep recovery data least-
-# privilege: it is only selected, inserted, and deleted by account workflows.
+# Runtime access for tables whose needs differ from normal application DML.
+# The migration role grants ordinary application tables CRUD access, while
+# account-recovery/identity data intentionally omits UPDATE and schema_version
+# is read-only at runtime.
 RUNTIME_TABLE_PRIVILEGES = {
     'recovery_codes': ('SELECT', 'INSERT', 'DELETE'),
     'oauth_identities': ('SELECT', 'INSERT', 'DELETE'),
+    'schema_version': ('SELECT',),
 }
 
 
@@ -190,16 +192,26 @@ def _ensure_runtime_privileges(connection):
     preparer = connection.dialect.identifier_preparer
     qualified_schema = preparer.quote(schema)
     inspector = inspect(connection)
-    for table, privileges in RUNTIME_TABLE_PRIVILEGES.items():
-        if inspector.has_table(table, schema=schema):
-            qualified_table = preparer.quote(table)
-            grants = ', '.join(privileges)
-            connection.exec_driver_sql(
-                f'REVOKE ALL PRIVILEGES ON TABLE {qualified_schema}.{qualified_table} FROM codepulse_app'
-            )
-            connection.exec_driver_sql(
-                f'GRANT {grants} ON TABLE {qualified_schema}.{qualified_table} TO codepulse_app'
-            )
+    for table in inspector.get_table_names(schema=schema):
+        qualified_table = preparer.quote(table)
+        privileges = RUNTIME_TABLE_PRIVILEGES.get(
+            table, ('SELECT', 'INSERT', 'UPDATE', 'DELETE'))
+        grants = ', '.join(privileges)
+        connection.exec_driver_sql(
+            f'REVOKE ALL PRIVILEGES ON TABLE {qualified_schema}.{qualified_table} FROM codepulse_app'
+        )
+        connection.exec_driver_sql(
+            f'GRANT {grants} ON TABLE {qualified_schema}.{qualified_table} TO codepulse_app'
+        )
+    sequence_names = connection.execute(text(
+        'SELECT sequence_name FROM information_schema.sequences '
+        'WHERE sequence_schema=:schema'
+    ), {'schema': schema}).scalars()
+    for sequence in sequence_names:
+        qualified_sequence = preparer.quote(sequence)
+        connection.exec_driver_sql(
+            f'GRANT USAGE, SELECT ON SEQUENCE {qualified_schema}.{qualified_sequence} TO codepulse_app'
+        )
     # ALTER DEFAULT PRIVILEGES only affects future objects owned by the current
     # migration principal in this schema; it does not give the app role DDL.
     connection.exec_driver_sql(
