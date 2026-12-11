@@ -7,7 +7,7 @@ export async function api<T>(path: string, data?: unknown, method?: string, opti
   let timedOut=false;
   const timer=setTimeout(()=>{timedOut=true;controller.abort();},options.timeoutMs??235000);
   try {
-  const response = await fetch(`/api${path}`, { method: method || (data === undefined ? 'GET' : 'POST'), signal:controller.signal,
+  const response = await fetch(`/api/backend${path}`, { method: method || (data === undefined ? 'GET' : 'POST'), signal:controller.signal,
     headers: data instanceof File ? {} : {'Content-Type':'application/json'},
     body: data === undefined ? undefined : data instanceof File ? data : JSON.stringify(data), credentials:'same-origin' });
   const text=await response.text();

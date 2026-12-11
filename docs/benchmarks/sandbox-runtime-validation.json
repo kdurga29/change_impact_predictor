@@ -1,0 +1,45 @@
+{
+  "status": "passed",
+  "attestation": {
+    "daemon_id": "53c68359-dadd-462d-bada-e6e1314bee29",
+    "policy_sha256": "440e3bd1d7be6b2cbeabf28efa5d84b813cc0948efef6c8e3c2cd94d1c559458",
+    "validated_at": 1796836078.143293,
+    "images": {
+      "sha256:65051a60627046a8af05453554cfb6df6538aec1c8e593ea904a95acaedcf17d": true,
+      "sha256:336d774f071f66cd9c5456c896b5e0d80b8f8f09504af458e9986f8a554fe07d": true
+    },
+    "default_image": "sha256:65051a60627046a8af05453554cfb6df6538aec1c8e593ea904a95acaedcf17d"
+  },
+  "engine_version": "29.1.3",
+  "kernel": "6.18.58.1-microsoft-standard-WSL2",
+  "security_options": [
+    "name=seccomp,profile=builtin",
+    "name=userns",
+    "name=cgroupns"
+  ],
+  "isolation_run": {
+    "exit_code": 0,
+    "tests": [
+      {
+        "name": "test_isolation",
+        "class": "test_isolation",
+        "duration_seconds": 0.007,
+        "state": "passed",
+        "traceback": "",
+        "phases": [
+          "call"
+        ]
+      }
+    ],
+    "runner_image": "sha256:65051a60627046a8af05453554cfb6df6538aec1c8e593ea904a95acaedcf17d",
+    "source_sha256": "ca475cbff92983f0471cb66c107089acc03c6eca969dd0486ed787ad4707f3cf",
+    "assets_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "report_sha256": "0901385e148f489793c4805c8b3b39c9bf3e276203e895cb19b7dce2dd504797",
+    "verified": true
+  },
+  "timeout_enforced": true,
+  "oom_enforced": true,
+  "cleanup_verified": true,
+  "elapsed_seconds": 9.60181660001399,
+  "limitation": "Measured local containment checks, not an exhaustive kernel/container escape audit."
+}

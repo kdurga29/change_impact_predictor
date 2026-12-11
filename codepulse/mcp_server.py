@@ -76,5 +76,7 @@ def resolution_report(files: dict[str, str]) -> dict:
     return index_report(files)[4]
 if __name__=='__main__':
     from codepulse.retrieval import initialize_semantic
-    initialize_semantic()
+    # Windows FAISS may block if its native library is first imported after the
+    # MCP loop starts. Initialize that library only; CodeBERT weights stay lazy.
+    initialize_semantic(load_encoder=False)
     mcp.run()

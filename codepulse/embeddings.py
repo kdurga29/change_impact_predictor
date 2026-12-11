@@ -1,6 +1,7 @@
 """Offline, code-model embeddings using Hugging Face's built-in architectures."""
 import hashlib
 import json
+import os
 from pathlib import Path
 import numpy as np
 
@@ -26,7 +27,8 @@ class CodeEncoder:
         self.fingerprint = fingerprint(directory)
         self.directory, self.max_tokens = str(directory), max_tokens
         self.torch = torch
-        torch.set_num_threads(2)
+        self.batch_size = 1 if os.getenv('CODEPULSE_RUNTIME_PROFILE') == 'light-ai' else 4
+        torch.set_num_threads(1 if os.getenv('CODEPULSE_RUNTIME_PROFILE') == 'light-ai' else 2)
         self.tokenizer = AutoTokenizer.from_pretrained(directory, local_files_only=True, trust_remote_code=False)
         safetensors = any(Path(directory).glob('*.safetensors'))
         if not safetensors:
@@ -41,10 +43,10 @@ class CodeEncoder:
     def encode(self, texts, **kwargs):
         batches = []
         control = kwargs.get('control')
-        for offset in range(0, len(texts), 4):
+        for offset in range(0, len(texts), self.batch_size):
             if control:
                 control.check()
-            tokens = self.tokenizer(texts[offset:offset+4], padding=True, truncation=True,
+            tokens = self.tokenizer(texts[offset:offset+self.batch_size], padding=True, truncation=True,
                                     max_length=self.max_tokens, return_tensors='pt')
             with self.torch.inference_mode():
                 hidden = self.model(**tokens).last_hidden_state
@@ -53,6 +55,6 @@ class CodeEncoder:
                 pooled = self.torch.nn.functional.normalize(pooled, p=2, dim=1)
             batches.append(pooled.cpu().numpy().astype('float32'))
             if control:
-                control.update('retrieval', 20 + int(20 * min(offset+4, len(texts))/len(texts)),
-                               f'Encoding source shortlist: {min(offset+4, len(texts))} of {len(texts)} chunks')
+                control.update('retrieval', 20 + int(20 * min(offset+self.batch_size, len(texts))/len(texts)),
+                               f'Encoding source shortlist: {min(offset+self.batch_size, len(texts))} of {len(texts)} chunks')
         return np.concatenate(batches) if batches else np.empty((0, self.model.config.hidden_size), dtype='float32')

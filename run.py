@@ -2,25 +2,37 @@ import uvicorn
 from contextlib import nullcontext
 if __name__ == '__main__':
     import logging
+    from codepulse.env import load_local_env
+    load_local_env()
     logging.basicConfig(level=logging.INFO, format='%(asctime)s %(name)s %(levelname)s %(message)s')
     import argparse
     parser=argparse.ArgumentParser()
     parser.add_argument('--local-integrations',action='store_true')
-    parser.add_argument('--profile',choices=['standard','full-ai'],default='standard')
+    parser.add_argument('--profile',choices=['standard','light-ai','full-ai'],default='standard')
     parser.add_argument('--port',type=int,default=8000)
     parser.add_argument('--with-worker',action='store_true',help='Run a separate durable worker with this local API')
     parser.add_argument('--postgres',action='store_true',help='Use the prepared local PostgreSQL production-candidate database')
     args=parser.parse_args()
     import os
+    if args.local_integrations and args.profile == 'light-ai':
+        parser.error('--local-integrations cannot be combined with --profile light-ai.')
     args.local_integrations = args.local_integrations or args.profile=='full-ai'
-    os.environ['CODEPULSE_RUNTIME_PROFILE']='full-ai' if args.local_integrations else 'standard'
-    if not args.local_integrations:
-        for name in ('CODEPULSE_OLLAMA_MODEL','CODEPULSE_EMBEDDING_MODEL','CODEPULSE_SANDBOX_VALIDATED'):
+    profile='full-ai' if args.local_integrations else args.profile
+    os.environ['CODEPULSE_RUNTIME_PROFILE']=profile
+    if profile == 'light-ai':
+        from codepulse.local_runtime import configure_light
+        configure_light()
+    elif profile == 'standard':
+        for name in ('CODEPULSE_OLLAMA_MODEL','CODEPULSE_EMBEDDING_MODEL',
+                     'CODEPULSE_EMBEDDING_BACKEND','CODEPULSE_OLLAMA_AUTOSTART',
+                     'CODEPULSE_SANDBOX_VALIDATED'):
             os.environ.pop(name,None)
     for name in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS'):
         os.environ.setdefault(name,'1')
     if not 1<=args.port<=65535:
         parser.error('Port must be 1-65535.')
+    if args.postgres and profile != 'full-ai':
+        parser.error('--postgres requires --profile full-ai.')
     if args.local_integrations:
         from codepulse.local_runtime import services
     with services() if args.local_integrations else nullcontext():

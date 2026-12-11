@@ -11,6 +11,7 @@ import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 from codepulse_core.engine import index
+from codepulse.model_lifecycle import MODEL_LOCK, ModelMemoryUnavailable, require_model_headroom
 
 _vectors = OrderedDict()
 _lock = threading.Lock()
@@ -19,9 +20,10 @@ logger = logging.getLogger('codepulse.retrieval')
 
 def release_models():
     """Drop weight references between semantic and coding-model phases."""
-    encoder.cache_clear()
-    import gc
-    gc.collect()
+    with MODEL_LOCK:
+        encoder.cache_clear()
+        import gc
+        gc.collect()
 
 
 def semantic_window(document, query):
@@ -57,30 +59,40 @@ def chunks(files):
 
 @lru_cache(maxsize=1)
 def encoder(model):
-    if os.getenv('CODEPULSE_EMBEDDING_BACKEND') == 'transformers':
-        from codepulse.embeddings import CodeEncoder
-        return CodeEncoder(model)
-    from sentence_transformers import SentenceTransformer
-    # Administrators provision model weights explicitly. No request-triggered downloads or remote code.
-    instance = SentenceTransformer(model, local_files_only=True, trust_remote_code=False, device='cpu')
-    from codepulse.embeddings import fingerprint
-    instance.fingerprint = fingerprint(model)
-    return instance
+    with MODEL_LOCK:
+        from codepulse.model_lifecycle import (ollama_model_loaded,
+                                               unload_ollama_model_if_loaded)
+        if ollama_model_loaded() and not unload_ollama_model_if_loaded():
+            raise ModelMemoryUnavailable(
+                'Qwen is still resident in Ollama; CodeBERT stayed unloaded to avoid overlapping model memory.'
+            )
+        require_model_headroom('codebert')
+        if os.getenv('CODEPULSE_EMBEDDING_BACKEND') == 'transformers':
+            from codepulse.embeddings import CodeEncoder
+            return CodeEncoder(model)
+        from sentence_transformers import SentenceTransformer
+        # Administrators provision model weights explicitly. No request-triggered downloads or remote code.
+        instance = SentenceTransformer(model, local_files_only=True, trust_remote_code=False, device='cpu')
+        from codepulse.embeddings import fingerprint
+        instance.fingerprint = fingerprint(model)
+        return instance
 
 
-def initialize_semantic():
+def initialize_semantic(load_encoder=True):
     """Load configured native libraries before starting a threaded protocol runtime.
 
     In particular, Windows FAISS DLL initialization can block when first imported
-    after the MCP event loop has started. Missing optional models retain fallback.
+    after the MCP event loop has started. MCP preloads only this small native
+    library; large CodeBERT weights remain request-lazy unless explicitly asked.
     """
     model = os.getenv('CODEPULSE_EMBEDDING_MODEL')
     if not model:
         return False
     try:
         import faiss
-        faiss.omp_set_num_threads(2)
-        encoder(model)
+        faiss.omp_set_num_threads(1 if os.getenv('CODEPULSE_RUNTIME_PROFILE') == 'light-ai' else 2)
+        if load_encoder:
+            encoder(model)
         return True
     except (ImportError, OSError, RuntimeError, ValueError):
         return False
@@ -93,6 +105,11 @@ def vector_store(path):
 
 
 def semantic_scores(documents, query, model, control=None):
+    with MODEL_LOCK:
+        return _semantic_scores(documents, query, model, control)
+
+
+def _semantic_scores(documents, query, model, control=None):
     import faiss
     embedder = encoder(model)
     from codepulse.embeddings import fingerprint
@@ -166,8 +183,14 @@ def search(files, query, k=5, control=None):
                         embedding_model=model, semantic_candidates=len(shortlist),
                         semantic_window='At most 1000 characters around a lexical match per candidate; full source remains available.',
                         semantic_scope='Lexical shortlist of at most 12 chunks; not full-repository semantic recall.')
+        except ModelMemoryUnavailable as error:
+            info['warning'] = str(error)
         except (ImportError, OSError, RuntimeError, ValueError):
             info['warning'] = 'Local embedding model unavailable; keyword baseline used.'
+        finally:
+            # Keep the content-addressed FAISS index, not a 500 MiB in-memory
+            # transformer. The next semantic request loads it on demand again.
+            release_models()
     # Boost immediate graph neighbors of the strongest evidence, without inventing relationships.
     _, graph, _, _ = index(files)
     leading = {documents[i]['symbol'] for i in np.argsort(-scores, kind='stable')[:3] if scores[i] > 0}

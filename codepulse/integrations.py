@@ -15,6 +15,18 @@ def fetch(url,limit):
     if len(data)>limit: raise ValueError('Remote response exceeds limit.')
     return data
 
+def valid_github_ref(ref):
+    """Validate Git ref syntax without rejecting valid punctuation or using a shell."""
+    if not isinstance(ref,str) or not 1<=len(ref)<=160:
+        return False
+    if (ref=='@' or ref.startswith(('.', '/')) or ref.endswith(('/', '.')) or
+            '//' in ref or '..' in ref or '@{' in ref):
+        return False
+    if any(ord(char)<32 or ord(char)==127 or char in ' ~^:?*[\\' for char in ref):
+        return False
+    return all(component and not component.startswith('.') and not component.endswith('.lock')
+               for component in ref.split('/'))
+
 def github_archive(url,ref=None):
     p=urllib.parse.urlsplit(url)
     if p.scheme!='https' or p.netloc!='github.com' or p.query or p.fragment: raise ValueError('Use a public https://github.com/owner/repository URL.')
@@ -23,7 +35,7 @@ def github_archive(url,ref=None):
     owner,repo=parts
     if not ref:
         ref=json.loads(fetch(f'https://api.github.com/repos/{owner}/{repo}',1000000))['default_branch']
-    if not re.fullmatch(r'[A-Za-z0-9_./-]{1,160}',ref) or '..' in ref: raise ValueError('Invalid branch or commit.')
+    if not valid_github_ref(ref): raise ValueError('Invalid branch or commit.')
     return fetch(f'https://codeload.github.com/{owner}/{repo}/zip/{urllib.parse.quote(ref,safe="")}',12*1024*1024)
 
 
@@ -89,6 +101,9 @@ def assistant(files,query,timeout=30,observations=None,prepared=None,control=Non
     passages=grounded_passages(files,evidence,query)
     if not passages:
         return {'evidence':evidence,'answer':'I cannot establish an answer from the available source excerpts.','mode':'retrieval only','retrieval':retrieval}
+    if os.getenv('CODEPULSE_RUNTIME_PROFILE') in {'light-ai', 'full-ai'}:
+        from codepulse.retrieval import release_models
+        release_models()
     schema={'type':'object','properties':{'selections':{'type':'array','minItems':0,'maxItems':3,
                 'items':{'type':'integer','enum':list(range(len(passages))) }}, 'uncertain':{'type':'boolean'}},
             'required':['selections','uncertain'],'additionalProperties':False}

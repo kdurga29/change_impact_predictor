@@ -21,24 +21,24 @@
       "sha256": "2430f1a2ad2982d0067885488a4c89e21ad1d7c83b115ba8f1b20acc88dfaea8"
     },
     "sessions": {
-      "count": 9,
-      "sha256": "eb39b389474ec27c25742ebc4329ce9ea1f34c4b28fbd5e149186e3900978be4"
+      "count": 19,
+      "sha256": "457f49d89565370b6fd5951312dc27fb8c9a790564e1beb97e9ac12d28850a35"
     },
     "snapshots": {
       "count": 13,
       "sha256": "10b59e5a2011bf5a7b3a7830f70cd1a1e72a19e5915c35026306df0310c9e52c"
     },
     "users": {
-      "count": 5,
-      "sha256": "e26d36277baf7d47013875380c7919da05f35ae0ba32f6d2b030bfd279b3aea3"
+      "count": 15,
+      "sha256": "6540acdfd7a896e79b3240b4513aab0b8f7e273d5824457af5b90b7fa3e02ceb"
     },
     "work_items": {
       "count": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     }
   },
-  "elapsed_seconds": 6.941,
-  "local_retention_days": 7,
+  "elapsed_seconds": 4.78,
+  "backup_retention": "operator-managed; older backups are not deleted automatically",
   "external_backup_or_host_recovery_certified": false,
   "plaintext_retained": false
 }

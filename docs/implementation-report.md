@@ -310,7 +310,7 @@ Earlier checks reported Ubuntu as running while guest commands timed out. The la
 
 Existing SQLite records were copied into persistent SCRAM-authenticated PostgreSQL 18; SQLite remains intact. The runtime role is not a superuser and cannot create databases, roles or schema objects. Fsync, synchronous commit and full-page writes are enabled. The ignored credential profile has current-user directory ACLs; reports contain no credentials. [Configuration/migration](./benchmarks/production-database.json).
 
-A real dump was encrypted with current-user Windows DPAPI, decrypted and restored into a fresh temporary database in this project-owned cluster. Every table count/hash matched; temporary plaintext was removed. Seven-day local pruning runs with backup creation. This is not scheduled external backup/disaster-recovery certification; DPAPI recovery depends on the operator's Windows keys. [Encrypted restore](./benchmarks/production-encrypted-restore.json).
+A real dump was encrypted with current-user Windows DPAPI, decrypted and restored into a fresh temporary database in this project-owned cluster. Every table count/hash matched; temporary plaintext was removed. Encrypted backups are operator-managed and are not automatically pruned. This is not scheduled external backup/disaster-recovery certification; DPAPI recovery depends on the operator's Windows keys. [Encrypted restore](./benchmarks/production-encrypted-restore.json).
 
 ### Measurements
 

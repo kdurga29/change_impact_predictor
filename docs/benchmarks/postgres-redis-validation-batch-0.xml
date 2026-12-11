@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="1" tests="8" time="133.137" timestamp="2026-12-09T22:52:36.567320+05:30" hostname="Durga"><testcase classname="tests.test_postgres" name="test_postgresql_migration_and_project_workflow" time="2.374" /><testcase classname="tests.test_postgres" name="test_postgresql_migration_is_idempotent" time="0.757" /><testcase classname="tests.test_postgres_security" name="test_real_role_separation_migrations_and_scram_authentication" time="2.991" /><testcase classname="tests.test_postgres_security" name="test_runtime_account_login_persistence_and_restore" time="3.275" /><testcase classname="tests.test_postgres_security" name="test_actual_restricted_production_startup_and_secure_auth" time="5.861" /><testcase classname="tests.test_postgres_workers" name="test_two_actual_postgres_supervisors_coordinate_without_duplicate_execution" time="80.978"><failure message="AssertionError: [{'id': '493d5df2223e4d499ccfd0e1994fe927', 'state': 'queued', 'progress': 0, 'message': 'Recovered after an interrupt... ...}, {'id': 'b4a739f1289741d48693ed9a659eca2c', 'state': 'running', 'progress': 0, 'message': 'Worker started', ...}]&#10;assert False&#10; +  where False = all(&lt;generator object test_two_actual_postgres_supervisors_coordinate_without_duplicate_execution.&lt;locals&gt;.&lt;genexpr&gt; at 0x0000021FA5983780&gt;)">postgres_client = &lt;starlette.testclient.TestClient object at 0x0000021FA566E210&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x0000021FA59A5850&gt;
+tmp_path = WindowsPath('C:/Users/dmbbs/AppData/Local/Temp/vscode-agent-codex-sandbox-dlh8Qn/pytest-of-dmbbs/pytest-22/test_two_actual_postgres_super0')
+
+    def test_two_actual_postgres_supervisors_coordinate_without_duplicate_execution(postgres_client,monkeypatch,tmp_path):
+        enable(monkeypatch)
+        keys=[]
+        for _ in range(2):
+            owner,project,snapshot=source_job()
+            for _ in range(2):keys.append(worker.enqueue(owner.id,project.id,'investigation',{'snapshot_id':snapshot.id,'question':'f'},60))
+        handles=[(tmp_path/('supervisor-'+str(i)+'.log')).open('wb') for i in range(2)]
+        processes=[subprocess.Popen([sys.executable,'-m','codepulse.worker'],stdout=h,stderr=h) for h in handles]
+        heartbeat_count=0;maximum_running=0
+        try:
+            deadline=time.monotonic()+80
+            while time.monotonic()&lt;deadline:
+                heartbeat_count=max(heartbeat_count,len(list(worker.client().scan_iter(worker.prefix()+'heartbeat:*'))))
+                with storage.session() as db:
+                    maximum_running=max(maximum_running,db.scalar(select(func.count()).select_from(storage.WorkItem).where(storage.WorkItem.state=='running')))
+                states=[worker.view(key) for key in keys]
+                if all(s['state'] in worker.TERMINAL for s in states):break
+                time.sleep(.15)
+            assert heartbeat_count==2
+            assert maximum_running&lt;=1 # A global resource budget, not one child per supervisor.
+&gt;           assert all(s['state']=='completed' and s['attempts']==1 and s['result']['evidence'] for s in states),states
+E           AssertionError: [{'id': '493d5df2223e4d499ccfd0e1994fe927', 'state': 'queued', 'progress': 0, 'message': 'Recovered after an interrupt... ...}, {'id': 'b4a739f1289741d48693ed9a659eca2c', 'state': 'running', 'progress': 0, 'message': 'Worker started', ...}]
+E           assert False
+E            +  where False = all(&lt;generator object test_two_actual_postgres_supervisors_coordinate_without_duplicate_execution.&lt;locals&gt;.&lt;genexpr&gt; at 0x0000021FA5983780&gt;)
+
+tests\test_postgres_workers.py:60: AssertionError</failure></testcase><testcase classname="tests.test_postgres_workers" name="test_real_supervisor_hard_deadline_fences_a_blocked_child" time="10.658" /><testcase classname="tests.test_postgres_workers" name="test_isolated_redis_daemon_restart_recovers_postgres_outbox_and_cancellation" time="0.857"><skipped type="pytest.skip" message="Explicit isolated daemon restart acceptance is not enabled.">C:\Users\dmbbs\Downloads\CodePulse\tests\test_postgres_workers.py:90: Explicit isolated daemon restart acceptance is not enabled.</skipped></testcase></testsuite></testsuites>

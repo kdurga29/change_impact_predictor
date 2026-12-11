@@ -2,6 +2,7 @@
 import json
 import os
 from pathlib import Path
+import re
 import socket
 import subprocess
 import sys
@@ -91,10 +92,32 @@ def test_isolated_redis_daemon_restart_recovers_postgres_outbox_and_cancellation
     import redis
     directory=Path(tempfile.mkdtemp(prefix='redis-restart-',dir=Path.cwd()/'.codepulse'))
     with socket.socket() as s:s.bind(('127.0.0.1',0));port=s.getsockname()[1]
+    keepalive=None
     if os.name=='nt':
         from codepulse.sandbox import wsl_mount_path
-        arguments=['wsl.exe','-d','Ubuntu','--','redis-server','--dir',wsl_mount_path(directory)]
-    else:arguments=['redis-server','--dir',str(directory)]
+        distribution=os.getenv('CODEPULSE_WSL_DISTRIBUTION','Ubuntu')
+        linux_directory='/tmp/codepulse-redis-restart-'+uuid.uuid4().hex
+        if not re.fullmatch(r'/tmp/codepulse-redis-restart-[0-9a-f]{32}',linux_directory):
+            raise AssertionError('Generated Redis test directory is outside its safe namespace.')
+        flags=subprocess.CREATE_NO_WINDOW
+        # Keep one WSL guest alive across Redis restarts. Native ext4 avoids
+        # per-command fsync latency on /mnt/c while appendfsync=always remains.
+        keepalive=subprocess.Popen(['wsl.exe','--distribution',distribution,'--exec','cat'],stdin=subprocess.PIPE,
+                                   stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,creationflags=flags)
+        try:
+            subprocess.run(['wsl.exe','--distribution',distribution,'--exec','true'],check=True,
+                           capture_output=True,timeout=60,creationflags=flags)
+            subprocess.run(['wsl.exe','--distribution',distribution,'--exec','mkdir','-m','700',linux_directory],
+                           check=True,capture_output=True,timeout=15,creationflags=flags)
+        except Exception:
+            keepalive.stdin.close()
+            try:keepalive.wait(timeout=5)
+            except subprocess.TimeoutExpired:keepalive.terminate();keepalive.wait(timeout=5)
+            raise
+        arguments=['wsl.exe','--distribution',distribution,'--exec','redis-server','--dir',linux_directory]
+    else:
+        linux_directory=str(directory)
+        arguments=['redis-server','--dir',linux_directory]
     arguments+=['--bind','127.0.0.1','--port',str(port),'--appendonly','yes','--appendfsync','always','--maxmemory','32mb','--maxmemory-policy','noeviction','--save','']
     client=redis.Redis(host='127.0.0.1',port=port,socket_timeout=2,socket_connect_timeout=2,decode_responses=True)
     enable(monkeypatch,f'redis://127.0.0.1:{port}/0')
@@ -112,8 +135,15 @@ def test_isolated_redis_daemon_restart_recovers_postgres_outbox_and_cancellation
     def stop(p):
         # Only this random port and exact project-owned directory are eligible.
         actual=client.config_get('dir')['dir']
-        assert actual.endswith(directory.name)
-        client.shutdown(save=True);p.wait(timeout=10)
+        assert actual==linux_directory
+        try:
+            client.shutdown(save=True)
+        except redis.TimeoutError:
+            # SHUTDOWN closes its socket without a reply. With Windows-to-WSL
+            # localhost forwarding, redis-py can surface the expected close as
+            # a reconnect timeout instead of ConnectionError.
+            pass
+        p.wait(timeout=10)
     try:
         process=start();client.set('audit-aof-proof','preserved',ex=90)
         owner,project,snapshot=source_job()
@@ -132,4 +162,18 @@ def test_isolated_redis_daemon_restart_recovers_postgres_outbox_and_cancellation
         assert worker.view(other)['state']=='cancelled'
     finally:
         if process is not None and process.poll() is None:stop(process)
+        if os.name=='nt':
+            # Copy the final AOF to the ignored project evidence directory once,
+            # then remove only the uniquely generated native-WSL test directory.
+            from codepulse.sandbox import wsl_mount_path
+            if not re.fullmatch(r'/tmp/codepulse-redis-restart-[0-9a-f]{32}',linux_directory):
+                raise AssertionError('Refusing cleanup outside the isolated Redis test directory.')
+            subprocess.run(['wsl.exe','--distribution',distribution,'--exec','cp','-a',linux_directory+'/.',
+                            wsl_mount_path(directory)],check=True,capture_output=True,timeout=30,
+                           creationflags=subprocess.CREATE_NO_WINDOW)
+            subprocess.run(['wsl.exe','--distribution',distribution,'--exec','rm','-rf','--',linux_directory],
+                           check=True,capture_output=True,timeout=15,creationflags=subprocess.CREATE_NO_WINDOW)
+            keepalive.stdin.close()
+            try:keepalive.wait(timeout=5)
+            except subprocess.TimeoutExpired:keepalive.terminate();keepalive.wait(timeout=5)
         # Retain this small isolated AOF as fault-test evidence; no shared data touched.

@@ -15,6 +15,42 @@ class ModelUnavailable(RuntimeError):
 
 
 def generate(prompt, *, schema=None, max_tokens=500, timeout=30, control=None, on_chunk=None):
+    if not os.getenv('CODEPULSE_OLLAMA_MODEL'):
+        raise ModelUnavailable('No local coding model is configured.')
+    if len(prompt.encode()) > 100000 or not 1 <= max_tokens <= 4096 or not 1 <= timeout <= 180:
+        raise ValueError('Local inference request exceeds its execution budget.')
+    from codepulse.model_lifecycle import (MODEL_LOCK, ModelMemoryUnavailable,
+                                          ollama_model_loaded, require_model_headroom)
+    with MODEL_LOCK:
+        profile = os.getenv('CODEPULSE_RUNTIME_PROFILE')
+        if profile == 'light-ai':
+            from codepulse.local_runtime import begin_ollama_activity
+            begin_ollama_activity()
+        try:
+            if profile in {'light-ai', 'full-ai'}:
+                # All phases share one lock: CodeBERT references are released
+                # before Ollama loads Qwen, preventing overlapping model weights.
+                from codepulse.retrieval import release_models
+                release_models()
+                loaded = ollama_model_loaded()
+                try:
+                    require_model_headroom('qwen', already_loaded=loaded)
+                except ModelMemoryUnavailable as error:
+                    raise ModelUnavailable(str(error)) from error
+            else:
+                loaded = False
+            if profile == 'light-ai' and not loaded:
+                from codepulse.local_runtime import ensure_ollama_service
+                ensure_ollama_service()
+            return _generate_locked(prompt, schema=schema, max_tokens=max_tokens,
+                                    timeout=timeout, control=control, on_chunk=on_chunk)
+        finally:
+            if profile == 'light-ai':
+                from codepulse.local_runtime import schedule_ollama_idle_stop
+                schedule_ollama_idle_stop()
+
+
+def _generate_locked(prompt, *, schema=None, max_tokens=500, timeout=30, control=None, on_chunk=None):
     model = os.getenv('CODEPULSE_OLLAMA_MODEL')
     if not model:
         raise ModelUnavailable('No local coding model is configured.')
@@ -22,8 +58,10 @@ def generate(prompt, *, schema=None, max_tokens=500, timeout=30, control=None, o
         raise ValueError('Local inference request exceeds its execution budget.')
     if control:
         timeout = min(timeout, control.remaining())
+    light = os.getenv('CODEPULSE_RUNTIME_PROFILE') == 'light-ai'
     payload = {'model': model, 'prompt': prompt, 'stream': True, 'keep_alive': os.getenv('CODEPULSE_OLLAMA_KEEP_ALIVE','15s'),
-               'options': {'num_predict': max_tokens, 'num_ctx': 4096, 'num_thread':4, 'temperature': 0}}
+               'options': {'num_predict': max_tokens, 'num_ctx': 4096,
+                           'num_thread':1 if light else 4, 'temperature': 0}}
     if schema is not None:
         payload['format'] = schema
     started = time.monotonic()

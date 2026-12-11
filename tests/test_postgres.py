@@ -7,6 +7,7 @@ from sqlalchemy.engine import make_url
 from fastapi.testclient import TestClient
 from codepulse import storage, security
 from codepulse.api import app
+from kinde_test_auth import install_kinde_claims, sign_in
 
 pytestmark = pytest.mark.skipif(not os.getenv('CODEPULSE_TEST_DATABASE_URL'),
                                 reason='Real PostgreSQL test URL is not configured.')
@@ -14,6 +15,7 @@ pytestmark = pytest.mark.skipif(not os.getenv('CODEPULSE_TEST_DATABASE_URL'),
 
 @pytest.fixture
 def postgres_client(monkeypatch):
+    install_kinde_claims(monkeypatch)
     base_url = make_url(os.environ['CODEPULSE_TEST_DATABASE_URL'])
     if base_url.get_backend_name() != 'postgresql':
         pytest.fail('PostgreSQL validation cannot run against a SQLite substitute.')
@@ -43,7 +45,7 @@ def postgres_client(monkeypatch):
 def test_postgresql_migration_and_project_workflow(postgres_client):
     client = postgres_client
     assert client.get('/api/ready').json()['status'] == 'ready'
-    assert client.post('/api/auth/register', json={'email': 'postgres-test@example.com', 'password': 'temporary postgres test password'}).status_code == 201
+    sign_in(client, 'postgres-test@example.com')
     project = client.post('/api/projects', json={'name': 'PostgreSQL validation'}).json()
     root = '/api/projects/' + project['id']
     snapshot = client.post(root + '/snapshots', json={'label': 'observed', 'files': {

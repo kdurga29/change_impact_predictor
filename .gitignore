@@ -18,8 +18,10 @@ node_modules/
 .next/
 .pytest_cache/
 *.db
-*.db-wal
-*.db-shm
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
 *.tsbuildinfo
 playwright-report/
 test-results/
@@ -27,6 +29,19 @@ test-results/
 models/
 datasets/
 .codepulse/
+.auth/
+playwright/.auth/
+storage-state*.json
+*storage-state*.json
+*.safetensors
+*.gguf
+*.onnx
+*.pt
+*.pth
+.cache/
+cache/
+.turbo/
+.vercel/
 
 # Local runtime output
 *.log

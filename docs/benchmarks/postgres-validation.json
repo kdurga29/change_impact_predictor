@@ -2,6 +2,26 @@
   "backend": "PostgreSQL",
   "temporary_cluster": true,
   "test_exit_code": 0,
-  "output": "..                                                                       [100%]\n============================== warnings summary ===============================\n.venv\\Lib\\site-packages\\fastapi\\testclient.py:1\n  C:\\Users\\dmbbs\\Downloads\\CodePulse\\.venv\\Lib\\site-packages\\fastapi\\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n2 passed, 1 warning in 11.83s\n",
-  "installed_software": false
+  "output": "....ssss                                                                 [100%]\n4 passed, 4 skipped in 14.55s\n\n4 passed, 0 failed, 0 errors, 4 skipped (actual JUnit aggregate)",
+  "batches": [
+    {
+      "selection": [
+        "tests/test_postgres.py",
+        "tests/test_postgres_security.py",
+        "tests/test_postgres_workers.py"
+      ],
+      "exit_code": 0,
+      "output": "....ssss                                                                 [100%]\n4 passed, 4 skipped in 14.55s\n",
+      "stderr": ""
+    }
+  ],
+  "junit_counts": {
+    "tests": 8,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 4
+  },
+  "installed_software": false,
+  "test_scope": "postgres",
+  "isolated_ml_processes": false
 }

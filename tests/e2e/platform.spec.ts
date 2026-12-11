@@ -61,9 +61,9 @@ test('demo displays actual graph and measured verification',async({page},testInf
 });
 
 test('account, ZIP snapshots, comparison, source, history, candidate approval and settings',async({page},testInfo)=>{
+ test.skip(!process.env.CODEPULSE_KINDE_STORAGE_STATE,'Requires a real authenticated Kinde storage state; create it with tests/e2e/kinde-auth.setup.ts.');
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
- const email=`e2e-${Date.now()}@example.com`;const password='a strong test password 123';
- await page.goto('/register');await page.screenshot({path:`${screenshotDirectory}/register-desktop.png`,fullPage:true,animations:'disabled'});await page.getByLabel('Email address').fill(email);await page.getByLabel('Password',{exact:true}).fill(password);await page.getByRole('button',{name:'Create account'}).click();
+ await page.goto('/workspace');
  await expect(page.getByRole('heading',{name:'Projects',exact:true})).toBeVisible();
  await page.getByLabel('Project name',{exact:true}).fill('Browser verification');await page.getByRole('button',{name:'Create project'}).click();
  await page.getByRole('complementary',{name:'Project sections'}).getByRole('button',{name:'Import repository',exact:true}).click();
@@ -97,15 +97,14 @@ test('account, ZIP snapshots, comparison, source, history, candidate approval an
  await page.screenshot({path:screenshotDirectory+'/settings-dark-mobile.png',fullPage:true,animations:'disabled'});
  await page.setViewportSize({width:1440,height:1000});
  for(const section of ['Overview','Import repository','Change impact','AI Code Assistant','Regression Lab','Fix Studio','History','Project settings']){await page.getByRole('complementary',{name:'Project sections'}).getByRole('button',{name:section,exact:true}).click();await page.screenshot({path:screenshotDirectory+'/'+section.toLowerCase().replaceAll(' ','-')+'-dark-1440.png',fullPage:true,animations:'disabled'});if(['Fix Studio','AI Code Assistant','Regression Lab'].includes(section))expect((await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa']).analyze()).violations).toEqual([]);}
- await page.getByRole('button',{name:'Sign out'}).click();await expect(page.getByRole('heading',{name:'Sign in to CodePulse'})).toBeVisible();
- await page.getByLabel('Email address').fill(email);await page.getByLabel('Password',{exact:true}).fill(password);await page.getByRole('button',{name:'Sign in',exact:false}).click();
  await page.getByRole('link',{name:/Browser verification/}).click();await page.getByRole('button',{name:'Project settings',exact:true}).click();await page.getByText('Delete this project',{exact:true}).click();await page.getByLabel('Project name to confirm deletion').fill('Browser verification');await page.getByRole('button',{name:'Permanently delete project'}).click();await expect(page.getByRole('heading',{name:'Projects',exact:true})).toBeVisible();
+ await page.getByRole('button',{name:'Profile'}).click();await page.getByRole('button',{name:'Sign out'}).click();await expect(page.getByRole('heading',{name:'Sign in to CodePulse'})).toBeVisible();
  expect(errors).toEqual([]);
 });
 
 test('authentication controls, responsive forms and contrast',async({page})=>{
  test.setTimeout(180000);
- for(const route of ['login','register']){await page.goto('/'+route);await page.getByLabel('Password',{exact:true}).fill('visibility test password');await page.getByRole('button',{name:'Show password'}).click();await expect(page.getByLabel('Password',{exact:true})).toHaveAttribute('type','text');await page.getByRole('button',{name:'Hide password'}).click();await page.getByLabel('Password',{exact:true}).clear();
+ for(const route of ['login','register']){await page.goto('/'+route);for(const provider of ['Google','GitHub','Microsoft'])await expect(page.getByRole('button',{name:provider,exact:true})).toBeVisible();await expect(page.getByLabel('Email address',{exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'Continue with email',exact:true})).toBeVisible();await expect(page.getByLabel('Password',{exact:true})).toHaveCount(0);
  for(const width of [1920,1440,1280,1024,768,390,360]){await page.setViewportSize({width,height:1000});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();await page.screenshot({path:screenshotDirectory+'/'+route+'-'+width+'.png',fullPage:true,animations:'disabled'});}
  expect((await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa']).analyze()).violations).toEqual([]);await page.getByRole('button',{name:'Switch to dark mode'}).click();
  const colors=await page.getByRole('button',{name:'Switch to light mode'}).evaluate(async el=>{await Promise.all(el.getAnimations().map(animation=>animation.finished.catch(()=>{})));return [getComputedStyle(el).color,getComputedStyle(el).backgroundColor];});

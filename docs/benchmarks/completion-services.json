@@ -1,41 +1,60 @@
 {
-  "checked_at": 1796547229.5929554,
+  "checked_at": 1796883511.466586,
   "memory": {
     "total_physical_mib": 5989,
-    "free_physical_mib": 1035,
-    "total_commit_mib": 14181,
-    "free_commit_mib": 4898
+    "free_physical_mib": 614,
+    "total_commit_mib": 24406,
+    "free_commit_mib": 7062
   },
   "checks": {
     "redis_ping": {
       "passed": false,
       "error_type": "TimeoutError",
-      "seconds": 1.377
+      "seconds": 1.433
     },
     "ollama_models": {
       "passed": false,
       "error_type": "URLError",
-      "seconds": 2.148
+      "seconds": 2.13
     },
     "api_ready": {
-      "passed": false,
-      "error_type": "URLError",
-      "seconds": 2.107
+      "passed": true,
+      "result": {
+        "status": 200,
+        "body": {
+          "status": "ready"
+        }
+      },
+      "seconds": 0.204
     },
     "frontend_proxy": {
-      "passed": false,
-      "error_type": "URLError",
-      "seconds": 2.099
+      "passed": true,
+      "result": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "profile": "standard",
+          "execution": "disabled",
+          "ranker": "static distance baseline",
+          "semantic_model": "unavailable",
+          "local_model": "unavailable"
+        }
+      },
+      "seconds": 0.347
     },
     "configured_postgres": {
-      "passed": false,
-      "error_type": "ConnectionTimeout",
-      "seconds": 3.353
+      "passed": true,
+      "result": {
+        "schema_version": 1,
+        "restricted_role": true,
+        "snapshots": 13
+      },
+      "seconds": 1.537
     },
     "wsl_status": {
       "passed": true,
       "result": "  NAME      STATE           VERSION\r\n* Ubuntu    Stopped         2\r\n",
-      "seconds": 0.08
+      "seconds": 0.153
     },
     "docker_execution": {
       "passed": false,

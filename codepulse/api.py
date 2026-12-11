@@ -24,7 +24,6 @@ from codepulse.validation import unpack, validate, LIMIT
 from codepulse.jobs import explain
 from codepulse.security import production, production_origins, current_user, rate_limit, validate_production
 from codepulse.routes import router
-from codepulse.oauth import router as oauth_router
 from codepulse.storage import migrate, session, Job, database_url
 from codepulse_core.engine import analyze
 from codepulse.parsing import index
@@ -120,6 +119,7 @@ app.add_middleware(RequestBudget)
 async def protections(request, call_next):
     started = time.monotonic()
     request_id = uuid.uuid4().hex
+    request.state.request_id = request_id
     try:
         if request.url.path.startswith('/api/'):
             rate_limit('request:' + (request.client.host if request.client else 'unknown'), 240, 60)
@@ -252,12 +252,14 @@ class GitHubImport(BaseModel):
 
 
 @app.post('/api/github')
-def github_import(data: GitHubImport):
+def github_import(data: GitHubImport, request: Request):
     try:
         files = unpack(github_archive(data.url, data.ref))
         symbols, _, warnings, unresolved = index(files)
         return {'files': files, 'symbols': sorted(symbols), 'warnings': warnings, 'unresolved': unresolved}
     except Exception:
+        logger.exception('github_import_failed request_id=%s',
+                         getattr(request.state, 'request_id', 'unknown'))
         raise HTTPException(400, 'Repository import failed. Check the public URL, revision, size and GitHub availability.')
 
 
@@ -287,7 +289,4 @@ def explain_source(data: Question):
 
 
 app.include_router(router)
-app.include_router(oauth_router)
-from codepulse.accounts import router as accounts_router
-app.include_router(accounts_router)
 app.mount('/', StaticFiles(directory=Path(__file__).parent / 'web', html=True), name='web')

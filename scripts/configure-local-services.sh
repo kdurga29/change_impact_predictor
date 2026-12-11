@@ -38,5 +38,9 @@ Restart=on-failure
 WantedBy=multi-user.target
 EOF
 systemctl daemon-reload
-systemctl enable codepulse-ollama docker redis-server
-echo 'Local services configured. Existing foreground inference is left running until validation completes.'
+# Do not consume laptop RAM just because WSL starts. The full-AI supervisor
+# starts the integration services it needs; light-AI starts only Ollama on the
+# first model request and stops it after its idle window. Disabling does not stop
+# any service that is already active.
+systemctl disable codepulse-ollama docker redis-server
+echo 'Local services configured for on-demand startup; active services were not stopped.'

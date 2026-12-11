@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 
 pytestmark=pytest.mark.skipif(os.getenv('CODEPULSE_VALIDATE_RUNTIME')!='1',reason='Opt in with provisioned local LLM and attested Docker runtime.')
+from kinde_test_auth import install_kinde_claims, sign_in
 
 FILES={'core.py':'def total(a, b):\n    return a + b\n',
        'test_core.py':'from core import total\ndef test_total(): assert total(2,3)==5\ndef test_zero(): assert total(0,0)==0\n'}
@@ -35,6 +36,7 @@ def test_actual_isolated_differential_verification():
 
 
 def test_actual_authenticated_generated_patch_approval_and_tests(tmp_path,monkeypatch):
+    install_kinde_claims(monkeypatch)
     from fastapi.testclient import TestClient
     from codepulse.api import app
     from codepulse import storage,security
@@ -49,7 +51,7 @@ def test_actual_authenticated_generated_patch_approval_and_tests(tmp_path,monkey
             for name,source in files.items(): zipped.writestr(name,source)
         return buffer.getvalue()
     with TestClient(app) as client:
-        assert client.post('/api/auth/register',json={'email':uuid.uuid4().hex+'@validation.test','password':'local runtime test password'}).status_code==201
+        sign_in(client, uuid.uuid4().hex+'@validation.test')
         assert client.get('/api/capabilities').json()['sandbox_available']
         project=client.post('/api/projects',json={'name':'Actual AI runtime validation'}).json()
         root='/api/projects/'+project['id']

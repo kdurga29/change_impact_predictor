@@ -35,7 +35,7 @@
           "mode": "keyword baseline",
           "semantic_available": false,
           "total_chunks": 4,
-          "elapsed_seconds": 0.04
+          "elapsed_seconds": 0.033
         }
       }
     },
@@ -312,16 +312,16 @@
     "test_core.py:3"
   ],
   "generation": {
-    "model": "qwen2.5-coder:1.5b-instruct-q4_K_M",
+    "model": "qwen2.5-coder:0.5b-instruct-q4_K_M",
     "provider": "ollama",
-    "elapsed_seconds": 7.264,
+    "elapsed_seconds": 3.303,
     "verified": false,
-    "generated_tokens": 21,
+    "generated_tokens": 30,
     "prompt_tokens": 301,
-    "load_seconds": 0.026647049,
-    "generation_seconds": 2.072858,
-    "prompt_seconds": 4.375554,
-    "first_token_seconds": 4.953,
+    "load_seconds": 0.011482795,
+    "generation_seconds": 1.248088,
+    "prompt_seconds": 1.957517,
+    "first_token_seconds": 2.05,
     "completion": "complete"
   },
   "grounding": {
@@ -343,7 +343,7 @@
       }
     ],
     "uncertain": true,
-    "model_uncertain": false,
+    "model_uncertain": true,
     "policy": "Extractive source observations; free-form model claims are not presented as facts."
   },
   "citation_check": "exact snapshot text and line validated",
@@ -352,9 +352,9 @@
     "mode": "keyword baseline",
     "semantic_available": false,
     "total_chunks": 4,
-    "elapsed_seconds": 0.04
+    "elapsed_seconds": 0.033
   },
-  "elapsed_seconds": 60.291,
+  "elapsed_seconds": 12.457,
   "actions": 5,
   "approval_required": [
     "candidate acceptance",
@@ -363,16 +363,16 @@
   "repository_modified": false,
   "agent_status": "completed",
   "planning_generation": {
-    "model": "qwen2.5-coder:1.5b-instruct-q4_K_M",
+    "model": "qwen2.5-coder:0.5b-instruct-q4_K_M",
     "provider": "ollama",
-    "elapsed_seconds": 52.732,
+    "elapsed_seconds": 9.072,
     "verified": false,
-    "generated_tokens": 39,
+    "generated_tokens": 48,
     "prompt_tokens": 123,
-    "load_seconds": 22.904305774,
-    "generation_seconds": 11.660665,
-    "prompt_seconds": 13.481078,
-    "first_token_seconds": 39.953,
+    "load_seconds": 5.33141439,
+    "generation_seconds": 2.303293,
+    "prompt_seconds": 1.184392,
+    "first_token_seconds": 6.735,
     "completion": "complete"
   }
 }

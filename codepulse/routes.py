@@ -8,14 +8,16 @@ import threading
 import subprocess
 import zipfile
 import logging
+import base64
+import binascii
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from fastapi.responses import StreamingResponse
 from starlette.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 from sqlalchemy import select, delete, func
 from sqlalchemy.exc import IntegrityError
-from codepulse.storage import User, LoginSession, OAuthIdentity, Project, Snapshot, Job, Patch, WorkItem, session, lock_record, reserve_queue
-from codepulse.security import current_user, password_hash, verify_password, create_login, rate_limit, token_digest, COOKIE, DUMMY_PASSWORD
+from codepulse.storage import User, OAuthIdentity, Project, Snapshot, Job, Patch, WorkItem, session, lock_record, reserve_queue
+from codepulse.security import current_user, rate_limit
 from codepulse.validation import validate, unpack
 from codepulse.parsing import index
 from codepulse import jobs
@@ -31,67 +33,18 @@ def capabilities(user=Depends(current_user)):
     return status()
 
 
-class Credentials(BaseModel):
-    email: str = Field(min_length=3, max_length=254)
-    password: str = Field(min_length=12, max_length=128)
-
-
-@router.post('/auth/register', status_code=201)
-def register(data: Credentials, request: Request, response: Response):
-    from codepulse.security import production
-    import os
-    if production() and os.getenv('CODEPULSE_PUBLIC_REGISTRATION')!='1':
-        raise HTTPException(403,'Public registration is disabled. Contact the operator for access and account recovery.')
-    rate_limit('register:' + request.client.host, 5, 3600)
-    email = data.email.strip().lower()
-    if not re.fullmatch(r'[^\s@]+@[^\s@]+\.[^\s@]+', email):
-        raise HTTPException(422, 'Enter a valid email address.')
-    with session() as db:
-        user = User(email=email, password=password_hash(data.password))
-        db.add(user)
-        try:
-            db.flush()
-            create_login(db, user, response)
-        except IntegrityError:
-            db.rollback()
-            raise HTTPException(409, 'Account cannot be registered with this address.')
-        return {'id': user.id, 'email': user.email}
-
-
-@router.post('/auth/login')
-def login(data: Credentials, request: Request, response: Response):
-    rate_limit('login:' + request.client.host, 10, 300)
-    with session() as db:
-        user = db.scalar(select(User).where(User.email == data.email.strip().lower()))
-        if user:
-            user = lock_record(db, User, user.id)
-        # A missing account still pays the password KDF cost.
-        encoded = user.password if user else DUMMY_PASSWORD
-        valid = verify_password(data.password, encoded)
-        if not user or not valid:
-            raise HTTPException(401, 'Invalid email or password.')
-        create_login(db, user, response)
-        return {'id': user.id, 'email': user.email}
-
-
 @router.get('/auth/me')
 def me(user=Depends(current_user)):
     with session() as db:
         identities = list(db.scalars(select(OAuthIdentity).where(OAuthIdentity.user_id == user.id).order_by(OAuthIdentity.created)))
         identity = identities[0] if identities else None
+        preferences = json.loads(user.preferences)
         return {'id': user.id, 'email': identity.email if identity and identity.email else user.email,
-                'preferences': json.loads(user.preferences),
+                'email_verified': bool(identity and identity.email_verified),
+                'preferences': preferences, 'profile_picture': preferences.get('profile_picture'),
+                'profile_picture_set': 'profile_picture' in preferences,
                 'providers': [item.provider for item in identities],
-                'password_sign_in_available': not bool(identities)}
-
-
-@router.post('/auth/logout')
-def logout(request: Request, response: Response, user=Depends(current_user)):
-    with session() as db:
-        db.execute(delete(LoginSession).where(LoginSession.digest == token_digest(request.cookies[COOKIE])))
-        db.commit()
-    response.delete_cookie(COOKIE, path='/')
-    return {'signed_out': True}
+                'password_sign_in_available': False}
 
 
 class Preferences(BaseModel):
@@ -99,11 +52,51 @@ class Preferences(BaseModel):
     reduced_motion: bool = False
 
 
+class ProfilePhoto(BaseModel):
+    profile_picture: str | None = Field(default=None, max_length=1_400_000)
+
+
+@router.get('/profile')
+def get_profile(user=Depends(current_user)):
+    with session() as db:
+        stored = db.get(User, user.id)
+        preferences = json.loads(stored.preferences)
+        return {'profile_picture': preferences.get('profile_picture'),
+                'profile_picture_set': 'profile_picture' in preferences}
+
+
+@router.put('/profile')
+def update_profile(data: ProfilePhoto, user=Depends(current_user)):
+    picture = data.profile_picture
+    if picture is not None:
+        match = re.fullmatch(r'data:image/(png|jpeg|webp);base64,([A-Za-z0-9+/]+={0,2})', picture)
+        if not match:
+            raise HTTPException(422, 'Upload a PNG, JPEG or WebP profile picture.')
+        try:
+            raw = base64.b64decode(match.group(2), validate=True)
+        except (binascii.Error, ValueError):
+            raise HTTPException(422, 'The profile picture is not valid image data.')
+        signatures = {'png': raw.startswith(b'\x89PNG\r\n\x1a\n'),
+                      'jpeg': raw.startswith(b'\xff\xd8\xff'),
+                      'webp': len(raw) >= 12 and raw.startswith(b'RIFF') and raw[8:12] == b'WEBP'}
+        if len(raw) > 1_000_000 or not signatures[match.group(1)]:
+            raise HTTPException(422, 'Profile pictures must be valid PNG, JPEG or WebP files under 1 MB.')
+    with session() as db:
+        stored = db.get(User, user.id)
+        preferences = json.loads(stored.preferences)
+        preferences['profile_picture'] = picture
+        stored.preferences = json.dumps(preferences, separators=(',', ':'))
+        db.commit()
+    return {'profile_picture': picture, 'profile_picture_set': True}
+
+
 @router.put('/settings')
 def preferences(data: Preferences, user=Depends(current_user)):
     with session() as db:
         stored = db.get(User, user.id)
-        stored.preferences = data.model_dump_json()
+        current = json.loads(stored.preferences)
+        current.update(data.model_dump())
+        stored.preferences = json.dumps(current, separators=(',', ':'))
         db.commit()
     return data
 

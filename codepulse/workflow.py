@@ -90,7 +90,7 @@ def investigate(files, symbol, question, agentic=False, control=None):
         'sources': [{'file': c['file'], 'line': c['line']} for c in evidence], 'retrieval': retrieval}})
     tests = [t for t in result['tests'] if t['distance'] is not None]
     import os
-    if os.getenv('CODEPULSE_RUNTIME_PROFILE')=='full-ai':
+    if os.getenv('CODEPULSE_RUNTIME_PROFILE') in {'light-ai', 'full-ai'}:
         from codepulse.retrieval import release_models
         release_models()
     trace.append({'action': 'recommend_tests', 'kind': 'static prediction', 'detail': {

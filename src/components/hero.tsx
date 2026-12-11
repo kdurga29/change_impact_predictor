@@ -8,11 +8,14 @@ import Link from 'next/link';
 import {ArrowUpRight,Pause,Play} from 'lucide-react';
 import {Button} from './ui/button';
 import {usePreferences} from '@/lib/store';
+import {useAuthSession} from './auth-session';
 const Observatory=dynamic(()=>import('./code-observatory'),{ssr:false,loading:()=> <div className="scene-fallback">Preparing the dependency visualization…</div>});
 export function Hero(){
  const ref=useRef<HTMLElement>(null),scroll=useRef({value:0});
  const [supported,setSupported]=useState(false),[visible,setVisible]=useState(false),[paused,setPaused]=useState(false);
  const reduced=useReducedMotion(),motionEnabled=usePreferences(s=>s.motion);
+ const {user:account,pending}=useAuthSession();
+ const workspaceHref=Boolean(account)&&!pending?'/workspace':'/api/auth/login?post_login_redirect_url=%2Fworkspace&prompt=login';
  useEffect(()=>{
   try{const c=document.createElement('canvas'),gl=c.getContext('webgl2');setSupported(!!gl);gl?.getExtension('WEBGL_lose_context')?.loseContext();}catch{setSupported(false);}
   const observer=new IntersectionObserver(entries=>setVisible(entries[0].isIntersecting),{rootMargin:'80px'});
@@ -29,7 +32,7 @@ export function Hero(){
    <p className="product-category"><span className="live-dot"/> Repository impact analysis</p>
     <h1>Understand every<br/><span>code change.</span></h1>
    <p className="hero-description">Follow resolved dependencies, find connected tests and inspect the source behind each result before you decide what to ship.</p>
-   <Button asChild><Link href="/workspace">Open workspace <ArrowUpRight size={17}/></Link></Button>
+   <Button asChild><Link href={workspaceHref}>Open workspace <ArrowUpRight size={17}/></Link></Button>
    <Link className="hero-demo-link" href="/demo">Explore the demo <ArrowUpRight size={15}/></Link>
    <p className="hero-footnote">Your original repository is never modified.</p>
   </motion.div><figure className="hero-visual" aria-label="Interactive dependency globe">

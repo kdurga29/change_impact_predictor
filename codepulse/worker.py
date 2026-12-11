@@ -12,6 +12,14 @@ import threading
 import time
 import uuid
 from functools import lru_cache
+
+# Spawned worker children may import native numerical libraries. On smaller
+# Windows/WSL development hosts, their detected core count can create oversized
+# BLAS pools and exhaust memory before useful work starts. Keep the default
+# bounded while allowing an operator-provided thread setting to take precedence.
+for _thread_setting in ('OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS', 'MKL_NUM_THREADS'):
+    os.environ.setdefault(_thread_setting, '1')
+
 from sqlalchemy import select, update, delete, func
 from codepulse.storage import WorkItem, Project, Snapshot, Job, User, session, lock_record, reserve_queue, database_url
 from contextlib import nullcontext
@@ -154,13 +162,11 @@ def run_item(key, lease):
             publish(key, lease, state='failed', error='Snapshot no longer exists')
             return
         files = json.loads(snapshot.files)
-    if kind in {'investigation','repair','candidate'} and os.getenv('CODEPULSE_RUNTIME_PROFILE')=='full-ai':
-        # Initialize native libraries on the child's main thread, before its
-        # cancellation observer starts (Windows FAISS initialization requirement).
+    if kind in {'investigation','repair','candidate'} and os.getenv('CODEPULSE_RUNTIME_PROFILE') in {'light-ai','full-ai'}:
+        # Initialize FAISS's native library before cancellation monitoring starts;
+        # the much larger CodeBERT encoder is still loaded only by semantic search.
         from codepulse.retrieval import initialize_semantic
-        if not initialize_semantic():
-            publish(key,lease,state='failed',error='Configured semantic encoder could not initialize.',message='Semantic service unavailable')
-            return
+        initialize_semantic(load_encoder=False)
     events = []
     control = InvestigationControl(seconds)
     def progress(stage, percent, message):

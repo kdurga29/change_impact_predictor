@@ -10,17 +10,19 @@ from fastapi.routing import APIRoute
 from fastapi.testclient import TestClient
 from sqlalchemy.exc import SQLAlchemyError
 from codepulse import api, investigations, routes, security, storage
+from kinde_test_auth import install_kinde_claims, sign_in
 
 
 @pytest.fixture
 def client(tmp_path, monkeypatch):
+    install_kinde_claims(monkeypatch)
     monkeypatch.setenv('CODEPULSE_DATABASE_URL', 'sqlite:///' + str(tmp_path/'audit.db'))
     monkeypatch.setenv('CODEPULSE_ENV', 'development')
     for name in ('CODEPULSE_REDIS_URL','CODEPULSE_JOB_BACKEND','CODEPULSE_OLLAMA_MODEL','CODEPULSE_EMBEDDING_MODEL'):
         monkeypatch.delenv(name, raising=False)
     storage.database.cache_clear(); security._buckets.clear()
     with TestClient(api.app, raise_server_exceptions=False) as client:
-        assert client.post('/api/auth/register',json={'email':'audit@example.test','password':'audit regression password'}).status_code == 201
+        sign_in(client, 'audit@example.test')
         yield client
     storage.database()[0].dispose(); storage.database.cache_clear()
 

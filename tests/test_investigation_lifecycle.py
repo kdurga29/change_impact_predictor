@@ -42,6 +42,7 @@ def test_semantic_reranking_is_bounded_before_encoding(monkeypatch):
 
 def test_cancellation_closes_actual_upstream_stream(monkeypatch):
     from codepulse import inference
+    monkeypatch.setenv('CODEPULSE_RUNTIME_PROFILE', 'transport-contract-test')
     from codepulse.investigation_control import InvestigationControl, InvestigationStopped
     ready, closed = threading.Event(), threading.Event()
     class Handler(BaseHTTPRequestHandler):

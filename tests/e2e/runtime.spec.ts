@@ -1,10 +1,9 @@
 import {test,expect} from '@playwright/test';
 import {writeFile} from 'node:fs/promises';
+test.beforeEach(()=>{test.skip(!process.env.CODEPULSE_KINDE_STORAGE_STATE,'Requires a real authenticated Kinde storage state; create it with tests/e2e/kinde-auth.setup.ts.');});
 
 test('actual local agent, generated patch, approval and isolated regression results',async({page})=>{
- const email=`runtime-${Date.now()}@validation.test`;
- const registered=await page.request.post('/api/auth/register',{data:{email,password:'browser runtime validation password'}});
- expect(registered.status()).toBe(201);
+ await page.goto('/workspace');await expect(page.getByRole('heading',{name:'Projects',exact:true})).toBeVisible();
  const project=await (await page.request.post('/api/projects',{data:{name:'Local runtime browser validation'}})).json();
  const root=`/api/projects/${project.id}`;
  const files={'core.py':'def total(a, b):\n    return a + b\n','test_core.py':'from core import total\ndef test_total(): assert total(2,3)==5\ndef test_zero(): assert total(0,0)==0\n'};

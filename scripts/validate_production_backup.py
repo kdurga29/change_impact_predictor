@@ -80,12 +80,10 @@ def main():
         assert before==after,'Restored table hashes differ'
         report={'encrypted':True,'encryption':'Windows DPAPI current-user scope','restored':True,
                 'all_table_hashes_match':True,'tables':before,'elapsed_seconds':round(time.monotonic()-started,3),
-                'local_retention_days':7,'external_backup_or_host_recovery_certified':False,'plaintext_retained':False}
+                'backup_retention':'operator-managed; older backups are not deleted automatically',
+                'external_backup_or_host_recovery_certified':False,'plaintext_retained':False}
         (root/'docs/benchmarks/production-encrypted-restore.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
         print(json.dumps(report,indent=2))
-        for old in backup_dir.glob('backup-*.dpapi'):
-            if old.resolve().parent==backup_dir.resolve() and old.stat().st_mtime<time.time()-7*86400:
-                old.unlink()
     finally:
         plain.unlink(missing_ok=True)
         with psycopg.connect(**connection,dbname='postgres',autocommit=True) as admin:

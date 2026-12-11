@@ -2,7 +2,10 @@
 import { cpSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import nextEnv from '@next/env';
 
+const projectRoot = resolve('.');
+nextEnv.loadEnvConfig(projectRoot);
 const root = resolve('.next/standalone');
 if (!existsSync(resolve(root, 'server.js'))) throw new Error('Run npm run build before starting CodePulse.');
 cpSync(resolve('.next/static'), resolve(root, '.next/static'), { recursive: true });

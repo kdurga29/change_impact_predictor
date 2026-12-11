@@ -9,6 +9,14 @@ from sqlalchemy.orm import declarative_base, sessionmaker
 
 Base = declarative_base()
 
+# Runtime access for tables whose needs differ from the normal application DML
+# grant established by the PostgreSQL bootstrap. Keep recovery data least-
+# privilege: it is only selected, inserted, and deleted by account workflows.
+RUNTIME_TABLE_PRIVILEGES = {
+    'recovery_codes': ('SELECT', 'INSERT', 'DELETE'),
+    'oauth_identities': ('SELECT', 'INSERT', 'DELETE'),
+}
+
 
 def identifier():
     return uuid.uuid4().hex
@@ -159,12 +167,49 @@ def migrate():
             connection.execute(SchemaVersion.__table__.insert().values(version=3))
         if 4 not in versions:
             OAuthIdentity.__table__.create(connection, checkfirst=True)
-            if engine.dialect.name == 'postgresql':
-                role = connection.execute(text("SELECT 1 FROM pg_roles WHERE rolname='codepulse_app'")).first()
-                if role:
-                    connection.execute(text(
-                        'GRANT SELECT, INSERT, DELETE ON TABLE oauth_identities TO codepulse_app'))
             connection.execute(SchemaVersion.__table__.insert().values(version=4))
+        if engine.dialect.name == 'postgresql':
+            _ensure_runtime_privileges(connection)
+
+
+def _ensure_runtime_privileges(connection):
+    """Grant narrowly scoped existing access and migration-owner defaults.
+
+    This runs on every migration, not only when a schema version is first
+    applied, so an already-versioned database with a missing grant is repaired.
+    New objects inherit the same DML/sequence defaults as deploy/postgres-init.sh
+    for the role that actually creates them; codepulse_app itself still cannot
+    create schema objects or acquire elevated role attributes.
+    """
+    role_exists = connection.execute(
+        text("SELECT 1 FROM pg_roles WHERE rolname='codepulse_app'")
+    ).first()
+    if not role_exists:
+        return
+    schema = connection.execute(text('SELECT current_schema()')).scalar_one()
+    preparer = connection.dialect.identifier_preparer
+    qualified_schema = preparer.quote(schema)
+    inspector = inspect(connection)
+    for table, privileges in RUNTIME_TABLE_PRIVILEGES.items():
+        if inspector.has_table(table, schema=schema):
+            qualified_table = preparer.quote(table)
+            grants = ', '.join(privileges)
+            connection.exec_driver_sql(
+                f'REVOKE ALL PRIVILEGES ON TABLE {qualified_schema}.{qualified_table} FROM codepulse_app'
+            )
+            connection.exec_driver_sql(
+                f'GRANT {grants} ON TABLE {qualified_schema}.{qualified_table} TO codepulse_app'
+            )
+    # ALTER DEFAULT PRIVILEGES only affects future objects owned by the current
+    # migration principal in this schema; it does not give the app role DDL.
+    connection.exec_driver_sql(
+        f'ALTER DEFAULT PRIVILEGES IN SCHEMA {qualified_schema} '
+        'GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO codepulse_app'
+    )
+    connection.exec_driver_sql(
+        f'ALTER DEFAULT PRIVILEGES IN SCHEMA {qualified_schema} '
+        'GRANT USAGE, SELECT ON SEQUENCES TO codepulse_app'
+    )
 
 
 def database_url():

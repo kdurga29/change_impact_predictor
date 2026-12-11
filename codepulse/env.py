@@ -4,10 +4,11 @@ import os
 
 
 def load_local_env() -> None:
-    path = Path(__file__).resolve().parents[1] / '.env'
-    if not path.is_file():
-        return
-    for line in path.read_text(encoding='utf-8').splitlines():
+    root = Path(__file__).resolve().parents[1]
+    for path in (root / '.env.local', root / '.env'):
+      if not path.is_file():
+        continue
+      for line in path.read_text(encoding='utf-8').splitlines():
         stripped = line.strip()
         if not stripped or stripped.startswith('#'):
             continue

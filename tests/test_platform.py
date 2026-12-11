@@ -10,10 +10,12 @@ from codepulse import security, storage
 from codepulse.validation import safe_path, unpack, validate
 from codepulse_core.engine import analyze, index
 from codepulse.retrieval import chunks, search
+from kinde_test_auth import install_kinde_claims, sign_in, sign_out
 
 
 @pytest.fixture
 def client(tmp_path, monkeypatch):
+    install_kinde_claims(monkeypatch)
     monkeypatch.setenv('CODEPULSE_DATABASE_URL', 'sqlite:///' + str(tmp_path / 'test.db'))
     monkeypatch.delenv('CODEPULSE_ENV', raising=False)
     monkeypatch.delenv('CODEPULSE_REDIS_URL', raising=False)
@@ -29,9 +31,7 @@ def client(tmp_path, monkeypatch):
 
 
 def register(client, email='developer@example.com'):
-    response = client.post('/api/auth/register', json={'email': email, 'password': 'a secure example password'})
-    assert response.status_code == 201, response.text
-    return response
+    return sign_in(client, email)
 
 
 def setup_project(client):
@@ -48,13 +48,31 @@ def setup_project(client):
 def test_session_lifecycle_and_cookies(client):
     assert client.get('/api/projects').status_code == 401
     response = register(client)
-    cookie = response.headers['set-cookie'].lower()
-    assert 'httponly' in cookie and 'samesite=strict' in cookie
     assert client.get('/api/auth/me').json()['email'] == 'developer@example.com'
-    client.post('/api/auth/logout')
+    sign_out(client)
     assert client.get('/api/auth/me').status_code == 401
-    assert client.post('/api/auth/login', json={'email': 'developer@example.com', 'password': 'wrong-password-123'}).status_code == 401
-    assert client.post('/api/auth/login', json={'email': 'developer@example.com', 'password': 'a secure example password'}).status_code == 200
+    assert client.post('/api/auth/login', json={'email': 'developer@example.com', 'password': 'legacy'}).status_code in {404, 405}
+    register(client)
+
+
+def test_profile_photo_is_validated_owned_and_preserves_workspace(client):
+    register(client)
+    project = client.post('/api/projects', json={'name': 'Profile ownership'}).json()
+    tiny_png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jg2kAAAAASUVORK5CYII='
+    response = client.put('/api/profile', json={'profile_picture': tiny_png})
+    assert response.status_code == 200
+    assert response.json()['profile_picture'] == tiny_png
+    assert client.get('/api/profile').json()['profile_picture'] == tiny_png
+    assert client.get('/api/auth/me').json()['profile_picture'] == tiny_png
+    assert any(item['id'] == project['id'] for item in client.get('/api/projects').json())
+    assert client.put('/api/profile', json={'profile_picture': 'data:image/png;base64,Zm9v'}).status_code == 422
+    assert client.put('/api/profile', json={'profile_picture': None}).status_code == 200
+    assert client.get('/api/profile').json()['profile_picture'] is None
+
+
+def test_profile_photo_requires_authentication(client):
+    assert client.get('/api/profile').status_code == 401
+    assert client.put('/api/profile', json={'profile_picture': None}).status_code == 401
 
 
 def test_ownership_source_patches_history_and_deletion(client):
@@ -67,16 +85,14 @@ def test_ownership_source_patches_history_and_deletion(client):
     assert approved['state'] == 'approved' and not approved['verified']
     assert client.post(root + '/patches/' + patch['id'] + '/verify').status_code == 503
     assert client.get(root + '/snapshots/' + snapshot['id']).json()['files'] == files
-    first_cookie = client.cookies.get(security.COOKIE)
-    client.cookies.clear()
+    first_auth = client.headers['Authorization']
     register(client, 'other@example.com')
     assert client.get(root).status_code == 404
     assert client.get(root + '/snapshots/' + snapshot['id']).status_code == 404
     assert client.post(root + '/patches/' + patch['id'] + '/decision', json={'decision': 'rejected'}).status_code == 404
     # Account switches must remove the previous account's scoped cookie before
     # restoring another session; clients may retain both host and global cookies.
-    client.cookies.clear()
-    client.cookies.set(security.COOKIE, first_cookie)
+    client.headers['Authorization'] = first_auth
     assert client.delete(root).status_code == 200
     assert client.get(root).status_code == 404
 
@@ -113,11 +129,10 @@ def test_cancel_is_terminal(client, monkeypatch):
 
 def test_csrf_and_password_policy(client, monkeypatch):
     monkeypatch.setenv('CODEPULSE_ENV', 'development')
-    assert client.post('/api/auth/register', json={'email': 'a@b.c', 'password': 'short'}).status_code == 422
-    local_frontend = client.post('/api/auth/login',
-        json={'email': 'synthetic-missing@example.invalid', 'password': 'synthetic-invalid-password'},
-        headers={'Origin': 'http://127.0.0.1:3001'})
-    assert local_frontend.status_code == 401
+    assert client.post('/api/auth/register', json={'email': 'a@b.c', 'password': 'legacy'}).status_code in {404, 405}
+    local_frontend = client.post('/api/auth/login', json={'email': 'synthetic-missing@example.invalid'},
+                                 headers={'Origin': 'http://127.0.0.1:3001'})
+    assert local_frontend.status_code in {404, 405}
     assert client.post('/api/projects', json={'name': 'x'}, headers={'Origin': 'https://attacker.invalid'}).status_code == 403
     assert client.get('/api/health').headers['x-content-type-options'] == 'nosniff'
 
@@ -211,8 +226,7 @@ def test_repository_wide_async_investigation_and_ownership(client):
     assert task['result']['generation'] is None
     assert not task['result']['repository_modified']
     assert task['events']
-    client.post('/api/auth/logout', json={})
-    assert client.post('/api/auth/register', json={'email':'other-investigator@example.com','password':'another secure password 123'}).status_code == 201
+    sign_in(client, 'other-investigator@example.com')
     assert client.get(root + '/investigations/' + task_id).status_code == 404
     assert client.post(root + '/investigations/' + task_id + '/cancel', json={}).status_code == 404
 

@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
 import { FolderGit2, Plus, ArrowUpRight, GitCompareArrows, ScanSearch, FlaskConical, Wrench, History, Settings, Upload, LayoutDashboard } from 'lucide-react';
 import { api, ApiError, download, type Source, type Analysis, type Project, type Snapshot, type Job, type Patch, type ImpactNode } from '@/lib/api';
+import {useAuthSession, type AuthUser} from './auth-session';
 import { usePreferences } from '@/lib/store';
 import { Button } from './ui/button';
 import { Results } from './results';
@@ -14,34 +15,44 @@ import { SearchSelect } from './ui/search-select';
 import { FirstUseGuide } from './first-use-guide';
 
 type Imported={files:Source;symbols:string[];warnings:string[]};
-type User={email:string;preferences:{theme?:string;reduced_motion?:boolean};providers?:string[];password_sign_in_available?:boolean};
+type Capabilities={sandbox_available:boolean;local_model_configured:boolean;local_model_available:boolean;local_model_status:string};
+const unavailableCapabilities:Capabilities={sandbox_available:false,local_model_configured:false,local_model_available:false,local_model_status:'Service status unavailable'};
+let capabilitiesRequest:Promise<Capabilities>|null=null;
+function getCapabilities(){
+ if(!capabilitiesRequest)capabilitiesRequest=api<Capabilities>('/capabilities',undefined,undefined,{timeoutMs:10000}).catch(()=>unavailableCapabilities);
+ return capabilitiesRequest;
+}
 const tabs=[['overview','Overview',LayoutDashboard],['import','Import repository',Upload],['compare','Change impact',GitCompareArrows],['investigate','AI Code Assistant',ScanSearch],['lab','Regression Lab',FlaskConical],['fix','Fix Studio',Wrench],['history','History',History],['settings','Project settings',Settings]] as const;
 
-export function Workspace({projectId}:{projectId?:string}){
- const router=useRouter();const [user,setUser]=useState<User|null>(null),[pending,setPending]=useState(true),[error,setError]=useState(''),[projects,setProjects]=useState<{id:string;name:string}[]>([]),[name,setName]=useState('');
+export function Workspace({projectId,kindeAuthenticated=false}:{projectId?:string;kindeAuthenticated?:boolean}){
+ const router=useRouter();const {user,pending:authPending,error:authError,refresh:refreshAuth}=useAuthSession();const [error,setError]=useState(''),[projects,setProjects]=useState<{id:string;name:string}[]>([]),[name,setName]=useState('');
  const refresh=useCallback(async()=>{setProjects(await api('/projects'));},[]);
- useEffect(()=>{let active=true;api<User>('/auth/me',undefined,undefined,{timeoutMs:15000}).then(u=>{if(active){setUser(u);void refresh().catch(e=>setError(e.message));}}).catch(e=>{if(active){setUser(null);if(!(e instanceof ApiError)||e.status!==401)setError(e.message);}}).finally(()=>{if(active)setPending(false);});return ()=>{active=false;};},[refresh]);
+ useEffect(()=>{if(user)void refresh().catch(e=>setError(e.message));},[user,refresh]);
+ const pending=authPending;
+ const authFailure=authError instanceof ApiError&&authError.status===401&&kindeAuthenticated
+  ?`Kinde authenticated this page, but the CodePulse API rejected its access token: ${authError.message}${authError.requestId?` (request ${authError.requestId})`:''}`
+  :authError&&(!(authError instanceof ApiError)||authError.status!==401)?authError.message:'';
  async function create(e:React.FormEvent){e.preventDefault();setError('');try{const p=await api<{id:string}>('/projects',{name});router.push(`/workspace/${p.id}`);}catch(e){setError((e as Error).message);}}
  if(pending)return <div className="container section" role="status"><h1>Opening your workspace…</h1></div>;
- if(!user&&error)return <div className="container section"><h1 className="page-title">Workspace unavailable</h1><p role="alert" className="error-text">{error}</p><p>Start the CodePulse API, then try again.</p><Button onClick={()=>window.location.reload()}>Retry connection</Button></div>;
+ if(!user&&(authFailure||error))return <div className="container section"><h1 className="page-title">Workspace unavailable</h1><p role="alert" className="error-text">{authFailure||error}</p><p>{kindeAuthenticated?'Your Kinde session and the API token are not synchronized. Check the server-side auth diagnostics and the API issuer/audience configuration.':'The workspace API could not validate your session. Sign in with Kinde, then retry.'}</p><Button onClick={()=>void refreshAuth()}>Retry connection</Button></div>;
  if(!user)return <div className="container section"><h1 className="page-title">Your code workspace</h1><p className="lead">Sign in to save repositories, compare changes and revisit your analysis.</p><div className="actions"><Button asChild><Link href="/login">Sign in ↗</Link></Button><Button asChild variant="outline"><Link href="/register">Create an account</Link></Button></div><Link className="text-link" href="/demo">Or explore the interactive demo</Link></div>;
  return <div className="workspace-shell container"><FirstUseGuide/><p role="alert" className="error-text">{error}</p>
  {projectId?<ProjectView id={projectId} user={user}/>:<><div className="workspace-heading"><div><p className="product-category">Engineering workspace</p><h1 className="page-title">Projects</h1><p>Import source, investigate changes and keep your reviews together.</p></div><span className="badge">{projects.length} {projects.length===1?'project':'projects'}</span></div><form className="create-project panel" onSubmit={create}><label>Project name<input value={name} maxLength={120} onChange={e=>setName(e.target.value)} placeholder="Repository or project name" required/></label><Button type="submit"><Plus size={17}/> Create project</Button></form><div className="project-grid">{projects.map(project=><Link href={`/workspace/${project.id}`} className="project-card panel" key={project.id}><FolderGit2 size={30}/><h2>{project.name}</h2><span>Open project <ArrowUpRight size={16}/></span></Link>)}</div>{!projects.length&&<div className="empty"><FolderGit2 size={35}/><h2>No projects yet</h2><p>Create one above, then bring in your code.</p></div>}</>}
  </div>;
 }
 
-function ProjectView({id,user}:{id:string;user:User}){
+function ProjectView({id,user}:{id:string;user:AuthUser}){
  const [project,setProject]=useState<Project|null>(null),[tab,setTab]=useState('overview'),[error,setError]=useState(''),[status,setStatus]=useState(''),[busy,setBusy]=useState(false);
  const [snapshot,setSnapshot]=useState<Snapshot|null>(null),[symbol,setSymbol]=useState(''),[beforeId,setBeforeId]=useState(''),[analysis,setAnalysis]=useState<Analysis|null>(null),[job,setJob]=useState<Job|null>(null);
  const [url,setUrl]=useState(''),[ref,setRef]=useState(''),[label,setLabel]=useState(''),[archive,setArchive]=useState<File|null>(null),[refs,setRefs]=useState<{branches:{name:string;sha:string}[];commits:{sha:string;message:string}[]}|null>(null);
  const [source,setSource]=useState<ImpactNode|null>(null);
  const verifiedRuns=project?.patches.filter(p=>p.verification?.runs)||[];
  const [file,setFile]=useState(''),[corrected,setCorrected]=useState(''),[explanation,setExplanation]=useState(''),[candidate,setCandidate]=useState<Patch|null>(null);
- const [capabilities,setCapabilities]=useState({sandbox_available:false,local_model_configured:false,local_model_available:false,local_model_status:'Checking service availability'});
+ const [capabilities,setCapabilities]=useState<Capabilities>({...unavailableCapabilities,local_model_status:'Checking service availability'});
  const {theme,setTheme,motion,setMotion}=usePreferences();
  const refresh=useCallback(async()=>{const p=await api<Project>(`/projects/${id}`);setProject(p);return p;},[id]);
  useEffect(()=>{void refresh().catch(e=>setError(e.message));},[refresh]);
- useEffect(()=>{let stopped=false;let timer:ReturnType<typeof setTimeout>;const controller=new AbortController();async function check(){try{const state=await api<{sandbox_available:boolean;local_model_configured:boolean;local_model_available:boolean;local_model_status:string}>('/capabilities',undefined,undefined,{signal:controller.signal,timeoutMs:10000});if(!stopped)setCapabilities(state);}catch{if(!stopped)setCapabilities(s=>({...s,sandbox_available:false,local_model_available:false,local_model_status:'Service status unavailable'}));}finally{if(!stopped)timer=setTimeout(()=>void check(),15000);}}void check();return()=>{stopped=true;controller.abort();clearTimeout(timer);};},[]);
+ useEffect(()=>{let active=true;void getCapabilities().then(state=>{if(active)setCapabilities(state);});return()=>{active=false;};},[]);
  useEffect(()=>{
   if(!job||!['queued','running'].includes(job.state))return;
   const controller=new AbortController();let timer:ReturnType<typeof setTimeout>;

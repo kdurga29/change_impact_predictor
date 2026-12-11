@@ -14,7 +14,9 @@ _cached={}
 def capabilities():
     model=os.getenv('CODEPULSE_OLLAMA_MODEL','')
     embedding=os.getenv('CODEPULSE_EMBEDDING_MODEL','')
-    key=(model,embedding,os.getenv('CODEPULSE_SANDBOX_VALIDATED'),os.getenv('CODEPULSE_RUNNER_IMAGE'),os.getenv('CODEPULSE_DOCKER_BACKEND'))
+    profile=os.getenv('CODEPULSE_RUNTIME_PROFILE','custom')
+    autostart=os.getenv('CODEPULSE_OLLAMA_AUTOSTART')=='1'
+    key=(model,embedding,profile,autostart,os.getenv('CODEPULSE_SANDBOX_VALIDATED'),os.getenv('CODEPULSE_RUNNER_IMAGE'),os.getenv('CODEPULSE_DOCKER_BACKEND'))
     with _lock:
         saved=_cached.get(key)
         if saved and time.monotonic()-saved[0]<10:return dict(saved[1])
@@ -26,6 +28,7 @@ def capabilities():
                 payload=json.loads(response.read(1000000))
                 available=any(item.get('name')==model or item.get('model')==model for item in payload.get('models',[]))
         except (OSError,ValueError):pass
+    on_demand = bool(model and profile=='light-ai' and autostart)
     from codepulse.sandbox import require_validation
     sandbox=False
     if os.getenv('CODEPULSE_SANDBOX_VALIDATED')=='1':
@@ -33,13 +36,15 @@ def capabilities():
         except RuntimeError:pass
     semantic=bool(embedding and Path(embedding).is_dir() and (Path(embedding)/'config.json').is_file()
                   and importlib.util.find_spec('faiss') and importlib.util.find_spec('transformers'))
-    result={'profile':os.getenv('CODEPULSE_RUNTIME_PROFILE','custom'),
+    result={'profile':profile,
             'sandbox_available':sandbox,'local_model_configured':bool(model),
-            'local_model_available':available,'semantic_provisioned':semantic,
+            'local_model_available':available or on_demand,'semantic_provisioned':semantic,
             'candidate_approval_required':True,'host_execution':False,
             'ai_repairs':'experimental; mandatory unchanged-test verification',
             'semantic_status':'Provisioned; encoding checked per request' if semantic else 'Unavailable or not configured',
-            'local_model_status':'Service and configured model available; inference checked per request' if available else 'Unavailable or not configured'}
+            'local_model_status':('Service and configured model available; inference checked per request' if available else
+                                  'Configured for on-demand startup; service/model availability is checked on request' if on_demand else
+                                  'Unavailable or not configured')}
     with _lock:
         _cached.clear();_cached[key]=(time.monotonic(),dict(result))
     return result

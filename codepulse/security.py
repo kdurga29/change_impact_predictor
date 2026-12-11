@@ -1,18 +1,23 @@
 """Opaque, expiring sessions; scrypt passwords; bounded shared rate limiting."""
 import hashlib
 import hmac
+import logging
 import os
 import secrets
 import threading
 import time
+import uuid
 from collections import OrderedDict
 from urllib.parse import urlsplit
 from fastapi import HTTPException, Request
-from codepulse.storage import LoginSession, User, session
+from sqlalchemy import select
+from codepulse.storage import LoginSession, OAuthIdentity, User, lock_record, session
+import jwt
 
 COOKIE = 'codepulse_session'
 _buckets = OrderedDict()
 _lock = threading.Lock()
+logger = logging.getLogger('codepulse.security')
 
 
 def production():
@@ -68,18 +73,125 @@ def token_digest(token):
 DUMMY_PASSWORD = password_hash('invalid-account-dummy-password')
 
 
-def current_user(request: Request):
-    token = request.cookies.get(COOKIE)
-    if not token:
-        raise HTTPException(401, 'Sign in to continue.')
+def _kinde_issuer():
+    issuer = os.getenv('KINDE_ISSUER_URL', '').strip().rstrip('/')
+    if not issuer.startswith('https://') or not urlsplit(issuer).hostname:
+        raise HTTPException(503, 'Kinde authentication is not configured.')
+    return issuer
+
+
+def _kinde_audiences(issuer):
+    configured = os.getenv('KINDE_AUDIENCE', '').strip()
+    if not configured:
+        raise HTTPException(503, 'Kinde API audience is not configured.')
+    audiences = tuple(value.strip() for value in configured.split(',') if value.strip())
+    if not audiences:
+        raise HTTPException(503, 'Kinde API audience is not configured.')
+    return audiences
+
+
+_kinde_jwks = None
+_kinde_jwks_issuer = None
+
+
+def _reject_kinde_token(request_id, reason):
+    # The reason is selected only from static labels; never log token, claims,
+    # JWKS responses, or library exception strings.
+    logger.warning('kinde_auth_rejected request_id=%s reason=%s', request_id, reason)
+    raise HTTPException(401, 'Invalid Kinde access token.') from None
+
+
+def _kinde_claims(token, request_id='unknown'):
+    global _kinde_jwks, _kinde_jwks_issuer
+    if not isinstance(token, str) or not token.strip():
+        raise HTTPException(401, 'Invalid Kinde access token.')
+    issuer = _kinde_issuer()
+    if _kinde_jwks is None or _kinde_jwks_issuer != issuer:
+        _kinde_jwks = jwt.PyJWKClient(issuer + '/.well-known/jwks.json', timeout=8)
+        _kinde_jwks_issuer = issuer
+    try:
+        signing_key = _kinde_jwks.get_signing_key_from_jwt(token).key
+    except jwt.PyJWKClientError:
+        _reject_kinde_token(request_id, 'jwks_signing_key_unavailable')
+    except (OSError, ValueError):
+        _reject_kinde_token(request_id, 'jwks_unavailable')
+    try:
+        claims = jwt.decode(token, signing_key, algorithms=['RS256'], issuer=issuer,
+                            audience=_kinde_audiences(issuer), leeway=30,
+                            options={'require': ['exp', 'iat', 'sub']})
+    except jwt.ExpiredSignatureError:
+        _reject_kinde_token(request_id, 'expired')
+    except jwt.InvalidAudienceError:
+        _reject_kinde_token(request_id, 'audience_mismatch')
+    except jwt.InvalidIssuerError:
+        _reject_kinde_token(request_id, 'issuer_mismatch')
+    except jwt.InvalidSignatureError:
+        _reject_kinde_token(request_id, 'signature_invalid')
+    except jwt.ImmatureSignatureError:
+        _reject_kinde_token(request_id, 'not_yet_valid')
+    except jwt.MissingRequiredClaimError:
+        _reject_kinde_token(request_id, 'required_claim_missing')
+    except jwt.PyJWTError:
+        _reject_kinde_token(request_id, 'malformed_or_invalid_claims')
+    if not isinstance(claims.get('sub'), str) or not claims['sub']:
+        _reject_kinde_token(request_id, 'subject_missing')
+    logger.info('kinde_auth_validated request_id=%s signature=valid issuer=valid audience=valid expiry=valid subject=present email_verified=%s',
+                request_id, claims.get('email_verified') is True)
+    return claims
+
+
+def _kinde_user(claims, request_id='unknown'):
+    subject = claims['sub']
+    email = claims.get('email')
+    if not isinstance(email, str):
+        email = None
+    else:
+        email = email.strip().casefold()
+        if '@' not in email or any(character.isspace() for character in email):
+            email = None
+    email_verified = claims.get('email_verified') is True
+    verified_email = email if email_verified else None
     with session() as db:
-        login = db.get(LoginSession, token_digest(token))
-        if not login or login.expires <= time.time():
-            raise HTTPException(401, 'Session expired. Sign in again.')
-        user = db.get(User, login.user_id)
-        if not user:
-            raise HTTPException(401, 'Session invalid.')
+        identity = db.scalar(select(OAuthIdentity).where(
+            OAuthIdentity.provider == 'kinde', OAuthIdentity.subject == subject))
+        if identity:
+            user = db.get(User, identity.user_id)
+            if user:
+                logger.info('kinde_identity_mapped request_id=%s mapping=existing_subject', request_id)
+                return user
+        user = db.scalar(select(User).where(User.email == verified_email)) if verified_email else None
+        if user:
+            user = lock_record(db, User, user.id)
+        else:
+            address = verified_email or ('kinde+' + uuid.uuid5(uuid.NAMESPACE_URL, subject).hex + '@accounts.codepulse.invalid')
+            user = User(email=address, password=password_hash(secrets.token_urlsafe(48)))
+            db.add(user)
+            db.flush()
+        db.add(OAuthIdentity(user_id=user.id, provider='kinde', subject=subject,
+                             email=email, email_verified=email_verified))
+        try:
+            db.commit()
+            logger.info('kinde_identity_mapped request_id=%s mapping=%s', request_id,
+                        'verified_email_linked' if verified_email else 'new_unverified_subject')
+        except Exception:
+            db.rollback()
+            identity = db.scalar(select(OAuthIdentity).where(
+                OAuthIdentity.provider == 'kinde', OAuthIdentity.subject == subject))
+            if not identity:
+                raise
+            user = db.get(User, identity.user_id)
+            logger.info('kinde_identity_mapped request_id=%s mapping=concurrent_subject', request_id)
         return user
+
+
+def current_user(request: Request):
+    authorization = request.headers.get('authorization', '')
+    if authorization.lower().startswith('bearer '):
+        request_id = getattr(request.state, 'request_id', 'unknown')
+        return _kinde_user(_kinde_claims(authorization[7:].strip(), request_id), request_id)
+    logger.warning('kinde_auth_rejected request_id=%s reason=missing_bearer',
+                   getattr(request.state, 'request_id', 'unknown'))
+    raise HTTPException(401, 'Sign in with Kinde to continue.')
 
 
 def rate_limit(key, limit=60, seconds=60):

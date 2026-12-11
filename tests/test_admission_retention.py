@@ -6,6 +6,7 @@ from sqlalchemy import select,func
 from test_audit_regressions import client
 from test_postgres import postgres_client
 from codepulse import storage
+from kinde_test_auth import sign_in
 
 
 def test_project_quota_is_atomic_across_concurrent_requests(client):
@@ -33,7 +34,7 @@ def test_patch_quota_is_atomic_across_concurrent_requests(client):
 
 @pytest.mark.skipif(not os.getenv('CODEPULSE_TEST_DATABASE_URL'),reason='Requires an isolated PostgreSQL test URL.')
 def test_postgres_project_quota_is_atomic_across_concurrent_requests(postgres_client):
-    owner=postgres_client.post('/api/auth/register',json={'email':'quota-project@example.test','password':'postgres quota test password'}).json()['id']
+    owner=sign_in(postgres_client, 'quota-project@example.test').json()['id']
     with storage.session() as db:
         db.add_all([storage.Project(owner=owner,name='Existing '+str(i)) for i in range(19)]);db.commit()
     with ThreadPoolExecutor(max_workers=2) as pool:
@@ -45,7 +46,7 @@ def test_postgres_project_quota_is_atomic_across_concurrent_requests(postgres_cl
 
 @pytest.mark.skipif(not os.getenv('CODEPULSE_TEST_DATABASE_URL'),reason='Requires an isolated PostgreSQL test URL.')
 def test_postgres_patch_quota_is_atomic_across_concurrent_requests(postgres_client):
-    assert postgres_client.post('/api/auth/register',json={'email':'quota-patch@example.test','password':'postgres quota test password'}).status_code==201
+    sign_in(postgres_client, 'quota-patch@example.test')
     project=postgres_client.post('/api/projects',json={'name':'Patch concurrency'}).json()['id']
     root='/api/projects/'+project
     snapshot=postgres_client.post(root+'/snapshots',json={'label':'source','files':{'a.py':'def f(): return 1'}}).json()['id']

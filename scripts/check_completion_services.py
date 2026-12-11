@@ -31,7 +31,7 @@ def main():
     check('redis_ping', redis_ping)
     check('ollama_models', lambda: request('http://127.0.0.1:11434/api/tags'))
     check('api_ready', lambda: request('http://127.0.0.1:8000/api/ready'))
-    check('frontend_proxy', lambda: request('http://127.0.0.1:3000/api/health'))
+    check('frontend_proxy', lambda: request('http://127.0.0.1:3000/api/backend/health'))
     def postgres():
         import psycopg
         from sqlalchemy.engine import make_url

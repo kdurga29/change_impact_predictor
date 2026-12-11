@@ -10,6 +10,7 @@ from sqlalchemy.engine import make_url
 from fastapi.testclient import TestClient
 from codepulse import storage,security
 from codepulse.api import app
+from kinde_test_auth import install_kinde_claims, sign_in
 
 pytestmark=pytest.mark.skipif(os.getenv('CODEPULSE_TEST_ALLOW_ROLE_SETUP')!='1',reason='Requires the isolated PostgreSQL validation cluster; never provisions production roles.')
 
@@ -45,7 +46,30 @@ def test_real_role_separation_migrations_and_scram_authentication(roles,monkeypa
             assert db.execute(text("SELECT rolsuper,rolcreatedb,rolcreaterole,has_schema_privilege(current_user,'public','CREATE') FROM pg_roles WHERE rolname=current_user")).one()==(False,False,False,True)
         monkeypatch.setenv('CODEPULSE_DATABASE_URL',roles['migration'].render_as_string(hide_password=False))
         storage.database.cache_clear();storage.migrate();storage.migrate()
-        with runtime.connect() as db:assert list(db.execute(text('SELECT version FROM schema_version ORDER BY version')).scalars())==[1,2,3,4]
+        with runtime.connect() as db:
+            assert list(db.execute(text('SELECT version FROM schema_version ORDER BY version')).scalars())==[1,2,3,4]
+            for table in storage.Base.metadata.sorted_tables:
+                privileges=storage.RUNTIME_TABLE_PRIVILEGES.get(
+                    table.name, ('SELECT','INSERT','UPDATE','DELETE'))
+                for privilege in privileges:
+                    assert db.execute(text('SELECT has_table_privilege(:role,:table,:privilege)'),
+                                       {'role':'codepulse_app','table':f'public.{table.name}',
+                                        'privilege':privilege}).scalar_one()
+            assert not db.execute(text(
+                "SELECT has_table_privilege('codepulse_app','public.recovery_codes','UPDATE')")).scalar_one()
+        # Objects created by a later migration inherit scoped runtime privileges,
+        # including sequence usage, without granting the app DDL rights.
+        with migration.begin() as db:
+            db.execute(text('CREATE TABLE migration_future_probe (id BIGSERIAL PRIMARY KEY, payload TEXT NOT NULL)'))
+        with runtime.begin() as db:
+            new_id=db.execute(text(
+                "INSERT INTO migration_future_probe(payload) VALUES ('future migration ACL') RETURNING id"
+            )).scalar_one()
+            assert db.execute(text('SELECT payload FROM migration_future_probe WHERE id=:id'),
+                              {'id':new_id}).scalar_one()=='future migration ACL'
+            db.execute(text('DELETE FROM migration_future_probe WHERE id=:id'),{'id':new_id})
+        with migration.begin() as db:
+            db.execute(text('DROP TABLE migration_future_probe'))
         u=roles['runtime']
         with pytest.raises(psycopg.OperationalError):
             psycopg.connect(host=u.host,port=u.port,dbname=u.database,user=u.username,password='incorrect',connect_timeout=2)
@@ -54,6 +78,7 @@ def test_real_role_separation_migrations_and_scram_authentication(roles,monkeypa
 
 
 def test_runtime_account_login_persistence_and_restore(roles,monkeypatch,tmp_path):
+    install_kinde_claims(monkeypatch)
     # Apply migrations as owner first; API gets runtime credentials only.
     monkeypatch.setenv('CODEPULSE_DATABASE_URL',roles['migration'].render_as_string(hide_password=False))
     storage.database.cache_clear();storage.migrate();storage.database()[0].dispose();storage.database.cache_clear()
@@ -62,12 +87,12 @@ def test_runtime_account_login_persistence_and_restore(roles,monkeypatch,tmp_pat
     for key in ('CODEPULSE_REDIS_URL','CODEPULSE_JOB_BACKEND','CODEPULSE_EMBEDDING_MODEL','CODEPULSE_OLLAMA_MODEL'):monkeypatch.delenv(key,raising=False)
     security._buckets.clear()
     with TestClient(app) as client:
-        assert client.post('/api/auth/register',json={'email':'restricted@postgres.test','password':'restricted runtime test password'}).status_code==201
+        sign_in(client, 'restricted@postgres.test')
         project=client.post('/api/projects',json={'name':'Restricted persistent project'}).json()['id']
         assert client.post('/api/projects/'+project+'/snapshots',json={'label':'preserved','files':{'a.py':'def f(): return 1'}}).status_code==201
-        cookie=client.cookies.get(security.COOKIE)
+        auth=client.headers['Authorization']
     with TestClient(app) as restarted:
-        restarted.cookies.set(security.COOKIE,cookie)
+        restarted.headers['Authorization']=auth
         assert restarted.get('/api/projects/'+project).json()['snapshots'][0]['label']=='preserved'
     u=roles['runtime'];env=dict(os.environ,PGHOST=u.host,PGPORT=str(u.port),PGUSER=u.username,PGPASSWORD=u.password,PGDATABASE=u.database)
     dump=tmp_path/'runtime.dump'
@@ -82,11 +107,14 @@ def test_runtime_account_login_persistence_and_restore(roles,monkeypatch,tmp_pat
     with restored.connect() as db:
         assert db.execute(text('SELECT name FROM projects WHERE id=:id'),{'id':project}).scalar()=='Restricted persistent project'
         assert json.loads(db.execute(text('SELECT files FROM snapshots WHERE project_id=:id'),{'id':project}).scalar())=={'a.py':'def f(): return 1'}
-        assert db.execute(text('SELECT count(*) FROM sessions')).scalar()==1
+        # Kinde owns browser sessions; the backend persists only the user/project
+        # identity mapping and must not recreate the removed local session cookie.
+        assert db.execute(text('SELECT count(*) FROM sessions')).scalar()==0
     restored.dispose();admin.dispose();storage.database()[0].dispose();storage.database.cache_clear()
 
 
 def test_actual_restricted_production_startup_and_secure_auth(roles,monkeypatch,tmp_path):
+    install_kinde_claims(monkeypatch)
     if not os.getenv('CODEPULSE_TEST_REDIS_URL'):pytest.skip('Real production startup also requires Redis.')
     from codepulse import worker
     import time
@@ -106,9 +134,8 @@ def test_actual_restricted_production_startup_and_secure_auth(roles,monkeypatch,
             assert worker.healthy()
             with TestClient(app,base_url='https://codepulse.test') as client:
                 assert client.get('/api/ready').status_code==200
-                response=client.post('/api/auth/register',json={'email':'production@postgres.test','password':'production temporary password'})
-                assert response.status_code==201,response.text
-                assert 'secure' in response.headers['set-cookie'].lower()
+                response=sign_in(client, 'production@postgres.test')
+                assert response.status_code==200,response.text
                 assert client.get('/api/auth/me').status_code==200
         finally:
             child.terminate();child.wait(timeout=10)

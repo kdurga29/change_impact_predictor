@@ -60,6 +60,7 @@ def test_agent_observations_reach_the_final_explanation(monkeypatch):
 
 def test_local_transport_requires_complete_bounded_generation(monkeypatch):
     from codepulse import inference
+    monkeypatch.setenv('CODEPULSE_RUNTIME_PROFILE', 'transport-contract-test')
     monkeypatch.delenv('CODEPULSE_OLLAMA_MODEL', raising=False)
     with pytest.raises(inference.ModelUnavailable):
         inference.generate('question')
