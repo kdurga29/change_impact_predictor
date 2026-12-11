@@ -1,6 +1,6 @@
 import {handleAuth} from '@kinde-oss/kinde-auth-nextjs/server';
 
-const kindeAuth = handleAuth();
+export const dynamic = 'force-dynamic';
 
 // Kinde's SDK persists token cookies for 29 days by default. CodePulse keeps
 // authentication alive while the browser is open, but must not carry an
@@ -27,5 +27,7 @@ function makeSessionCookiesTransient(response: Response) {
 }
 
 export async function GET(request: Request, context: {params: Promise<{kindeAuth: string}>}) {
-  return makeSessionCookiesTransient(await kindeAuth(request, context));
+  // Initialize Kinde per request so credentials and issuer are read from the
+  // Render runtime environment, never from Docker/Next build-time settings.
+  return makeSessionCookiesTransient(await handleAuth()(request, context));
 }

@@ -6,17 +6,8 @@ COPY next.config.ts tsconfig.json next-env.d.ts postcss.config.mjs ./
 COPY scripts/build-frontend.mjs ./scripts/build-frontend.mjs
 COPY src ./src
 ENV NEXT_TELEMETRY_DISABLED=1
-# Kinde validates configuration while collecting the auth route. These are
-# non-secret build-only placeholders; Render injects the real values into the
-# final runtime container. CODEPULSE_API_URL is intentionally runtime-only so
-# the Docker Compose hostname is never baked into the frontend image.
-ENV KINDE_CLIENT_ID=build-placeholder \
-    KINDE_CLIENT_SECRET=build-placeholder \
-    KINDE_ISSUER_URL=https://build.invalid \
-    KINDE_SITE_URL=https://build.invalid \
-    KINDE_POST_LOGIN_REDIRECT_URL=https://build.invalid/workspace \
-    KINDE_POST_LOGOUT_REDIRECT_URL=https://build.invalid/login \
-    KINDE_AUDIENCE=codepulse-api
+# Kinde and CODEPULSE_API_URL are runtime-only; no credentials or provider
+# endpoints are baked into Docker/Next build layers.
 RUN npm run build
 FROM node:24-alpine
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 HOSTNAME=0.0.0.0 PORT=3000
