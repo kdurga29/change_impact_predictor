@@ -3,6 +3,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY next.config.ts tsconfig.json next-env.d.ts postcss.config.mjs ./
+COPY scripts/build-frontend.mjs ./scripts/build-frontend.mjs
 COPY src ./src
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV CODEPULSE_API_URL=http://api:8000

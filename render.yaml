@@ -63,11 +63,32 @@ services:
     plan: free
     dockerfilePath: ./Dockerfile.frontend
     dockerContext: .
+    healthCheckPath: /
     envVars:
       - key: CODEPULSE_API_URL
         sync: false
       - key: NODE_OPTIONS
         value: --max-old-space-size=384
+      - key: KINDE_CLIENT_ID
+        sync: false
+      - key: KINDE_CLIENT_SECRET
+        sync: false
+      - key: KINDE_ISSUER_URL
+        sync: false
+      - key: KINDE_SITE_URL
+        sync: false
+      - key: KINDE_POST_LOGIN_REDIRECT_URL
+        sync: false
+      - key: KINDE_POST_LOGOUT_REDIRECT_URL
+        sync: false
+      - key: KINDE_AUDIENCE
+        sync: false
+      - key: KINDE_GOOGLE_CONNECTION_ID
+        sync: false
+      - key: KINDE_GITHUB_CONNECTION_ID
+        sync: false
+      - key: KINDE_MICROSOFT_CONNECTION_ID
+        sync: false
 
   - type: keyvalue
     name: codepulse-redis
