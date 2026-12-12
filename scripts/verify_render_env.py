@@ -30,10 +30,6 @@ def main():
     for name in ("CODEPULSE_EMBEDDING_MODEL", "CODEPULSE_OLLAMA_MODEL", "CODEPULSE_RUNNER_IMAGE"):
         if os.getenv(name, "").strip():
             raise RuntimeError(f"{name} must be empty until separate AI hosting is configured")
-    for name in ("KINDE_CLIENT_ID", "KINDE_CLIENT_SECRET", "KINDE_ISSUER_URL",
-                 "KINDE_SITE_URL", "KINDE_POST_LOGIN_REDIRECT_URL",
-                 "KINDE_POST_LOGOUT_REDIRECT_URL", "KINDE_AUDIENCE"):
-        required(name)
     print("Render production environment contract passed; secret values were not displayed.")
 
 

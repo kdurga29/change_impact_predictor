@@ -5,7 +5,7 @@ services:
     plan: free
     buildCommand: pip install -r requirements.txt && python scripts/verify_render_env.py && python scripts/render_migrate.py
     startCommand: python run.py --profile standard --with-worker --port $PORT
-    healthCheckPath: /api/health
+    healthCheckPath: /api/ready
     envVars:
       - key: CODEPULSE_ENV
         value: production

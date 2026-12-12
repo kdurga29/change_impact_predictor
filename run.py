@@ -1,4 +1,5 @@
 import uvicorn
+import threading
 from contextlib import nullcontext
 if __name__ == '__main__':
     import logging
@@ -44,17 +45,34 @@ if __name__ == '__main__':
             os.environ['CODEPULSE_DATABASE_URL']=json.loads(profile.read_text(encoding='utf-8'))['database_url']
             os.environ['CODEPULSE_AUTO_MIGRATE']='0'
         worker = None
+        worker_stop = None
+        worker_thread = None
         if args.with_worker or args.local_integrations:
             os.environ['CODEPULSE_JOB_BACKEND'] = 'redis'
             if not args.postgres:
                 from codepulse.storage import migrate
                 migrate()
-            worker = subprocess.Popen([sys.executable, '-m', 'codepulse.worker'],
-                                      creationflags=subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0)
+            from codepulse import worker as durable_worker
+            if os.name == 'nt':
+                worker = subprocess.Popen([sys.executable, '-m', 'codepulse.worker'],
+                                          creationflags=subprocess.CREATE_NO_WINDOW)
+            else:
+                # Render supervises one web process. Keep the durable worker
+                # under that process so it cannot be orphaned or reaped while
+                # the API remains healthy.
+                worker_stop = threading.Event()
+                worker_thread = threading.Thread(target=durable_worker.serve,
+                                                 args=(worker_stop,),
+                                                 name='codepulse-worker', daemon=True)
+                worker_thread.start()
         try:
             uvicorn.run('codepulse.api:app',host=os.getenv('CODEPULSE_WEB_HOST','127.0.0.1'),port=args.port,
                         workers=1, log_level=os.getenv('CODEPULSE_LOG_LEVEL','info'))
         finally:
+            if worker_stop:
+                worker_stop.set()
+                if worker_thread:
+                    worker_thread.join(timeout=10)
             if worker:
                 worker.terminate()
                 worker.wait(timeout=10)
