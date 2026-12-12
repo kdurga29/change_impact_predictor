@@ -1,2 +1,12 @@
 import { AuthForm } from '@/components/auth-form';
-export default function Login(){return <AuthForm/>;}
+
+export const dynamic = 'force-dynamic';
+
+export default function Login(){
+ const connectionIds={
+  google:process.env.KINDE_GOOGLE_CONNECTION_ID,
+  github:process.env.KINDE_GITHUB_CONNECTION_ID,
+  microsoft:process.env.KINDE_MICROSOFT_CONNECTION_ID,
+ };
+ return <AuthForm connectionIds={connectionIds}/>;
+}
