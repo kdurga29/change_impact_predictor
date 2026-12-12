@@ -5,6 +5,8 @@ RUN pip install --no-cache-dir -r requirements.txt && useradd -u 10001 -m codepu
 COPY codepulse codepulse
 COPY codepulse_core codepulse_core
 COPY demo demo
+COPY run.py .
 USER codepulse
+ENV CODEPULSE_WEB_HOST=0.0.0.0
 EXPOSE 8000
-CMD ["uvicorn","codepulse.api:app","--host","0.0.0.0","--port","8000"]
+CMD ["sh","-c","exec python run.py --profile standard --with-worker --port ${PORT:-8000}"]
