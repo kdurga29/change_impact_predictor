@@ -168,26 +168,37 @@ def health():
 
 @app.get('/api/ready')
 def ready():
-    with session() as db:
-        db.execute(text('SELECT 1'))
-        versions=set(db.execute(text('SELECT version FROM schema_version')).scalars())
-        if not {1,2,3,4}<=versions:
-            raise HTTPException(503,'Database migrations are required. Run them with the migration owner.')
+    try:
+        with session() as db:
+            db.execute(text('SELECT 1'))
+            versions=set(db.execute(text('SELECT version FROM schema_version')).scalars())
+            if not {1,2,3,4}<=versions:
+                logger.warning('readiness_failed dependency=database reason=migrations_missing')
+                raise HTTPException(503,'Database readiness failed: migrations are required.')
+    except HTTPException:
+        raise
+    except SQLAlchemyError:
+        logger.error('readiness_failed dependency=database reason=connection_or_permission')
+        raise HTTPException(503, 'Database readiness failed: connection or permission check did not pass.') from None
     if os.getenv('CODEPULSE_REDIS_URL'):
         import redis
         try:
             redis.Redis.from_url(os.environ['CODEPULSE_REDIS_URL'], socket_timeout=2).ping()
         except redis.RedisError:
-            raise HTTPException(503, 'Redis unavailable.')
-    from codepulse.worker import enabled, healthy
-    if enabled() and not healthy():
-        raise HTTPException(503, 'No healthy background worker is available.')
+            logger.error('readiness_failed dependency=redis reason=ping_failed')
+            raise HTTPException(503, 'Redis readiness failed: ping did not pass.') from None
+    from codepulse.worker import enabled, heartbeat_status
+    if enabled():
+        status = heartbeat_status()
+        if not status['healthy']:
+            logger.error('readiness_failed dependency=worker reason=heartbeat_missing redis_error=%s', status['error'] or 'none')
+            raise HTTPException(503, 'Worker readiness failed: no live worker heartbeat was found.')
     if os.getenv('CODEPULSE_RUNTIME_PROFILE')=='full-ai':
         from codepulse.runtime_status import capabilities
         state=capabilities()
         if not all(state[name] for name in ('local_model_available','semantic_provisioned','sandbox_available')):
             raise HTTPException(503,'Full-AI profile is missing a required model, service or validated runner.')
-    return {'status': 'ready'}
+    return {'status': 'ready', 'worker': 'healthy' if enabled() else 'disabled'}
 
 
 @app.get('/api/demo')

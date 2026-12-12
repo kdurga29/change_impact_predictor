@@ -54,12 +54,14 @@ if __name__ == '__main__':
                 migrate()
             from codepulse import worker as durable_worker
             if os.name == 'nt':
+                logging.getLogger('codepulse.startup').info('worker_launcher_start mode=process')
                 worker = subprocess.Popen([sys.executable, '-m', 'codepulse.worker'],
                                           creationflags=subprocess.CREATE_NO_WINDOW)
             else:
                 # Render supervises one web process. Keep the durable worker
                 # under that process so it cannot be orphaned or reaped while
                 # the API remains healthy.
+                logging.getLogger('codepulse.startup').info('worker_launcher_start mode=thread')
                 worker_stop = threading.Event()
                 worker_thread = threading.Thread(target=durable_worker.serve,
                                                  args=(worker_stop,),

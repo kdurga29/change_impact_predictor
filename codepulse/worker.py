@@ -259,6 +259,8 @@ def serve(stop=None):
     process=connection=containment=None
     last_work=time.monotonic()
     last_cleanup=0
+    heartbeat_logged=False
+    logger.info('worker_starting backend=%s pid=%s', os.getenv('CODEPULSE_JOB_BACKEND','unset'), os.getpid())
     def dispose():
         nonlocal process,connection,containment
         if process:
@@ -276,6 +278,9 @@ def serve(stop=None):
     while not stop.is_set():
         try:
             client().set(prefix()+'heartbeat:'+identity, str(time.time()), ex=10)
+            if not heartbeat_logged:
+                logger.info('worker_heartbeat_ready')
+                heartbeat_logged=True
             reconcile()
             if time.monotonic()-last_cleanup>300:
                 from codepulse.maintenance import cleanup
@@ -324,8 +329,8 @@ def serve(stop=None):
                 # Process crashed; recovery retries after its lease expires.
                 logger.warning('worker_child_interrupted id=%s', key)
             sync_analysis(key)
-        except Exception:
-            logger.error('worker_dispatch_unavailable')
+        except Exception as error:
+            logger.error('worker_dispatch_unavailable category=%s', type(error).__name__)
             dispose()
             stop.wait(2)
     dispose()
@@ -336,7 +341,16 @@ def serve(stop=None):
 
 
 def healthy():
-    return bool(next(client().scan_iter(prefix()+'heartbeat:*', count=10), None))
+    return heartbeat_status()['healthy']
+
+
+def heartbeat_status():
+    """Return sanitized worker liveness facts for readiness diagnostics."""
+    try:
+        heartbeats = list(client().scan_iter(prefix()+'heartbeat:*', count=10))
+        return {'healthy': bool(heartbeats), 'heartbeats': len(heartbeats), 'error': None}
+    except Exception as error:
+        return {'healthy': False, 'heartbeats': 0, 'error': type(error).__name__}
 
 
 if __name__ == '__main__':
