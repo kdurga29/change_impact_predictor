@@ -257,10 +257,18 @@ def github_import(data: GitHubImport, request: Request):
         files = unpack(github_archive(data.url, data.ref))
         symbols, _, warnings, unresolved = index(files)
         return {'files': files, 'symbols': sorted(symbols), 'warnings': warnings, 'unresolved': unresolved}
+    except ValueError as error:
+        logger.warning('github_import_rejected request_id=%s reason=%s',
+                       getattr(request.state, 'request_id', 'unknown'), str(error))
+        raise HTTPException(400, str(error)) from None
+    except TimeoutError as error:
+        logger.warning('github_import_timeout request_id=%s',
+                       getattr(request.state, 'request_id', 'unknown'))
+        raise HTTPException(504, str(error)) from None
     except Exception:
         logger.exception('github_import_failed request_id=%s',
                          getattr(request.state, 'request_id', 'unknown'))
-        raise HTTPException(400, 'Repository import failed. Check the public URL, revision, size and GitHub availability.')
+        raise HTTPException(502, 'GitHub returned an unexpected response. Retry later or use a filtered ZIP import.') from None
 
 
 @app.post('/api/github/refs')

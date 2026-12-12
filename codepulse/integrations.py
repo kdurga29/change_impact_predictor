@@ -1,5 +1,6 @@
 """Optional integrations. No imported source is executed by this service."""
 import os, re, json, urllib.request, urllib.parse
+from urllib.error import HTTPError, URLError
 from collections import Counter
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
@@ -8,10 +9,25 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs):
         return None
 
+ARCHIVE_LIMIT = 12 * 1024 * 1024
+GITHUB_PREFLIGHT_LIMIT = 128 * 1024
+
 def fetch(url,limit):
     req=urllib.request.Request(url,headers={'User-Agent':'CodePulse','Accept':'application/json' if 'api.github.com' in url else 'application/zip'})
-    with urllib.request.build_opener(NoRedirect()).open(req,timeout=20) as r:
-        data=r.read(limit+1)
+    try:
+        with urllib.request.build_opener(NoRedirect()).open(req,timeout=20) as r:
+            length = r.headers.get('Content-Length')
+            if length and int(length) > limit:
+                raise ValueError(f'Remote repository response exceeds the {limit // (1024 * 1024)} MB limit.')
+            data=r.read(limit+1)
+    except HTTPError as error:
+        if error.code == 404:
+            raise ValueError('GitHub repository was not found or is private.') from None
+        if error.code in {403, 429}:
+            raise ValueError('GitHub rejected the request or its API rate limit was reached. Retry later.') from None
+        raise ValueError('GitHub is unavailable for this request. Retry later.') from None
+    except (TimeoutError, URLError):
+        raise TimeoutError('GitHub did not respond within 20 seconds. Retry later or use a ZIP import.') from None
     if len(data)>limit: raise ValueError('Remote response exceeds limit.')
     return data
 
@@ -33,10 +49,16 @@ def github_archive(url,ref=None):
     parts=p.path.strip('/').removesuffix('.git').split('/')
     if len(parts)!=2 or not all(re.fullmatch(r'[A-Za-z0-9_.-]{1,100}',x) and x not in ('.','..') for x in parts): raise ValueError('Invalid repository URL.')
     owner,repo=parts
+    metadata = json.loads(fetch(f'https://api.github.com/repos/{owner}/{repo}',1000000))
+    if metadata.get('size', 0) > GITHUB_PREFLIGHT_LIMIT:
+        size_mb = round(metadata['size'] / 1024, 1)
+        raise ValueError(f'GitHub reports this repository is about {size_mb} MB and it exceeds Render’s 12 MB archive budget. Use a filtered ZIP under 12 MB.')
     if not ref:
-        ref=json.loads(fetch(f'https://api.github.com/repos/{owner}/{repo}',1000000))['default_branch']
+        ref=metadata.get('default_branch')
+        if not ref:
+            raise ValueError('GitHub did not provide a default branch. Supply a branch or commit explicitly.')
     if not valid_github_ref(ref): raise ValueError('Invalid branch or commit.')
-    return fetch(f'https://codeload.github.com/{owner}/{repo}/zip/{urllib.parse.quote(ref,safe="")}',12*1024*1024)
+    return fetch(f'https://codeload.github.com/{owner}/{repo}/zip/{urllib.parse.quote(ref,safe="")}',ARCHIVE_LIMIT)
 
 
 def repository_refs(url):
