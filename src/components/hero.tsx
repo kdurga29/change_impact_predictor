@@ -15,7 +15,7 @@ export function Hero(){
  const [supported,setSupported]=useState(false),[visible,setVisible]=useState(false),[paused,setPaused]=useState(false);
  const reduced=useReducedMotion(),motionEnabled=usePreferences(s=>s.motion);
  const {user:account,pending}=useAuthSession();
- const workspaceHref=Boolean(account)&&!pending?'/workspace':'/api/auth/login?post_login_redirect_url=%2Fworkspace&prompt=login';
+ const workspaceHref=Boolean(account)&&!pending?'/workspace':'/login';
  useEffect(()=>{
   try{const c=document.createElement('canvas'),gl=c.getContext('webgl2');setSupported(!!gl);gl?.getExtension('WEBGL_lose_context')?.loseContext();}catch{setSupported(false);}
   const observer=new IntersectionObserver(entries=>setVisible(entries[0].isIntersecting),{rootMargin:'80px'});
