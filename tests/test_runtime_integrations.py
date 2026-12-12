@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 pytestmark=pytest.mark.skipif(os.getenv('CODEPULSE_VALIDATE_RUNTIME')!='1',reason='Opt in with provisioned local LLM and attested Docker runtime.')
-from kinde_test_auth import install_kinde_claims, sign_in
+from auth_test import install_auth_claims, sign_in
 
 FILES={'core.py':'def total(a, b):\n    return a + b\n',
        'test_core.py':'from core import total\ndef test_total(): assert total(2,3)==5\ndef test_zero(): assert total(0,0)==0\n'}
@@ -36,7 +36,7 @@ def test_actual_isolated_differential_verification():
 
 
 def test_actual_authenticated_generated_patch_approval_and_tests(tmp_path,monkeypatch):
-    install_kinde_claims(monkeypatch)
+    install_auth_claims(monkeypatch)
     from fastapi.testclient import TestClient
     from codepulse.api import app
     from codepulse import storage,security

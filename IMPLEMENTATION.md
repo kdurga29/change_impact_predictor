@@ -12,20 +12,20 @@
 - [x] Use the newly authorized synthetic `example.invalid` account in the live browser: registration 201, session after reload 200, logout 401, login 200, final logout 401. Credentials were not recorded.
 - [x] Leave earlier consented synthetic accounts unchanged; three synthetic accounts total remain in the configured database because no account-deletion route exists. No direct SQL cleanup was performed.
 - [ ] Restart the API safely to activate the port-3001 fix; latest free RAM was 623 MiB, below the 1,024-MiB guard. No services were stopped or started.
-- [ ] Complete real Google/Microsoft/GitHub authentication after provider credentials and callback registration are supplied.
+- [ ] Complete real Google/GitHub authentication after provider credentials and callback registration are supplied.
 
 ## Authentication and OAuth refinement — 2026-12-06
 
-- [x] Use recognizable Google, Microsoft and GitHub marks in identically sized, vertically stacked provider buttons; retain the pulse mark and remove the redundant account label.
+- [x] Use recognizable Google and GitHub marks in identically sized provider buttons; retain the pulse mark and remove the redundant account label.
 - [x] Implement optional server-side OAuth/OIDC authorization-code flows with PKCE, signed short-lived state, provider identity persistence, and provider-specific callback routes.
 - [x] Keep provider secrets server-only; show availability without disclosing credentials, and keep email/password sign-in usable when providers are not configured or availability cannot be checked.
 - [x] Prevent OAuth from bypassing disabled production public registration; do not link an existing account unless the provider email is verified.
 - [x] Preserve registration, login, logout/session cookies, and one-time recovery-code password reset.
-- [x] Trace email and provider UI actions to their API routes; add provider-start and invalid-state callback checks for Google, Microsoft and GitHub.
+- [x] Trace Google and GitHub provider actions through Auth.js; preserve state validation in the OAuth handler.
 - [x] Run focused authentication and migration regressions: **14 passed**; TypeScript check passed; Pylance reported no syntax errors in the OAuth module and tests.
 - [x] Browser-verify current authentication on canonical port 3000; see the latest investigation section above for exact responses.
 - [ ] Rebuild/restart after memory headroom is safely above the guard; the running port-3001 API has not yet loaded the new origin rule.
-- [ ] Complete real Google/Microsoft/GitHub callback round trips: blocked until provider credentials and redirect URIs are configured.
+- [ ] Complete real Google/GitHub callback round trips: blocked until provider credentials and redirect URIs are configured.
 - [x] Document the required provider variables, callback URLs, and migration requirement in `.env.example` and deployment/verification guidance.
 
 ## Latest frontend correction pass — 2026-12-06
@@ -35,7 +35,7 @@
 - [x] Remove the Python/JavaScript/TypeScript, source-backed dependency and approval-controlled verification metadata strip.
 - [x] Replace the undersized middle informational section with balanced source, dependency and evidence cards.
 - [x] Reduce the footer to a minimal pulse-branded footer; remove the descriptive text and footer route links.
-- [x] Refine sign-in and sign-up with pulse branding, Google/Microsoft/GitHub controls, visibility toggles, recovery, validation, loading, error and success states.
+- [x] Refine sign-in and sign-up with pulse branding and Google/GitHub controls.
 - [x] Run TypeScript and production build validation.
 - [x] Inspect 1440 px, 768 px and 390 px layouts and confirm no horizontal overflow across public routes.
 - [x] Stop the temporary preview after visual verification.

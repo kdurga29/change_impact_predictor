@@ -6,7 +6,7 @@ from sqlalchemy import select,func
 from test_audit_regressions import client
 from test_postgres import postgres_client
 from codepulse import storage
-from kinde_test_auth import sign_in
+from auth_test import install_auth_claims, sign_in
 
 
 def test_project_quota_is_atomic_across_concurrent_requests(client):

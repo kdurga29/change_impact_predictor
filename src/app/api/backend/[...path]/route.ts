@@ -1,4 +1,5 @@
-import {getKindeServerSession} from '@kinde-oss/kinde-auth-nextjs/server';
+import {getAuthSession} from '@/auth';
+import {createBackendToken} from '@/lib/backend-auth';
 
 const backendUrl = process.env.CODEPULSE_API_URL || 'http://127.0.0.1:8000';
 
@@ -12,8 +13,7 @@ async function proxy(request: Request, context: {params: Promise<{path: string[]
   headers.delete('authorization');
   headers.delete('cookie');
 
-  const {getAccessTokenRaw} = getKindeServerSession();
-  const accessToken = await getAccessTokenRaw();
+  const accessToken = await createBackendToken(await getAuthSession());
   if (accessToken) headers.set('authorization', 'Bearer ' + accessToken);
 
   const controller = new AbortController();
@@ -32,7 +32,7 @@ async function proxy(request: Request, context: {params: Promise<{path: string[]
   }
   if (upstream.status === 401) {
     console.warn(JSON.stringify({
-      event: 'kinde_api_unauthorized',
+      event: 'auth_api_unauthorized',
       request_id: upstream.headers.get('x-request-id') || 'unknown',
       access_token_retrieved: Boolean(accessToken),
       authorization_forwarded: Boolean(accessToken),

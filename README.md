@@ -6,7 +6,7 @@ CodePulse analyzes how source changes propagate through functions, dependencies,
 
 - **Frontend:** Next.js 16 App Router, React 19, TypeScript, Three.js/React Three Fiber, Zustand.
 - **Backend:** FastAPI, SQLAlchemy, SQLite for local development, PostgreSQL for production.
-- **Authentication:** Kinde OIDC. The browser never supplies the backend identity; the Next.js server proxy injects the Kinde access token and FastAPI validates issuer, JWKS signature, RS256, audience, expiry, and subject.
+- **Authentication:** Auth.js with Google/GitHub OAuth and encrypted JWT sessions. The browser never supplies the backend identity; the Next.js server proxy signs a short-lived internal token and FastAPI validates its HS256 signature, issuer, audience, expiry, provider, and subject.
 - **Analysis:** deterministic Python/TypeScript dependency analysis, optional local CodeBERT/FAISS retrieval and Ollama inference, optional Redis workers, and an attested Docker runner for generated-test execution.
 - **Repository integration:** public GitHub import is separate from authentication and treats imported source as data.
 
@@ -19,13 +19,7 @@ Use the existing project virtual environment and install dependencies once:
 npm.cmd ci
 ```
 
-Copy [.env.example](.env.example) to an ignored local environment file and provision Kinde values. The local Kinde application must allow:
-
-- Callback: `http://127.0.0.1:3000/api/auth/kinde_callback`
-- Post-login redirect: `http://127.0.0.1:3000/workspace`
-- Post-logout redirect: `http://127.0.0.1:3000/login`
-- API audience: `codepulse-api`
-- Provider connection IDs: set `KINDE_GOOGLE_CONNECTION_ID`, `KINDE_GITHUB_CONNECTION_ID`, and `KINDE_MICROSOFT_CONNECTION_ID` from Kinde's configured connection tiles. These IDs are not secrets and are only used to bypass Kinde's provider-selection screen.
+Copy [.env.example](.env.example) to an ignored local environment file and set `AUTH_SECRET`, a separate `AUTH_BACKEND_SECRET`, `NEXTAUTH_URL`, and the existing Google/GitHub OAuth application IDs and secrets.
 
 Start development:
 
@@ -69,21 +63,23 @@ npm.cmd run app:full-ai
 
 The supervisor starts/reuses the prepared PostgreSQL cluster, starts only required WSL services that were not already active, and stops only services it started when the app exits. It refuses startup when the resource threshold or sandbox attestation is not met. Current service status and release blockers are in [FINAL_REPORT.md](FINAL_REPORT.md) and the [latest bounded service probe](docs/benchmarks/completion-services.json).
 
-## Authentication and manual Kinde configuration
+## Authentication and OAuth configuration
 
-Google, Microsoft, GitHub, and email sign-in are provider configuration within Kinde. In **Settings -> Environment -> Authentication**, add/configure each connection, copy its **Connection ID**, and enable it for the CodePulse application under **Application -> View details -> Authentication**. For Google create a Google OAuth web client and enter its client ID/secret in Kinde; for Microsoft create an Entra app registration and client secret, then enter its client ID/secret/tenant in Kinde; for GitHub create the OAuth/connected-app credentials requested by Kinde and enter them in Kinde. Use the redirect URI displayed by Kinde for each provider. Configure email OTP/passwordless according to the tenant policy; the CodePulse email form passes `login_hint` to Kinde and does not handle credentials locally. Register HTTPS production URLs separately because `localhost` and `127.0.0.1` differ. In Kinde's API/audience configuration create/select `codepulse-api` and ensure tokens request it. CodePulse does not store provider secrets and does not use GitHub OAuth for repository imports.
+Only Google and GitHub OAuth are supported. Reuse the existing OAuth applications and register these exact callback URLs:
+
+- Local Google: `http://127.0.0.1:3000/api/auth/callback/google`
+- Local GitHub: `http://127.0.0.1:3000/api/auth/callback/github`
+- Render Google: `https://codepulse-frontend-mi5y.onrender.com/api/auth/callback/google`
+- Render GitHub: `https://codepulse-frontend-mi5y.onrender.com/api/auth/callback/github`
+
+Required frontend variables are `AUTH_SECRET`, `AUTH_BACKEND_SECRET`, `NEXTAUTH_URL`, `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`, `AUTH_GITHUB_ID`, and `AUTH_GITHUB_SECRET`. The API service needs the same `AUTH_BACKEND_SECRET`; it never receives provider secrets. `AUTH_BACKEND_SECRET` must be identical in frontend and API, random, and at least 32 characters. Existing database users are linked by verified OAuth email; existing project and ownership records are not changed.
 
 After dashboard setup, save a real headed browser state for Playwright:
 
 ```powershell
-$env:CODEPULSE_KINDE_STORAGE_STATE="$pwd\\.codepulse\\kinde-state.json"
-npx.cmd playwright test tests/e2e/kinde-auth.setup.ts --headed --project=chromium
+$env:CODEPULSE_AUTH_STORAGE_STATE="$pwd\\.codepulse\\auth-state.json"
 npm.cmd run test:e2e
 ```
-
-See the official [Kinde callback URL](https://docs.kinde.com/get-started/connect/callback-urls/), [social sign-in](https://docs.kinde.com/authenticate/social-sign-in/add-social-sign-in/), and [GitHub connected app](https://docs.kinde.com/integrate/connected-apps/github-connected-app/) guides.
-
-For production, register HTTPS callback/logout/origin URLs, provision `KINDE_*` variables through a secret manager, and set the exact `KINDE_AUDIENCE`. The access token must contain `sub`, `iss`, `aud`, `exp`, and a verified `email` claim for email-based ownership linking. These dashboard and secret-manager actions require operator access and cannot be completed from this repository.
 
 ## Verification
 
@@ -96,11 +92,11 @@ $env:CODEPULSE_NODE_MAX_OLD_SPACE_SIZE='4096'; npm.cmd run build
 npm.cmd run test:e2e
 ```
 
-The current measured results and release decision are in [FINAL_REPORT.md](FINAL_REPORT.md). Authenticated workspace tests require the operator-created Kinde storage state and are skipped when it is absent. To use an already-running CodePulse API/frontend without starting another Next dev server, run `$env:CODEPULSE_E2E_EXISTING='1'; npm.cmd run test:e2e`.
+The current measured results and release decision are in [FINAL_REPORT.md](FINAL_REPORT.md). Authenticated workspace tests require an operator-created Auth.js storage state and are skipped when it is absent. To use an already-running CodePulse API/frontend without starting another Next dev server, run `$env:CODEPULSE_E2E_EXISTING='1'; npm.cmd run test:e2e`.
 
 Latest continuation validation (2026-12-10): Python **136 passed, 17 skipped**; TypeScript/build passed; existing-server Playwright **4 passed, 4 skipped**; npm and Python audits found no known vulnerabilities. WSL mirrored networking now provides Windows `127.0.0.1` access to loopback-only Redis with the WSL/Windows firewalls enabled. PostgreSQL migrations 1–4 and the actual restricted-role workspace API flow pass. Redis/PostgreSQL worker and restart recovery passed **8/8** after capping spawned worker BLAS pools; the longest isolated Redis restart test took 164.863s. Ollama models and Docker security capabilities are present, but fresh inference/container execution was held back because physical RAM remains below 1 GiB. Real Kinde provider sign-in and authenticated Playwright still require dashboard configuration and a legitimate browser session; see [FINAL_REPORT.md](FINAL_REPORT.md).
 
-The separate provider controls are enabled only when the corresponding Kinde connection IDs are configured. Their existence in the Kinde tenant is not confirmed until an interactive provider login succeeds. The protected workspace surfaces FastAPI authentication failures with safe reauthentication guidance; automated authenticated browser acceptance remains operator-controlled.
+The separate Google and GitHub controls use Auth.js server-side OAuth handlers. The protected workspace surfaces FastAPI authentication failures with safe reauthentication guidance; automated authenticated browser acceptance remains operator-controlled.
 
 The controlled mutation benchmark is a small trusted fixture and is not real-world accuracy certification. Static analysis has known limits for reflection, dynamic imports, monkeypatching, inheritance dispatch, and ambiguous calls. AI-generated explanations and patches remain experimental until source evidence and unchanged-test verification pass.
 
@@ -124,4 +120,4 @@ Never commit `.env`, `.env.local`, access tokens, cookies, provider secrets, dat
 - AI inference, semantic retrieval, and Docker-backed patch verification are optional and local; they require separately provisioned Ollama/CodeBERT/FAISS assets and sufficient memory.
 - The light-AI profile defers model loading and fails closed below its documented memory thresholds. Current validation verified model/service availability but did not freshly certify inference or sandbox execution under low-memory conditions.
 - Explanations and generated patches are experimental. They must be checked against retrieved source evidence and unchanged-test results; static analysis does not fully model reflection, dynamic imports, monkeypatching, inheritance dispatch, or ambiguous calls.
-- Real Kinde sign-in, production HTTPS/secret management, sustained-load recovery, and hostile-execution acceptance remain operator/deployment gates.
+- Real OAuth sign-in, production HTTPS/secret management, sustained-load recovery, and hostile-execution acceptance remain operator/deployment gates.

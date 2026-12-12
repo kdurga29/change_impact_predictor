@@ -61,7 +61,7 @@ test('demo displays actual graph and measured verification',async({page},testInf
 });
 
 test('account, ZIP snapshots, comparison, source, history, candidate approval and settings',async({page},testInfo)=>{
- test.skip(!process.env.CODEPULSE_KINDE_STORAGE_STATE,'Requires a real authenticated Kinde storage state; create it with tests/e2e/kinde-auth.setup.ts.');
+ test.skip(!process.env.CODEPULSE_AUTH_STORAGE_STATE,'Requires a real authenticated Auth.js storage state.');
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('/workspace');
  await expect(page.getByRole('heading',{name:'Projects',exact:true})).toBeVisible();
@@ -104,7 +104,7 @@ test('account, ZIP snapshots, comparison, source, history, candidate approval an
 
 test('authentication controls, responsive forms and contrast',async({page})=>{
  test.setTimeout(180000);
- for(const route of ['login','register']){await page.goto('/'+route);for(const provider of ['Google','GitHub','Microsoft'])await expect(page.getByRole('button',{name:provider,exact:true})).toBeVisible();await expect(page.getByLabel('Email address',{exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'Continue with email',exact:true})).toBeVisible();await expect(page.getByLabel('Password',{exact:true})).toHaveCount(0);
+ for(const route of ['login','register']){await page.goto('/'+route);for(const provider of ['Google','GitHub'])await expect(page.getByRole('button',{name:provider,exact:true})).toBeVisible();await expect(page.getByLabel('Email address',{exact:true})).toHaveCount(0);await expect(page.getByLabel('Password',{exact:true})).toHaveCount(0);
  for(const width of [1920,1440,1280,1024,768,390,360]){await page.setViewportSize({width,height:1000});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();await page.screenshot({path:screenshotDirectory+'/'+route+'-'+width+'.png',fullPage:true,animations:'disabled'});}
  expect((await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa']).analyze()).violations).toEqual([]);await page.getByRole('button',{name:'Switch to dark mode'}).click();
  const colors=await page.getByRole('button',{name:'Switch to light mode'}).evaluate(async el=>{await Promise.all(el.getAnimations().map(animation=>animation.finished.catch(()=>{})));return [getComputedStyle(el).color,getComputedStyle(el).backgroundColor];});

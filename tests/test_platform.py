@@ -10,12 +10,12 @@ from codepulse import security, storage
 from codepulse.validation import safe_path, unpack, validate
 from codepulse_core.engine import analyze, index
 from codepulse.retrieval import chunks, search
-from kinde_test_auth import install_kinde_claims, sign_in, sign_out
+from auth_test import install_auth_claims, sign_in, sign_out
 
 
 @pytest.fixture
 def client(tmp_path, monkeypatch):
-    install_kinde_claims(monkeypatch)
+    install_auth_claims(monkeypatch)
     monkeypatch.setenv('CODEPULSE_DATABASE_URL', 'sqlite:///' + str(tmp_path / 'test.db'))
     monkeypatch.delenv('CODEPULSE_ENV', raising=False)
     monkeypatch.delenv('CODEPULSE_REDIS_URL', raising=False)

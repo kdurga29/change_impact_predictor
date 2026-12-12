@@ -10,7 +10,7 @@ from sqlalchemy.engine import make_url
 from fastapi.testclient import TestClient
 from codepulse import storage,security
 from codepulse.api import app
-from kinde_test_auth import install_kinde_claims, sign_in
+from auth_test import install_auth_claims, sign_in
 
 pytestmark=pytest.mark.skipif(os.getenv('CODEPULSE_TEST_ALLOW_ROLE_SETUP')!='1',reason='Requires the isolated PostgreSQL validation cluster; never provisions production roles.')
 
@@ -78,7 +78,7 @@ def test_real_role_separation_migrations_and_scram_authentication(roles,monkeypa
 
 
 def test_runtime_account_login_persistence_and_restore(roles,monkeypatch,tmp_path):
-    install_kinde_claims(monkeypatch)
+    install_auth_claims(monkeypatch)
     # Apply migrations as owner first; API gets runtime credentials only.
     monkeypatch.setenv('CODEPULSE_DATABASE_URL',roles['migration'].render_as_string(hide_password=False))
     storage.database.cache_clear();storage.migrate();storage.database()[0].dispose();storage.database.cache_clear()
@@ -107,14 +107,14 @@ def test_runtime_account_login_persistence_and_restore(roles,monkeypatch,tmp_pat
     with restored.connect() as db:
         assert db.execute(text('SELECT name FROM projects WHERE id=:id'),{'id':project}).scalar()=='Restricted persistent project'
         assert json.loads(db.execute(text('SELECT files FROM snapshots WHERE project_id=:id'),{'id':project}).scalar())=={'a.py':'def f(): return 1'}
-        # Kinde owns browser sessions; the backend persists only the user/project
+        # Auth.js owns browser sessions; the backend persists only the user/project
         # identity mapping and must not recreate the removed local session cookie.
         assert db.execute(text('SELECT count(*) FROM sessions')).scalar()==0
     restored.dispose();admin.dispose();storage.database()[0].dispose();storage.database.cache_clear()
 
 
 def test_actual_restricted_production_startup_and_secure_auth(roles,monkeypatch,tmp_path):
-    install_kinde_claims(monkeypatch)
+    install_auth_claims(monkeypatch)
     if not os.getenv('CODEPULSE_TEST_REDIS_URL'):pytest.skip('Real production startup also requires Redis.')
     from codepulse import worker
     import time

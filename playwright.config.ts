@@ -3,12 +3,12 @@ const python=process.env.CODEPULSE_PYTHON||(process.platform==='win32'?'.venv/Sc
 const production=process.env.CODEPULSE_E2E_PRODUCTION==='1';
 const runtime=process.env.CODEPULSE_E2E_RUNTIME==='1';
 const existing=process.env.CODEPULSE_E2E_EXISTING==='1';
-const kindeState=process.env.CODEPULSE_KINDE_STORAGE_STATE;
+const authState=process.env.CODEPULSE_AUTH_STORAGE_STATE;
 const testDatabase=`sqlite:///./.codepulse/e2e-${runtime?'runtime':'platform'}-${process.pid}.db`;
 const apiPort=8010;
 export default defineConfig({
  testDir:'./tests/e2e',testMatch:runtime?'**/runtime.spec.ts':['**/platform.spec.ts','**/focused-workspace.spec.ts'],timeout:runtime?300000:90000,expect:{timeout:15000},fullyParallel:false,workers:1,
- reporter:[['list'],['html',{open:'never'}]],use:{baseURL:existing?'http://127.0.0.1:3000':'http://127.0.0.1:3010',storageState:kindeState || undefined,trace:'retain-on-failure',screenshot:'only-on-failure'},
+ reporter:[['list'],['html',{open:'never'}]],use:{baseURL:existing?'http://127.0.0.1:3000':'http://127.0.0.1:3010',storageState:authState || undefined,trace:'retain-on-failure',screenshot:'only-on-failure'},
  projects:[{name:'chromium',use:{...devices['Desktop Chrome'],viewport:{width:1440,height:1000}}}],
  webServer:existing?[]:[
   {command:`"${python}" -m uvicorn codepulse.api:app --host 127.0.0.1 --port ${apiPort}`,url:`http://127.0.0.1:${apiPort}/api/health`,reuseExistingServer:false,timeout:60000,

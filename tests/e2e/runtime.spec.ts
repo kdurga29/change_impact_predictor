@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
 import {writeFile} from 'node:fs/promises';
-test.beforeEach(()=>{test.skip(!process.env.CODEPULSE_KINDE_STORAGE_STATE,'Requires a real authenticated Kinde storage state; create it with tests/e2e/kinde-auth.setup.ts.');});
+test.beforeEach(()=>{test.skip(!process.env.CODEPULSE_AUTH_STORAGE_STATE,'Requires a real authenticated Auth.js storage state.');});
 
 test('actual local agent, generated patch, approval and isolated regression results',async({page})=>{
  await page.goto('/workspace');await expect(page.getByRole('heading',{name:'Projects',exact:true})).toBeVisible();

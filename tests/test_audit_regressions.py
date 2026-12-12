@@ -10,12 +10,12 @@ from fastapi.routing import APIRoute
 from fastapi.testclient import TestClient
 from sqlalchemy.exc import SQLAlchemyError
 from codepulse import api, investigations, routes, security, storage
-from kinde_test_auth import install_kinde_claims, sign_in
+from auth_test import install_auth_claims, sign_in
 
 
 @pytest.fixture
 def client(tmp_path, monkeypatch):
-    install_kinde_claims(monkeypatch)
+    install_auth_claims(monkeypatch)
     monkeypatch.setenv('CODEPULSE_DATABASE_URL', 'sqlite:///' + str(tmp_path/'audit.db'))
     monkeypatch.setenv('CODEPULSE_ENV', 'development')
     for name in ('CODEPULSE_REDIS_URL','CODEPULSE_JOB_BACKEND','CODEPULSE_OLLAMA_MODEL','CODEPULSE_EMBEDDING_MODEL'):

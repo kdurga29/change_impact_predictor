@@ -27,7 +27,7 @@ let authRequest: Promise<AuthUser> | null = null;
 
 function loadAuth(): Promise<AuthUser> {
   if (!authRequest) {
-    authRequest = fetch('/api/auth/session', {credentials: 'same-origin', cache: 'no-store'}).then(async response => {
+    authRequest = fetch('/api/auth/session-info', {credentials: 'same-origin', cache: 'no-store'}).then(async response => {
       if (!response.ok) throw new Error('Unauthenticated');
       return response.json() as Promise<AuthUser>;
     }).catch(error => {

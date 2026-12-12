@@ -42,19 +42,7 @@ services:
         value: ""
       - key: CODEPULSE_SANDBOX_VALIDATED
         value: "0"
-      - key: KINDE_CLIENT_ID
-        sync: false
-      - key: KINDE_CLIENT_SECRET
-        sync: false
-      - key: KINDE_ISSUER_URL
-        sync: false
-      - key: KINDE_SITE_URL
-        sync: false
-      - key: KINDE_POST_LOGIN_REDIRECT_URL
-        sync: false
-      - key: KINDE_POST_LOGOUT_REDIRECT_URL
-        sync: false
-      - key: KINDE_AUDIENCE
+      - key: AUTH_BACKEND_SECRET
         sync: false
 
   - type: web
@@ -69,25 +57,19 @@ services:
         sync: false
       - key: NODE_OPTIONS
         value: --max-old-space-size=384
-      - key: KINDE_CLIENT_ID
+      - key: AUTH_SECRET
         sync: false
-      - key: KINDE_CLIENT_SECRET
+      - key: NEXTAUTH_URL
         sync: false
-      - key: KINDE_ISSUER_URL
+      - key: AUTH_BACKEND_SECRET
         sync: false
-      - key: KINDE_SITE_URL
+      - key: AUTH_GOOGLE_ID
         sync: false
-      - key: KINDE_POST_LOGIN_REDIRECT_URL
+      - key: AUTH_GOOGLE_SECRET
         sync: false
-      - key: KINDE_POST_LOGOUT_REDIRECT_URL
+      - key: AUTH_GITHUB_ID
         sync: false
-      - key: KINDE_AUDIENCE
-        sync: false
-      - key: KINDE_GOOGLE_CONNECTION_ID
-        sync: false
-      - key: KINDE_GITHUB_CONNECTION_ID
-        sync: false
-      - key: KINDE_MICROSOFT_CONNECTION_ID
+      - key: AUTH_GITHUB_SECRET
         sync: false
 
   - type: keyvalue

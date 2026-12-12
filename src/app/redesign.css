@@ -353,12 +353,8 @@ input[type="checkbox"] { width: 17px; min-height: 17px; accent-color: var(--acce
 .social-auth button:disabled { opacity: .58; cursor: not-allowed; }
 .social-auth button > svg:first-child { width: 19px; height: 19px; }
 .social-auth button > span { justify-self: start; }
-.social-auth .kinde-auth-link { display: grid; width: 100%; min-height: 45px; grid-template-columns: 1fr 15px; align-items: center; gap: 9px; padding: 0 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--ink); font: 650 .8rem var(--body); }
-.social-auth .kinde-auth-link:hover { border-color: var(--accent); background: var(--accent-soft); }
-.social-auth .kinde-auth-link > span { justify-self: start; }
 .social-auth .provider-arrow { color: var(--muted); }
 .provider-mark { display: grid; width: 20px; height: 20px; place-items: center; border: 1px solid var(--border); border-radius: 50%; font-weight: 800; }
-.microsoft-mark { border-radius: 4px; }
 .auth-divider { display: flex; align-items: center; gap: 12px; margin: 15px 0 2px; color: var(--muted); font-size: .72rem; }
 .auth-divider::before, .auth-divider::after { height: 1px; flex: 1; background: var(--border); content: ""; }
 .auth-divider span { white-space: nowrap; }
@@ -531,8 +527,7 @@ input[type="checkbox"] { width: 17px; min-height: 17px; accent-color: var(--acce
   html { scroll-behavior: auto; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
-/* Kinde provider selection */
-.auth-provider-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:25px}
+.auth-provider-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:25px}
 .auth-provider-button{display:flex;align-items:center;justify-content:center;min-height:46px;padding:10px 12px;border:1px solid var(--border);border-radius:4px;background:var(--surface);color:var(--ink);font:12px var(--body);text-decoration:none;transition:border-color .2s,background .2s,transform .2s}
 .auth-provider-button>span{display:flex;align-items:center;gap:8px}.auth-provider-button:hover:not(:disabled){border-color:var(--accent);background:var(--surface-alt);transform:translateY(-1px)}
 .auth-provider-button:disabled{opacity:.48;cursor:not-allowed}.auth-provider-icon{width:17px;height:17px;flex:0 0 17px}

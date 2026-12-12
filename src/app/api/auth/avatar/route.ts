@@ -1,10 +1,8 @@
-import {getKindeServerSession} from '@kinde-oss/kinde-auth-nextjs/server';
+import {getAuthSession} from '@/auth';
 import {NextResponse} from 'next/server';
 
 export async function GET() {
-  const {isAuthenticated, getUser} = getKindeServerSession();
-  if (!(await isAuthenticated())) return NextResponse.json({error: 'Unauthenticated'}, {status: 401});
-  const picture = (await getUser())?.picture;
+  const picture = (await getAuthSession())?.user?.image;
   if (!picture) return new NextResponse(null, {status: 404});
   let url: URL;
   try { url = new URL(picture); } catch { return new NextResponse(null, {status: 404}); }

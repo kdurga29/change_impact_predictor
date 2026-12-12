@@ -6,8 +6,8 @@ COPY next.config.ts tsconfig.json next-env.d.ts postcss.config.mjs ./
 COPY scripts/build-frontend.mjs ./scripts/build-frontend.mjs
 COPY src ./src
 ENV NEXT_TELEMETRY_DISABLED=1
-# Kinde and CODEPULSE_API_URL are runtime-only; no credentials or provider
-# endpoints are baked into Docker/Next build layers.
+# Auth.js provider credentials and CODEPULSE_API_URL are runtime-only; no
+# credentials or provider endpoints are baked into Docker/Next build layers.
 RUN npm run build
 FROM node:24-alpine
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 HOSTNAME=0.0.0.0 PORT=3000
